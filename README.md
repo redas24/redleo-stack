@@ -41,9 +41,38 @@ money, refunds money, or talks to a customer in a new way.**
 | fail2ban | Block brute-force login attempts |
 | Tailscale | Private network to reach redlab (and later the VPS) from anywhere |
 
-**Domain:** redas23.com (owned)
+**Domain:** redas23.com (registered at Squarespace, connected to Shopify and working since 2026-12-08)
 
 **VPS:** not yet. Planned for later (see roadmap).
+
+---
+
+## Decisions and progress
+
+### Decided on 2026-12-08
+
+| Topic | Decision |
+|---|---|
+| Market | United Kingdom |
+| Budget | About £300 to start |
+| Launch | Around April 2027 |
+| Niche | Homelab and network tidy-up kits |
+| Products | **Homelab Tidy Kit** (£29.99), **Network Builder Kit** (£34.99) |
+| Supplier | CJ Dropshipping, UK warehouse |
+| Store platform | Shopify |
+| Store brand | **Redleo Lab** |
+| Domain | redas23.com connected to Shopify (working) |
+
+### Planning documents
+- [Niche plan](https://claude.ai/artifact/6ddiEQmqMNaLJc1jcyYCde)
+- [Reading list and next steps](https://claude.ai/artifact/6V1NAqUfrfvdno6etim6Ty)
+- [Store design](https://claude.ai/artifact/QRLfggwCTpeB4EdKApH7py)
+
+### Next steps
+- [ ] Sign up to CJ Dropshipping
+- [ ] Check real kit prices and margins at CJ (UK warehouse)
+- [ ] Ask CJ whether each kit can ship as one parcel
+- [ ] Start the reading list
 
 ---
 
@@ -55,7 +84,7 @@ money, refunds money, or talks to a customer in a new way.**
         redas23.com (store)
                 │
    ┌────────────┴────────────┐
-   │  Store platform (TBD)   │◄──── Supplier / dropship app (TBD)
+   │  Shopify (Redleo Lab)   │◄──── CJ Dropshipping (UK warehouse)
    └────────────┬────────────┘
                 │ API / webhooks
         ┌───────┴────────┐
@@ -82,13 +111,16 @@ Each phase lists what I **build** and what I **learn**. If a phase takes longer,
 - [x] Create this repo
 - [ ] Learn Git basics: clone, commit, push, branches
 - [ ] Learn Docker basics: `docker compose up`, volumes, logs
-- [ ] Decide the open questions below (niche, market, store platform, budget)
+- [x] Decide niche, market, store platform and budget (see Decisions and progress)
+- [x] Connect redas23.com to Shopify
+- [ ] Sign up to CJ Dropshipping, check kit prices, ask about one-parcel kits
 - **Learn:** Linux command line, Git, Docker, how dropshipping actually works
 
 ### Q1 — January to March 2027: Research and first store
-- **Jan:** Niche and market research; pick 1 niche and 10–20 candidate products; check competitors and suppliers
-- **Feb:** Set up the store platform on redas23.com; legal basics (business registration, VAT/tax, privacy policy, returns policy, terms)
-- **Mar:** First products live; order samples to check quality and shipping time; first test sales (friends/family or small ad budget)
+- **Jan:** Validate the two kits: real CJ prices, margins, competitors on UK marketplaces; order samples
+- **Feb:** Build the Redleo Lab store on Shopify from the store design; UK legal basics (sole trader registration with HMRC, privacy policy, returns policy, terms)
+- **Mar:** Products loaded and tested end to end (test order, shipping time from the UK warehouse); prepare launch content
+- **Apr:** Launch (target), with a small ad budget inside the £300
 - **Learn:** E-commerce basics, supplier evaluation, store setup, payments, local business rules
 
 ### Q2 — April to June 2027: First agents (human in the loop)
@@ -112,16 +144,14 @@ Each phase lists what I **build** and what I **learn**. If a phase takes longer,
 
 ## Open questions (not decided yet)
 
-These are being worked out in a separate planning discussion. Nothing here is a choice yet.
+Niche, market, store platform, supplier and starting budget are now decided (see Decisions and progress). Still open:
 
-- **Niche / product:** Which niche item to start with?
-- **Market:** Which country/countries to sell to first? (affects language, shipping, VAT)
-- **Store platform:** Hosted (e.g. Shopify) vs. self-hosted (e.g. WooCommerce on the VPS)?
-- **Supplier / dropship app:** Which supplier network?
+- **Kit pricing:** Do the real CJ prices leave a healthy margin at £29.99 and £34.99?
+- **Kit shipping:** Can CJ pack each kit as one parcel?
 - **VPS provider and size:** Which provider, which region, what budget?
-- **Budget:** Monthly budget for store, apps, ads, VPS, AI API usage?
+- **Monthly running costs:** Shopify plan, apps, ads, VPS and AI API usage within the budget
 - **Skills:** What I already know vs. what to learn first
-- **Business setup:** Legal form, tax/VAT registration, bank/payment provider
+- **Business setup:** UK legal form, tax registration, bank/payment provider
 
 ---
 

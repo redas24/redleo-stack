@@ -58,7 +58,7 @@ money, refunds money, or talks to a customer in a new way.**
 | Launch | Around April 2027 |
 | Niche | Homelab and network tidy-up kits |
 | Products | **Homelab Tidy Kit** (£29.99), **Network Builder Kit** (£34.99) |
-| Supplier | CJ Dropshipping, UK warehouse |
+| Supplier | CJ Dropshipping, China warehouse (UK warehouse lacks most kit parts; changed 2026-12-10) |
 | Store platform | Shopify |
 | Store brand | **Redleo Lab** |
 | Domain | redas23.com connected to Shopify (working) |
@@ -84,10 +84,23 @@ Redleo Lab design applied to the Shopify store:
 - [ ] Add kit photos and set products to Active
 - [ ] Pick a paid Shopify plan before launch
 
+### Done on 2026-12-10 (evening): supplier and brand text
+- **CJ Dropshipping app** installed in Shopify.
+- Most kit parts are **not in CJ's UK warehouse**, so the kits will ship from **CJ's China warehouse** (tracked, e.g. CJPacket, about 7–15 days).
+  - Store text that promises UK 2–5 day delivery **must be reworded before launch**.
+- **Cost targets (including shipping):** Homelab Tidy Kit ≤ £17, Network Builder Kit ≤ £20.
+- **Parked for later:** Zendbox (UK 3PL), Ampcom/Zoerax, Alibaba wholesale. Growth plan:
+  1. Now: CJ China warehouse
+  2. After 20–30 sales: small Alibaba batch, packed at home
+  3. Around 100 orders/month: a UK 3PL such as Zendbox
+- **Business description:** "Redleo Lab sells simple, ready-to-use homelab and network cabling kits, so you can build a tidy, working setup at home without the guesswork."
+- **Tagline:** "Homelab kits for people who build and learn."
+
 ### Next steps
-- [ ] Sign up to CJ Dropshipping
-- [ ] Check real kit prices and margins at CJ (UK warehouse) (next open item)
+- [x] Sign up to CJ Dropshipping (app installed in Shopify)
+- [ ] Collect CJ China warehouse prices for each kit part and check profit against the cost targets (next open item)
 - [ ] Ask CJ whether each kit can ship as one parcel
+- [ ] Reword delivery times in the store (7–15 days, not 2–5)
 - [ ] Start the reading list
 
 ---
@@ -100,7 +113,7 @@ Redleo Lab design applied to the Shopify store:
         redas23.com (store)
                 │
    ┌────────────┴────────────┐
-   │  Shopify (Redleo Lab)   │◄──── CJ Dropshipping (UK warehouse)
+   │  Shopify (Redleo Lab)   │◄──── CJ Dropshipping (China whs)  
    └────────────┬────────────┘
                 │ API / webhooks
         ┌───────┴────────┐

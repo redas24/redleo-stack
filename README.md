@@ -68,9 +68,25 @@ money, refunds money, or talks to a customer in a new way.**
 - [Reading list and next steps](https://claude.ai/artifact/6V1NAqUfrfvdno6etim6Ty)
 - [Store design](https://claude.ai/artifact/QRLfggwCTpeB4EdKApH7py)
 
+### Done on 2026-12-10: store built
+Redleo Lab design applied to the Shopify store:
+- **Products:** Homelab Tidy Kit (£29.99) and Network Builder Kit (£34.99) added as drafts in a **Kits** collection
+- **Pages:** About, Shipping, Returns
+- **Navigation:** main menu (Home, Kits, About, Shipping, Contact) and footer menu
+- **Theme:** Horizon restyled with Redleo Lab colours, Space Grotesk headings, new homepage and delivery bar; published
+- Store stays **password-protected** until launch (April 2027)
+
+### Still to do in Shopify (me)
+- [ ] Set store name to Redleo Lab
+- [ ] Add refund policy
+- [ ] Fill page placeholders (name, email, returns address)
+- [ ] UK shipping: £3.99, free from £25
+- [ ] Add kit photos and set products to Active
+- [ ] Pick a paid Shopify plan before launch
+
 ### Next steps
 - [ ] Sign up to CJ Dropshipping
-- [ ] Check real kit prices and margins at CJ (UK warehouse)
+- [ ] Check real kit prices and margins at CJ (UK warehouse) (next open item)
 - [ ] Ask CJ whether each kit can ship as one parcel
 - [ ] Start the reading list
 
@@ -113,6 +129,7 @@ Each phase lists what I **build** and what I **learn**. If a phase takes longer,
 - [ ] Learn Docker basics: `docker compose up`, volumes, logs
 - [x] Decide niche, market, store platform and budget (see Decisions and progress)
 - [x] Connect redas23.com to Shopify
+- [x] Build the Redleo Lab store on Shopify (theme, kits, pages, menus), password-protected until launch
 - [ ] Sign up to CJ Dropshipping, check kit prices, ask about one-parcel kits
 - **Learn:** Linux command line, Git, Docker, how dropshipping actually works
 

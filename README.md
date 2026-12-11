@@ -103,6 +103,20 @@ Redleo Lab design applied to the Shopify store:
 - [ ] Reword delivery times in the store (7–15 days, not 2–5)
 - [ ] Start the reading list
 
+### Done on 2026-12-11
+- **Oracle Cloud free VPS** `redleo-vps` (Oracle Linux 9, ARM) built; **Tailscale** only access (public SSH closed); **Docker** installed. Details in the VPS setup PR.
+- **Business model decided:** Redleo Lab sells the kits **plus digital homelab guides** (first guide: Tailscale + Oracle free VPS).
+- **Audience plan:** build-in-public videos on TikTok + Instagram @redleolab, 3 a week, waitlist on the Shopify password page (10% off at launch).
+- **Content agent v1 running on the VPS:** writes a weekly plan with 3 video scripts ([agents/content-agent](agents/content-agent/README.md)). First 3 scripts: [docs/first-3-video-scripts.md](docs/first-3-video-scripts.md).
+- **Shopify layout updated** (guides section, waitlist on the password page, delivery text 7–15 days): saved but **not yet published**.
+- Lessons: API key is shown only once (401 = placeholder or masked key copied), 400 = no API credit, set a monthly spend limit.
+
+### Next steps for the audience
+- [ ] Create @redleolab on TikTok and Instagram (Creator account), add the waitlist link to the bios
+- [ ] Publish the Shopify theme changes
+- [ ] Film and post the first 3 videos
+- [ ] Add the Monday 08:00 cron line on the VPS and set a monthly API spend limit
+
 ---
 
 ## Planned architecture

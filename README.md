@@ -62,11 +62,15 @@ money, refunds money, or talks to a customer in a new way.**
 | Store platform | Shopify |
 | Store brand | **Redleo Lab** |
 | Domain | redas23.com connected to Shopify (working) |
+| Business model (2026-12-11) | Kits **plus digital homelab guides** in the same store ([details](docs/business-model.md)) |
+| Audience | Build-in-public TikTok/Instagram @redleolab + Shopify waitlist ([plan](docs/audience-plan.md)) |
 
 ### Planning documents
 - [Niche plan](https://claude.ai/artifact/6ddiEQmqMNaLJc1jcyYCde)
 - [Reading list and next steps](https://claude.ai/artifact/6V1NAqUfrfvdno6etim6Ty)
 - [Store design](https://claude.ai/artifact/QRLfggwCTpeB4EdKApH7py)
+- [IT-friendly business niches research](https://claude.ai/artifact/M1LNxM8LpnqLBvbQAwKvD5) → [docs/business-model.md](docs/business-model.md)
+- [Pre-launch audience plan](docs/audience-plan.md): 3 videos a week on TikTok + Instagram, waitlist via the Shopify password page (10% off), content agent on the VPS drafts ideas, scripts and captions (I approve and post), about £2–5 a month
 
 ### Done on 2026-12-10: store built
 Redleo Lab design applied to the Shopify store:

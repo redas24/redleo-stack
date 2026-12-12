@@ -1,3 +1,5 @@
+> **Archived 2026-12-12.** Superseded by the TikTok Shop plan in [../business-model.md](../business-model.md). Kept for history.
+
 # First 3 videos for @redleolab
 
 Film on your phone, vertical, 15-40 seconds. Use CapCut (free) for text and cuts. End every video with: "Link in bio for the waitlist."

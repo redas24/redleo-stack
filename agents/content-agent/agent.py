@@ -27,7 +27,7 @@ prompt = f"""{brand}
 {notes}
 
 Write this week's plan in Markdown:
-1. Three short video ideas, one from a different pillar each. For each: title, hook (first 2 seconds, on-screen text), shot list (numbered, what to film), voiceover script, caption, 5 hashtags, call to action for the waitlist.
+1. Three short video ideas, one from a different pillar each. For each: title, hook (first 2 seconds, on-screen text), shot list (numbered, what to film), voiceover script, caption, 5 hashtags, call to action (follow, check the TikTok Shop, or visit redas23.com).
 2. One "comment reply" template for common questions.
 3. A one-line tip for growing the account this week.
 Keep it practical for a beginner filming on a phone."""

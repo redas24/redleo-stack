@@ -87,4 +87,4 @@ home IP), fix Tailscale, then remove the rule again.
 ## Still to do
 - [ ] fail2ban / automatic security updates (`dnf-automatic`)
 - [ ] Backups of service data
-- [ ] First service or agent on the VPS
+- [x] First service or agent on the VPS (content agent 2026-12-11, website 2026-12-12: see [website.md](website.md))

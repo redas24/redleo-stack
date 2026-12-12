@@ -1,0 +1,28 @@
+# Progress log
+
+Newest first. Old plans are in [archive/](archive/README.md).
+
+## 2026-12-12
+- **Pivot:** dropped Shopify. Now selling on **TikTok Shop UK** with CJ dropshipping
+  (UK warehouse first, then EU). Products: flat Ethernet cables, phone screen
+  protectors, clean-desk items. Name stays **Redleo Lab**. UTR on hold.
+- Dropped the "learning projects" video angle; TikTok is for products only.
+- Domain DNS moved from Squarespace to **Cloudflare**; zone active.
+- **redas23.com is live**: portfolio site on the Oracle VPS (Caddy + Cloudflare Tunnel in Docker). See [website.md](website.md).
+- Repo reorganised: plan, roadmap and priorities rewritten; old Shopify plans archived.
+- **Next personal step: apply for university.**
+
+## 2026-12-11
+- Oracle Cloud free VPS `redleo-vps` built: Oracle Linux 9 (ARM), Tailscale-only SSH, Docker. See [vps-setup.md](vps-setup.md).
+- Content agent v1 running on the VPS (Docker + Claude API). See [agents/content-agent](../agents/content-agent/README.md).
+- Lessons: API key is shown only once (401 = placeholder or masked key), 400 = no API credit, set a monthly spend limit.
+- (Shopify kits + guides plan and build-in-public videos, now archived.)
+
+## 2026-12-10
+- Shopify store built and CJ app installed (now archived: [archive/shopify-store-readme-2026-12-10.md](archive/shopify-store-readme-2026-12-10.md)).
+
+## 2026-12-08
+- Market: UK. Brand: Redleo Lab. Niche: networking / homelab / phone tech.
+
+## 2026-12-07
+- Home lab `redlab` set up: CachyOS, Docker, Python, Node, Claude Code, ufw, fail2ban, Tailscale. Repo created.

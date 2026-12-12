@@ -1,3 +1,5 @@
+> **Archived 2026-12-12.** Superseded by the TikTok Shop plan in [../business-model.md](../business-model.md). Kept for history.
+
 # Redleo Lab: pre-launch audience plan (Dec 2026 to Apr 2027)
 
 Goal: grow homelab/IT followers on TikTok and Instagram and collect a waitlist of future customers before the shop opens.

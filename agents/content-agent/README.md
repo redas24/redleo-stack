@@ -1,6 +1,8 @@
 # Content agent v1
 
-Every Monday it writes a plan for the week: 3 video ideas with hook, shot list, voiceover script, caption, hashtags and a waitlist call to action. It only drafts. I film, edit and post (TikTok and Instagram limit automated posting, so a human approves everything).
+It writes a plan of 3 TikTok product video ideas with hook, shot list, voiceover script, caption, hashtags and a call to action (TikTok Shop or redas23.com). It only drafts. I film, edit and post (TikTok limits automated posting, so a human approves everything).
+
+**Updated 2026-12-12 for the TikTok Shop plan.** After merging, copy the new `brand.md` and `agent.py` to the VPS and rebuild (see "Update the agent" below).
 
 - Runs on the VPS (`redleo-vps`, user `opc`) in Docker, uses the Claude API.
 - `brand.md` tells the agent who Redleo Lab is. Edit it when the business changes.
@@ -29,7 +31,16 @@ docker run --rm --env-file ~/content-agent/.env -v ~/content-agent/output:/app/o
 ```
 `:Z` is needed on Oracle Linux (SELinux) so the container can write to the folder.
 
-## Run every Monday at 08:00
+## Update the agent (after changing brand.md or agent.py)
+```
+scp -r ~/redleo-vps-server/agents/content-agent/{brand.md,agent.py} vps:~/content-agent/
+ssh vps 'cd ~/content-agent && docker build -t content-agent .'
+```
+
+## Run on a schedule (Monday 08:00, or 2-3 times a week)
+For Monday, Wednesday and Friday use `0 8 * * 1,3,5` instead of `0 8 * * 1`.
+
+### Monday 08:00
 `crontab -e`, add this line, save:
 ```
 0 8 * * 1 docker run --rm --env-file /home/opc/content-agent/.env -v /home/opc/content-agent/output:/app/output:Z content-agent >> /home/opc/content-agent/cron.log 2>&1
@@ -56,5 +67,5 @@ Spending: console.anthropic.com, then Usage (and Billing for credit left).
 Safety: set a **monthly spend limit** in the console (Limits) so a bug can never run up a bill. Rotate the key if it is ever shown on screen or in a video.
 
 ## Next versions
-- v2: weekly stats report (followers, waitlist signups, best video)
-- v3: draft replies to comments, Instagram scheduled posting after approval
+- v2: weekly stats report (followers, views, best video, shop clicks)
+- v3: draft replies to comments and customer messages, after approval

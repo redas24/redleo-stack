@@ -1,39 +1,48 @@
-# Redleo Lab: business model (decided 2026-12-11)
+# Business model (current, decided 2026-12-12)
 
-**Decision:** keep the passive homelab kit store and add **digital homelab guides** to the same Shopify store. No pivot.
+Redleo Lab sells small, fast-shipping tech on **TikTok Shop UK**. AI agents on the VPS
+help with TikTok promotion and marketing. The website **redas23.com** is a portfolio:
+product promos, a link to the TikTok Shop, and my road back into networking.
 
-Full research and sources: [IT-friendly online business niches for Redleo Lab](https://claude.ai/artifact/M1LNxM8LpnqLBvbQAwKvD5)
+Old plans (Shopify kits, digital guides, build-in-public) are in [archive/](archive/README.md).
 
-## Why
-- To write a guide I have to build the setup in my own lab first, so every new product is an IT lesson.
-- Guides cost about £0 to add (Shopify's free Digital Downloads app), have no shipping, and sell worldwide.
-- A kit plus a tested setup guide is something Amazon's cheap single cables don't offer.
-- Passive parts (no plugs, batteries or smart chips) keep me clear of most UK electrical safety, smart-device and WEEE take-back duties.
+## Decisions
 
-## How it works
-- Every kit includes a setup guide (download link on the packing slip or in the order email).
-- Guides also sell on their own, about £9–£19 each.
-- Build-in-public videos are the marketing (see [audience-plan.md](audience-plan.md)). Affiliate links are only a side extra (Amazon UK pays about 2.5–3% on electronics).
-
-## First guide ideas
-1. Tailscale home lab + Oracle Cloud free VPS on Oracle Linux, step by step
-2. Docker starter stack for a mini PC
-3. Tidy rack cabling with the Redleo Tidy Kit
-
-## Options compared
-| Option | Verdict |
+| Topic | Decision |
 |---|---|
-| Digital homelab guides and configs | **Add now** |
-| Passive homelab kit store (CJ China) | **Keep** |
-| Build-in-public videos + affiliate links | **Keep as marketing** |
-| Remote self-hosting setup service | Later (around month 6, after doing each setup 3+ times) |
-| Refurbished mini PCs as homelab starter boxes | Later (year 2: needs stock money, safety checks, WEEE take-back) |
-| Small software tools on the VPS | Build for my own store first |
-| Raspberry Pi kits | Skip (Pi 5 2GB was $77.50 in Oct 2026, thin margins, big UK resellers) |
+| Sales channel | **TikTok Shop UK** (Shopify dropped 2026-12-12) |
+| Brand | **Redleo Lab** |
+| Products | Flat Ethernet cables, phone screen protectors, clean-desk items |
+| Supplier | **CJ Dropshipping**: UK warehouse first, then EU warehouses (DE, PL, CZ, FR) |
+| Stock | No home stock. Best-sellers may later move to CJ private stock in the UK warehouse |
+| Backup suppliers | Banggood UK, Avasam, Go Dropship |
+| Market | United Kingdom, English (Polish only for complex questions) |
+| Website | redas23.com on the Oracle free VPS ([website.md](website.md)) |
+| Domain DNS | Moved from Squarespace to **Cloudflare** (2026-12-12) |
+| Tax (UTR) | **On hold** until everything else is ready |
 
-## Plan to April 2027
-1. **Dec:** finish CJ kit prices; write guide 1 (Tailscale + Oracle VPS).
-2. **Jan:** install Shopify Digital Downloads, add guide 1 as a product and attach it to the Tidy Kit; film the setup.
-3. **Feb:** write the Docker starter stack guide; VPS agent drafts guide outlines and video scripts for me to check.
-4. **Mar:** lab notes on lab.redas23.com as a free sample linking to paid guides; test order end to end.
-5. **Apr:** open with 2 kits and 2–3 guides; grow whatever sells.
+## Why these products
+- Small and light, so cheap to ship and easy to film.
+- Clear "problem → fix" videos (laggy Wi-Fi, cracked screen, messy desk).
+- Stays in my field: networking, phones and home tech.
+- Avoid at the start: chargers, power banks, routers and smart devices
+  (UK electrical safety, battery, WEEE and PSTI rules).
+
+## TikTok Shop rules to plan around (checked Dec 2026, verify before launch)
+- Commission about 9% including payment fees.
+- Sole trader is fine, but needs a **UTR** from HMRC.
+- Orders must be **dispatched in about 2 working days** and arrive in about 4.
+  That is why the UK warehouse comes first: shipping from China is too slow.
+
+## Start-up costs (estimates, not yet checked in CJ)
+- Lean start: about **£160–200** (samples, first ads test).
+- With CJ UK private stock for best-sellers: about **£410–550**.
+
+## AI agents and running costs
+- Agents on the VPS draft TikTok ideas, scripts, captions and reports **2–3 times a week**.
+  I approve and post everything myself.
+- Cost: about **£3–6 a month** without ads (Claude API), about **£55–105 a month** with a small ads budget.
+- Now running: [content agent](../agents/content-agent/README.md).
+
+## Planning documents
+- [Redleo: TikTok Shop UK plan](https://claude.ai/artifact/5SvB9h9J2Hy25U1cC5rHhM) (niches, suppliers, costs)

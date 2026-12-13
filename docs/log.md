@@ -2,6 +2,11 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-13
+- **Promo agent** added to the content agent: drafts 3 posts a week (TikTok + Instagram)
+  that send people to redas23.com before the shop opens. I approve and post. See
+  [agents/content-agent](../agents/content-agent/README.md#promo-agent-added-2026-12-13-promote-redas23com-before-the-shop-opens).
+
 ## 2026-12-12
 - **Pivot:** dropped Shopify. Now selling on **TikTok Shop UK** with CJ dropshipping
   (UK warehouse first, then EU). Products: flat Ethernet cables, phone screen

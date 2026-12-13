@@ -33,7 +33,7 @@ docker run --rm --env-file ~/content-agent/.env -v ~/content-agent/output:/app/o
 
 ## Update the agent (after changing brand.md or agent.py)
 ```
-scp -r ~/redleo-vps-server/agents/content-agent/{brand.md,agent.py} vps:~/content-agent/
+scp -r ~/redleo-vps-server/agents/content-agent/{brand.md,agent.py,promo.md,promo.py,Dockerfile} vps:~/content-agent/
 ssh vps 'cd ~/content-agent && docker build -t content-agent .'
 ```
 
@@ -65,6 +65,25 @@ Spending: console.anthropic.com, then Usage (and Billing for credit left).
 | Cron did nothing | Wrong path or Docker not running | `tail cron.log`, `systemctl status docker` |
 
 Safety: set a **monthly spend limit** in the console (Limits) so a bug can never run up a bill. Rotate the key if it is ever shown on screen or in a video.
+
+## Promo agent (added 2026-12-13): promote redas23.com before the shop opens
+`promo.py` drafts **3 posts a week** (Mon, Wed, Fri) for TikTok and Instagram that send
+people to redas23.com. It reads `brand.md`, `promo.md` (the promo brief) and the live
+website, so posts match what visitors see. It never says the shop is open and never
+gives prices or dates. Saved to `~/content-agent/output/promo/YYYY-MM-DD.md`.
+I check each post, film it and post it myself.
+
+Same image and `.env` as the content agent. Run by hand:
+```
+docker run --rm --env-file ~/content-agent/.env -v ~/content-agent/output:/app/output:Z content-agent python promo.py
+```
+Every Sunday 18:00 UTC (posts ready for the week), add with `crontab -e`:
+```
+0 18 * * 0 docker run --rm --env-file /home/opc/content-agent/.env -v /home/opc/content-agent/output:/app/output:Z content-agent python promo.py >> /home/opc/content-agent/cron.log 2>&1
+```
+Optional: write news for the week into `output/promo/notes.txt`.
+Change the mix or rules in `promo.md`, then copy it to the VPS and rebuild.
+Cost: a few pence per run.
 
 ## Next versions
 - v2: weekly stats report (followers, views, best video, shop clicks)

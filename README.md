@@ -19,7 +19,7 @@ both the setup for the business and a record of what I learn.
 | Domain | DNS on Cloudflare; site served through a Cloudflare Tunnel (no open ports) |
 | Shop | Planning: **TikTok Shop UK**, CJ dropshipping (UK warehouse first, then EU) |
 | Products | Flat Ethernet cables, phone screen protectors, clean-desk items |
-| AI agents | Content agent v1 running on the VPS (drafts video ideas; I approve and post) |
+| AI agents | Content agent v1 running on the VPS (drafts video ideas; I approve and post) + promo agent (3 posts a week sending people to redas23.com) |
 | On hold | UTR (tax number) until everything else is ready |
 | Dropped | Shopify store and the kits + guides plan ([archive](docs/archive/README.md)) |
 

@@ -6,6 +6,9 @@ Networking), and an About section.
 
 Files: [../site/](../site/) (`compose.yaml`, `html/index.html`, `.env.example`).
 
+Pages: `/` (homepage) and `/guide/oracle-vps/` (the Oracle free VPS guide, from
+[oracle-free-vps-guide.md](oracle-free-vps-guide.md); update both together).
+
 ## How it works
 
 ```

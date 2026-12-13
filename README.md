@@ -70,6 +70,7 @@ redleo-vps-server/
 │   ├── website.md          # redas23.com: how it runs, deploy, problems we hit
 │   ├── agents.md           # content + promo agents: what they do, update, check
 │   ├── vps-setup.md        # rebuild the Oracle VPS from scratch
+│   ├── oracle-free-vps-guide.md # beginner guide: build a free Oracle VPS
 │   ├── log.md              # what happened, day by day
 │   └── archive/            # old Shopify plans, kept for history
 ├── site/                   # website: compose.yaml, html/, .env.example

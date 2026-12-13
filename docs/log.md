@@ -3,6 +3,7 @@
 Newest first. Old plans are in [archive/](archive/README.md).
 
 ## 2026-12-13
+- New [oracle-free-vps-guide.md](oracle-free-vps-guide.md): short beginner guide to building a free Oracle Cloud VPS like mine, each step explained.
 - Promo agent deployed to the VPS (Sunday 18:00 cron).
 - New [agents.md](agents.md): what both agents do, how they run, how to update and check them.
 - **Promo agent** added to the content agent: drafts 3 posts a week (TikTok + Instagram)

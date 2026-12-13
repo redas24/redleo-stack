@@ -1,6 +1,7 @@
 # Redleo Lab: who we are (the agent reads this every run)
 
 - Brand: **Redleo Lab**, UK based. Website: redas23.com. Sells on **TikTok Shop UK**.
+- TikTok account: **@reddas24** (https://www.tiktok.com/@reddas24). Use this handle in every TikTok post, caption and call to action.
 - Products: small, useful tech that ships fast:
   - flat Ethernet cables (fix Wi-Fi lag for gaming and streaming)
   - phone screen protectors

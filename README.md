@@ -28,7 +28,7 @@ both the setup for the business and a record of what I learn.
 1. Apply to university
 2. Security updates and backups on the VPS
 3. Pick products in CJ's UK warehouse, order samples
-4. Create @redleolab on TikTok, post product videos
+4. Post product videos on TikTok @reddas24 (https://www.tiktok.com/@reddas24)
 5. Open TikTok Shop UK (needs UTR)
 6. Update the content agent for TikTok Shop, run it 2–3 times a week
 

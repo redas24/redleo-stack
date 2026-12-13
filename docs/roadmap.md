@@ -8,7 +8,7 @@ I'm learning as I go. Dates are targets, not promises.
 2. **Keep the server safe:** security updates and backups on the VPS
 3. **Pick products:** find flat Ethernet cables, screen protectors and desk items in
    CJ's **UK warehouse**, check prices and margins, order samples
-4. **TikTok:** create the @redleolab account, start posting product videos
+4. **TikTok:** use @reddas24 (https://www.tiktok.com/@reddas24), start posting product videos
 5. **TikTok Shop UK:** open the shop when samples are good (needs a UTR, on hold until then)
 6. **Agents:** update the content agent for TikTok Shop and run it 2–3 times a week
 
@@ -44,7 +44,7 @@ build on it.
 ## 3–5. Shop
 - [ ] List 3–5 products in CJ UK warehouse (EU as backup); target cost and sale price for each
 - [ ] Order samples, film them
-- [ ] Create @redleolab on TikTok, post 2–3 videos a week
+- [ ] Post 2–3 videos a week on TikTok @reddas24
 - [ ] Get a UTR (sole trader), then open TikTok Shop UK and link CJ
 - [ ] Add TikTok Shop links to redas23.com
 

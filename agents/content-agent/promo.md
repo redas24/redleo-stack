@@ -7,7 +7,7 @@ Build followers and site visits now, so people are already waiting when the
 Redleo Lab TikTok Shop opens. Every post points to **redas23.com** (link in bio).
 
 ## Where
-- TikTok and Instagram (Reels or photo carousel), business account @redleolab.
+- TikTok account @reddas24 (https://www.tiktok.com/@reddas24), and Instagram (Reels or photo carousel; handle still to confirm, planned as @redleolab).
 - The person posts by hand after reading the draft. Nothing is posted automatically.
 
 ## What the site has (push one part per post, rotate them)

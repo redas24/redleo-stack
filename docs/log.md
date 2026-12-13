@@ -3,6 +3,7 @@
 Newest first. Old plans are in [archive/](archive/README.md).
 
 ## 2026-12-13
+- The Oracle VPS guide is now a page on the site: redas23.com/guide/oracle-vps/, linked from the homepage.
 - New [oracle-free-vps-guide.md](oracle-free-vps-guide.md): short beginner guide to building a free Oracle Cloud VPS like mine, each step explained.
 - Promo agent deployed to the VPS (Sunday 18:00 cron).
 - New [agents.md](agents.md): what both agents do, how they run, how to update and check them.

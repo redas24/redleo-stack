@@ -73,6 +73,9 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .stack div{border:1px solid #2e333c;border-radius:12px;padding:16px}
 .stack b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px}
 .stack span{font-size:14px;color:#a3a9b5}
+.guide{display:block;margin-top:28px;padding:22px 24px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;max-width:560px}
+.guide small{font-size:13px;font-weight:600;opacity:.85}.guide b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.2;margin:2px 0 4px}.guide span{font-size:15px;opacity:.92}
+.guide:hover b{text-decoration:underline}.guide:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
 @media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 .about p{color:var(--mut);margin:0 0 14px;max-width:560px}
@@ -95,7 +98,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <body>
 <header><div class="w">
 <a class="logo" href="#top">Redleo<b>.</b>Lab</a>
-<nav><a href="#ads">Promos</a><a href="#shop">Shop</a><a href="#journey">My journey</a><a href="#about">About</a><a class="tt" href="https://www.tiktok.com/@redleolab">TikTok</a></nav>
+<nav><a href="#ads">Promos</a><a href="#shop">Shop</a><a href="#journey">My journey</a><a href="/guide/oracle-vps/">Guide</a><a href="#about">About</a><a class="tt" href="https://www.tiktok.com/@redleolab">TikTok</a></nav>
 </div></header>
 
 <main id="top">
@@ -159,6 +162,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <div class="head"><div><h2>My road back into networking</h2><p>I studied networking years ago, then life went another way. Now I'm getting back in by building a real setup at home and in the cloud, and logging every step here.</p></div></div>
 <ol class="tl" id="tl"></ol>
 <div class="stack" id="stack"></div>
+<a class="guide" href="/guide/oracle-vps/"><small>Guide</small><b>How I built a free VPS on Oracle Cloud</b><span>7 beginner steps, each one explained &#8594;</span></a>
 </div></section>
 
 <section id="about"><div class="w about">
@@ -217,7 +221,7 @@ const tl=[
  {w:'Then',d:'#8a909c',h:'HND Computing (Networking)',p:'Routing, switching, subnets, cabling. The foundation.'},
  {w:'The gap',d:'#8a909c',h:'Years away from it',p:'Other work. The skills went quiet, but not away.'},
  {w:'Dec 2026',d:'#1D5FD1',h:'Homelab "redlab"',p:'Linux box with Docker, firewall, fail2ban and Tailscale.'},
- {w:'Dec 2026',d:'#1D5FD1',h:'Cloud server',p:'Oracle free tier ARM VPS, SSH reachable only over Tailscale.'},
+ {w:'Dec 2026',d:'#1D5FD1',h:'Cloud server',p:'Oracle free tier ARM VPS, SSH reachable only over Tailscale. <a href="/guide/oracle-vps/">Read the guide</a>.'},
  {w:'Now',d:'#D7261E',h:'This site + AI agents',p:'Caddy, Cloudflare Tunnel, and an agent that drafts content for the shop.',now:1},
  {w:'Next',d:'#8a909c',h:'Deeper networking',p:'VLANs, a 10-inch rack, monitoring. The plan, not done yet.'}
 ];

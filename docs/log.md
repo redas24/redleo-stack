@@ -2,6 +2,9 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-14
+- Test batch of 3 Linux CLI TikTok videos (about 34 s, silent, vertical): tiling WM (Hyprland), tmux, ranger + Neovim. Captions, hashtags and the render script are in [video/linux-cli-batch-1](../video/linux-cli-batch-1/README.md). The MP4s are not in the repo; they are in project files.
+
 ## 2026-12-13
 - First test TikTok video made from the Oracle guide: 35 s, vertical. Not posted yet (planned for @reddas24). Caption and voiceover script: [video/caption-and-script.md](../video/caption-and-script.md).
 - The Oracle VPS guide is now a page on the site: redas23.com/guide/oracle-vps/, linked from the homepage.

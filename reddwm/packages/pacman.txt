@@ -1,0 +1,38 @@
+# reddwm package list for pacstrap (one package per line, # starts a comment).
+# Installed into the new system by install/install-to-disk.sh.
+
+# Base system and kernel
+base
+linux
+linux-firmware
+grub
+efibootmgr            # only needed on UEFI machines, harmless on BIOS
+networkmanager
+sudo
+curl
+
+# Build tools (needed to compile dwm from source)
+base-devel
+pkgconf
+git
+vim
+
+# Xorg
+xorg-server
+xorg-xinit
+xorg-xsetroot         # sets the root window name (status bar)
+xorg-setxkbmap        # keyboard layout
+xorg-xrandr
+
+# Libraries dwm links against
+libx11
+libxinerama
+libxft
+freetype2
+fontconfig
+ttf-dejavu
+
+# Everyday apps
+kitty                 # terminal
+zsh                   # shell
+dmenu                 # launcher (Super+p)

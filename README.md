@@ -88,6 +88,7 @@ _Screenshot coming soon: it will go here once the first VirtualBox build works._
 ```
 redleo-vps-server/
 ├── README.md               # this page
+├── LICENSE                 # MIT
 ├── CONTRIBUTING.md         # how to report problems and suggest changes
 ├── docs/
 │   ├── roadmap.md          # priorities, uni application, 12-month plan
@@ -103,6 +104,10 @@ redleo-vps-server/
 └── agents/
     └── content-agent/      # content agent + promo agent (Docker + Claude API)
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
 
 ## Contributing
 

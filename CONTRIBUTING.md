@@ -23,5 +23,4 @@ Redleo Lab. reddwm, a small Arch Linux and dwm desktop, is built here in the ope
 
 ## Replies
 
-This is a one-person project, so replies can take a few days. Until a license is added to
-this repo, ask before reusing its code in your own project.
+This is a one-person project, so replies can take a few days. The code is MIT licensed (see [LICENSE](LICENSE)).

@@ -10,6 +10,18 @@ both the setup for the business and a record of what I learn.
 
 ---
 
+## Start here
+
+New to this repo? Pick what interests you:
+
+- **Build a free cloud server:** [docs/oracle-free-vps-guide.md](docs/oracle-free-vps-guide.md)
+  walks through an Oracle Cloud free-tier VPS step by step, with the reason behind each step.
+- **Try a minimal Linux desktop:** [reddwm/](reddwm/README.md) is an Arch Linux and dwm
+  setup that you can test in VirtualBox.
+- **See how the pieces connect:** [How it fits together](#how-it-fits-together) below.
+
+---
+
 ## Status (2026-12-12)
 
 | Area | Status |
@@ -69,11 +81,14 @@ system, the dwm `config.h`, and dotfiles. It is a base build and has not been ru
 end to end in a VM yet. The plan is to publish it as its own GitHub repo and on
 redas23.com within about three months.
 
+_Screenshot coming soon: it will go here once the first VirtualBox build works._
+
 ## Repo layout
 
 ```
 redleo-vps-server/
 ├── README.md               # this page
+├── CONTRIBUTING.md         # how to report problems and suggest changes
 ├── docs/
 │   ├── roadmap.md          # priorities, uni application, 12-month plan
 │   ├── business-model.md   # TikTok Shop plan, products, suppliers, costs
@@ -88,6 +103,11 @@ redleo-vps-server/
 └── agents/
     └── content-agent/      # content agent + promo agent (Docker + Claude API)
 ```
+
+## Contributing
+
+Questions, ideas and fixes are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to
+open an issue or a pull request.
 
 ## Security rules
 

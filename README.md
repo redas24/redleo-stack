@@ -20,6 +20,7 @@ both the setup for the business and a record of what I learn.
 | Shop | Planning: **TikTok Shop UK**, CJ dropshipping (UK warehouse first, then EU) |
 | Products | Flat Ethernet cables, phone screen protectors, clean-desk items |
 | AI agents | Content agent v1 running on the VPS (drafts video ideas; I approve and post) + promo agent (3 posts a week sending people to redas23.com) |
+| reddwm | Base build in [reddwm/](reddwm/README.md): Arch + dwm installer, not yet tested in a VM |
 | On hold | UTR (tax number) until everything else is ready |
 | Dropped | Shopify store and the kits + guides plan ([archive](docs/archive/README.md)) |
 
@@ -59,6 +60,15 @@ Details and checklists: [docs/roadmap.md](docs/roadmap.md)
 - **VPS**: always on. Runs the website and the agents.
 - **Agents draft, I decide.** Anything that spends money, posts publicly or talks to a customer needs my approval.
 
+## reddwm (part of Redleo Lab)
+
+reddwm is a small, lightweight Linux desktop built on **Arch Linux** and the
+[dwm](https://dwm.suckless.org/) window manager, for VirtualBox and an old laptop.
+The code lives in [`reddwm/`](reddwm/README.md): an installer for a minimal Arch
+system, the dwm `config.h`, and dotfiles. It is a base build and has not been run
+end to end in a VM yet. The plan is to publish it as its own GitHub repo and on
+redas23.com within about three months.
+
 ## Repo layout
 
 ```
@@ -74,6 +84,7 @@ redleo-vps-server/
 │   ├── log.md              # what happened, day by day
 │   └── archive/            # old Shopify plans, kept for history
 ├── site/                   # website: compose.yaml, html/, .env.example
+├── reddwm/                 # custom Linux desktop: Arch installer, dwm config (see reddwm/README.md)
 └── agents/
     └── content-agent/      # content agent + promo agent (Docker + Claude API)
 ```

@@ -37,5 +37,5 @@ Full research and sources: [IT-friendly online business niches for Redleo Lab](h
 1. **Dec:** finish CJ kit prices; write guide 1 (Tailscale + Oracle VPS).
 2. **Jan:** install Shopify Digital Downloads, add guide 1 as a product and attach it to the Tidy Kit; film the setup.
 3. **Feb:** write the Docker starter stack guide; VPS agent drafts guide outlines and video scripts for me to check.
-4. **Mar:** lab notes on lab.redas23.com as a free sample linking to paid guides; test order end to end.
+4. **Mar:** lab notes on lab.redas24.com as a free sample linking to paid guides; test order end to end.
 5. **Apr:** open with 2 kits and 2–3 guides; grow whatever sells.

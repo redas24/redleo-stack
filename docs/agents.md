@@ -6,7 +6,7 @@ film, and post myself. Nothing is posted automatically.
 | Agent | What it writes | When | Where the drafts go (on the VPS) |
 |---|---|---|---|
 | **Content agent** (`agent.py`) | 3 TikTok product video ideas: hook, shot list, voiceover, caption, hashtags | Monday 08:00 UTC | `~/content-agent/output/YYYY-MM-DD.md` |
-| **Promo agent** (`promo.py`) | 3 posts (Mon/Wed/Fri) for TikTok + Instagram that send people to redas23.com before the shop opens | Sunday 18:00 UTC | `~/content-agent/output/promo/YYYY-MM-DD.md` |
+| **Promo agent** (`promo.py`) | 3 posts (Mon/Wed/Fri) for TikTok + Instagram that send people to redas24.com before the shop opens | Sunday 18:00 UTC | `~/content-agent/output/promo/YYYY-MM-DD.md` |
 
 UTC is UK time in winter (one hour behind UK time in summer).
 
@@ -17,7 +17,7 @@ cron on the VPS ──► docker run content-agent ──► Claude API ──�
                         │
                         ├─ reads brand.md   (who Redleo Lab is: products, voice, rules)
                         ├─ reads promo.md   (promo agent only: what to push, weekly mix)
-                        ├─ reads redas23.com (promo agent only: the live site text)
+                        ├─ reads redas24.com (promo agent only: the live site text)
                         └─ reads the last 4 drafts, so ideas don't repeat
 ```
 
@@ -103,7 +103,7 @@ docker run --rm --env-file ~/content-agent/.env -v ~/content-agent/output:/app/o
 | `400` "credit balance is too low" | No API credit left | Add credit in the console under Billing |
 | `Permission denied` writing `output/` | SELinux | Keep `:Z` at the end of the `-v` mount |
 | `can't open file '/app/promo.py'` | Image was built before the promo agent was added | Copy the files and rebuild (update steps above) |
-| Promo draft starts with "could not read redas23.com" | Website was down during the run | Check the site (see [website.md](website.md)), then run the promo agent by hand |
+| Promo draft starts with "could not read redas24.com" | Website was down during the run | Check the site (see [website.md](website.md)), then run the promo agent by hand |
 | No new file after Monday/Sunday | Cron line missing or Docker stopped | `crontab -l`, `systemctl status docker`, `tail ~/content-agent/cron.log` |
 
 More detail and the first-time setup: [agents/content-agent/README.md](../agents/content-agent/README.md).

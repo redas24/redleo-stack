@@ -1,4 +1,4 @@
-# Website: redas23.com (live since 2026-12-12)
+# Website: redas24.com (live since 2026-12-12)
 
 A one-page portfolio site: product promos, a TikTok Shop section ("coming soon"),
 a timeline of my road back into networking (starting from my HND in Computing
@@ -24,7 +24,7 @@ Visitor ──► Cloudflare (DNS + HTTPS) ──► Cloudflare Tunnel "redleo-v
 
 - **No ports are open** on the VPS. `cloudflared` connects out to Cloudflare.
 - The tunnel is **remotely managed** in Cloudflare Zero Trust. Its public hostnames
-  `redas23.com` and `www.redas23.com` point to `http://web:80`.
+  `redas24.com` and `www.redas24.com` point to `http://web:80`.
 - DNS: nameservers moved from Squarespace to Cloudflare on 2026-12-12; zone is active.
 
 ## Deploy or update the site
@@ -48,7 +48,7 @@ The tunnel token goes in **`~/site/.env`** (copy `.env.example`). It is in
 ```bash
 docker compose ps             # web and tunnel both "running"
 docker compose logs tunnel    # "Registered tunnel connection" lines
-curl -I https://redas23.com   # from any machine: HTTP 200
+curl -I https://redas24.com   # from any machine: HTTP 200
 ```
 
 ## Problems we hit

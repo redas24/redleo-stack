@@ -1,10 +1,10 @@
-# Promo brief: get people to redas23.com before the shop opens (the promo agent reads this every run)
+# Promo brief: get people to redas24.com before the shop opens (the promo agent reads this every run)
 
 Read this together with brand.md. Where they differ, this file wins for promo posts.
 
 ## Goal
 Build followers and site visits now, so people are already waiting when the
-Redleo Lab TikTok Shop opens. Every post points to **redas23.com** (link in bio).
+Redleo Lab TikTok Shop opens. Every post points to **redas24.com** (link in bio).
 
 ## Where
 - TikTok account @reddas24 (https://www.tiktok.com/@reddas24), and Instagram (Reels or photo carousel; handle still to confirm, planned as @redleolab).
@@ -19,7 +19,7 @@ Redleo Lab TikTok Shop opens. Every post points to **redas23.com** (link in bio)
 4. **About**: small UK one-person brand, honest, helpful.
 
 ## Mix each week (3 posts)
-- 2 posts about products or tips that end with "more on redas23.com".
+- 2 posts about products or tips that end with "more on redas24.com".
 - At most 1 post about the person behind the brand (the road back into networking),
   told as "why you can trust these picks", not as a diary.
 

@@ -40,7 +40,7 @@ STATUS_BG = (38, 110, 70)
 NVIM_STATUS = (58, 70, 94)
 LH = 44  # terminal line height
 
-BRAND_WM = "redas23.com  ·  @reddas24"
+BRAND_WM = "redas24.com  ·  @reddas24"
 
 
 # ---------- timeline helpers ----------
@@ -176,7 +176,7 @@ def scene_end(d, sub):
         d.text(((W - w) / 2, y), s, font=f, fill=c)
 
     center(620, "REDLEO LAB", f0, ACCENT)
-    center(740, "redas23.com", f1, FG)
+    center(740, "redas24.com", f1, FG)
     center(920, "@reddas24", f2, ACCENT)
     center(1060, sub, f3, GREY)
 

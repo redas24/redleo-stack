@@ -3,7 +3,7 @@
 # redleo-vps-server
 
 Home lab and (later) VPS infrastructure for a **one-person dropshipping company** on
-[redas23.com](https://redas23.com), run day to day by AI agents.
+[redas24.com](https://redas24.com), run day to day by AI agents.
 
 This repo is also a learning journal. I'm a beginner and I'm learning as I go; the
 roadmap below is a 12-month learning curve, not a promise of dates.
@@ -43,7 +43,7 @@ money, refunds money, or talks to a customer in a new way.**
 | fail2ban | Block brute-force login attempts |
 | Tailscale | Private network to reach redlab (and later the VPS) from anywhere |
 
-**Domain:** redas23.com (registered at Squarespace, connected to Shopify and working since 2026-12-08)
+**Domain:** redas24.com (registered at Squarespace, connected to Shopify and working since 2026-12-08)
 
 **VPS:** not yet. Planned for later (see roadmap).
 
@@ -63,7 +63,7 @@ money, refunds money, or talks to a customer in a new way.**
 | Supplier | CJ Dropshipping, China warehouse (UK warehouse lacks most kit parts; changed 2026-12-10) |
 | Store platform | Shopify |
 | Store brand | **Redleo Lab** |
-| Domain | redas23.com connected to Shopify (working) |
+| Domain | redas24.com connected to Shopify (working) |
 
 ### Planning documents
 - [Niche plan](https://claude.ai/artifact/6ddiEQmqMNaLJc1jcyYCde)
@@ -112,7 +112,7 @@ Redleo Lab design applied to the Shopify store:
 ```
             Customers
                 │
-        redas23.com (store)
+        redas24.com (store)
                 │
    ┌────────────┴────────────┐
    │  Shopify (Redleo Lab)   │◄──── CJ Dropshipping (China whs)  
@@ -143,7 +143,7 @@ Each phase lists what I **build** and what I **learn**. If a phase takes longer,
 - [ ] Learn Git basics: clone, commit, push, branches
 - [ ] Learn Docker basics: `docker compose up`, volumes, logs
 - [x] Decide niche, market, store platform and budget (see Decisions and progress)
-- [x] Connect redas23.com to Shopify
+- [x] Connect redas24.com to Shopify
 - [x] Build the Redleo Lab store on Shopify (theme, kits, pages, menus), password-protected until launch
 - [ ] Sign up to CJ Dropshipping, check kit prices, ask about one-parcel kits
 - **Learn:** Linux command line, Git, Docker, how dropshipping actually works

@@ -1,4 +1,4 @@
-"""Redleo Lab promo agent: drafts this week's 3 posts that promote redas23.com before the shop opens.
+"""Redleo Lab promo agent: drafts this week's 3 posts that promote redas24.com before the shop opens.
 Saves to output/promo/YYYY-MM-DD.md. It only drafts. The person approves and posts."""
 import datetime
 import html
@@ -12,7 +12,7 @@ import anthropic
 HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(os.environ.get("OUTPUT_DIR", HERE / "output")) / "promo"
 MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")
-SITE = os.environ.get("SITE_URL", "https://redas23.com")
+SITE = os.environ.get("SITE_URL", "https://redas24.com")
 
 
 def site_text() -> str:
@@ -54,7 +54,7 @@ For each post:
 - Hook: on-screen text for the first 2 seconds
 - What to film or photograph (numbered, max 5 steps)
 - Voiceover or slide text (short)
-- TikTok caption (under 150 characters, ends with "link in bio: redas23.com")
+- TikTok caption (under 150 characters, ends with "link in bio: redas24.com")
 - Instagram caption (can be a little longer)
 - 5 hashtags (mix of big and small UK ones)
 - Best time to post (UK time)

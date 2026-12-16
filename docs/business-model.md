@@ -1,7 +1,7 @@
 # Business model (current, decided 2026-12-12)
 
 Redleo Lab sells small, fast-shipping tech on **TikTok Shop UK**. AI agents on the VPS
-help with TikTok promotion and marketing. The website **redas23.com** is a portfolio:
+help with TikTok promotion and marketing. The website **redas24.com** is a portfolio:
 product promos, a link to the TikTok Shop, and my road back into networking.
 
 Old plans (Shopify kits, digital guides, build-in-public) are in [archive/](archive/README.md).
@@ -17,7 +17,7 @@ Old plans (Shopify kits, digital guides, build-in-public) are in [archive/](arch
 | Stock | No home stock. Best-sellers may later move to CJ private stock in the UK warehouse |
 | Backup suppliers | Banggood UK, Avasam, Go Dropship |
 | Market | United Kingdom, English (Polish only for complex questions) |
-| Website | redas23.com on the Oracle free VPS ([website.md](website.md)) |
+| Website | redas24.com on the Oracle free VPS ([website.md](website.md)) |
 | Domain DNS | Moved from Squarespace to **Cloudflare** (2026-12-12) |
 | Tax (UTR) | **On hold** until everything else is ready |
 

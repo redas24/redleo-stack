@@ -7,13 +7,13 @@ Newest first. Old plans are in [archive/](archive/README.md).
 
 ## 2026-12-13
 - First test TikTok video made from the Oracle guide: 35 s, vertical. Not posted yet (planned for @reddas24). Caption and voiceover script: [video/caption-and-script.md](../video/caption-and-script.md).
-- The Oracle VPS guide is now a page on the site: redas23.com/guide/oracle-vps/, linked from the homepage.
+- The Oracle VPS guide is now a page on the site: redas24.com/guide/oracle-vps/, linked from the homepage.
 - New [oracle-free-vps-guide.md](oracle-free-vps-guide.md): short beginner guide to building a free Oracle Cloud VPS like mine, each step explained.
 - Promo agent deployed to the VPS (Sunday 18:00 cron).
 - New [agents.md](agents.md): what both agents do, how they run, how to update and check them.
 - **Promo agent** added to the content agent: drafts 3 posts a week (TikTok + Instagram)
-  that send people to redas23.com before the shop opens. I approve and post. See
-  [agents/content-agent](../agents/content-agent/README.md#promo-agent-added-2026-12-13-promote-redas23com-before-the-shop-opens).
+  that send people to redas24.com before the shop opens. I approve and post. See
+  [agents/content-agent](../agents/content-agent/README.md#promo-agent-added-2026-12-13-promote-redas24com-before-the-shop-opens).
 
 ## 2026-12-12
 - **Pivot:** dropped Shopify. Now selling on **TikTok Shop UK** with CJ dropshipping
@@ -21,7 +21,7 @@ Newest first. Old plans are in [archive/](archive/README.md).
   protectors, clean-desk items. Name stays **Redleo Lab**. UTR on hold.
 - Dropped the "learning projects" video angle; TikTok is for products only.
 - Domain DNS moved from Squarespace to **Cloudflare**; zone active.
-- **redas23.com is live**: portfolio site on the Oracle VPS (Caddy + Cloudflare Tunnel in Docker). See [website.md](website.md).
+- **redas24.com is live**: portfolio site on the Oracle VPS (Caddy + Cloudflare Tunnel in Docker). See [website.md](website.md).
 - Repo reorganised: plan, roadmap and priorities rewritten; old Shopify plans archived.
 - **Next personal step: apply for university.**
 

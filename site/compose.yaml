@@ -5,6 +5,12 @@ services:
     command: caddy file-server --root /srv --listen :80
     volumes:
       - ./html:/srv:ro
+  preview:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    command: caddy file-server --root /srv --listen :80
+    volumes:
+      - ./preview:/srv:ro
   tunnel:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped

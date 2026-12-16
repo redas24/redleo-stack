@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>redas23.com news site preview (full scale)</title>
+<meta name="claude:search" content="Full-page preview of redas23.com, a news site on hacking, cybersecurity, networking, Linux and backend engineering, with a secondary portfolio section. Gruvbox-style dark theme, readable for general audiences, with topic filters and today's linked headlines.">
+<style>
+  :root{
+    --bg:#282828; --bg1:#32302f; --bg2:#3c3836; --line:#504945;
+    --fg:#ebdbb2; --fg2:#d5c4a1; --muted:#bdae93;
+    --yellow:#fabd2f; --green:#b8bb26; --aqua:#8ec07c; --blue:#83a598; --orange:#fe8019; --red:#fb4934;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-decoration:underline;text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header.site{background:var(--bg1);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none;letter-spacing:.2px}
+  .logo span{color:var(--muted);font-weight:400}
+  nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{display:block;padding:7px 12px;border-radius:6px;color:var(--fg2);text-decoration:none}
+  nav.main a:hover{background:var(--bg2);color:var(--fg)}
+  nav.main a[aria-current="true"]{background:var(--bg2);color:var(--yellow)}
+  .hero{padding:44px 0 26px}
+  .hero h1{font-size:clamp(30px,4.2vw,44px);line-height:1.15;margin:0 0 12px;color:var(--fg);letter-spacing:-.01em}
+  .hero p{margin:0;color:var(--fg2);max-width:62ch;font-size:18px}
+  .date{color:var(--muted);font-size:15px;margin-top:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+  .chip{font:inherit;font-size:15px;background:var(--bg1);color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .chip:hover{border-color:var(--muted);color:var(--fg)}
+  .chip[aria-pressed="true"]{background:var(--yellow);color:#1d2021;border-color:var(--yellow);font-weight:700}
+  .chip .n{color:var(--muted);margin-left:4px}
+  .chip[aria-pressed="true"] .n{color:#3c3836}
+  section.block{padding:30px 0 10px}
+  h2{font-size:24px;margin:0 0 6px;color:var(--fg)}
+  .lede{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .story-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .story{background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .story[hidden]{display:none}
+  .story .tags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+  .tag{border-radius:4px;padding:2px 8px;background:var(--bg2);color:var(--fg2);font-weight:600}
+  .tag.sec{color:var(--red)}
+  .tag.net{color:var(--blue)}
+  .tag.linux{color:var(--yellow)}
+  .tag.back{color:var(--green)}
+  .tag.ops{color:var(--orange)}
+  .story h3{font-size:19px;line-height:1.35;margin:0 0 6px;font-weight:700}
+  .story h3 a{color:var(--fg);text-decoration:none}
+  .story h3 a:hover{color:var(--yellow);text-decoration:underline}
+  .meta{font-size:14px;color:var(--muted)}
+  .empty{background:var(--bg1);border:1px dashed var(--line);border-radius:10px;padding:18px 20px;color:var(--fg2)}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;color:var(--fg2);font-size:15px;margin:18px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--fg2);font-size:15px}
+  .placeholder{color:var(--orange);font-size:14px;margin-top:8px}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#news">Skip to news</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top">redas23<span>.com</span></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#news" aria-current="true">News</a></li>
+        <li><a href="#topics">Topics</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>Security, networking, Linux and backend news, explained clearly.</h1>
+      <p>Daily headlines on hacking and cybersecurity, networking, Linux and backend engineering, with a short plain-language note on why each story matters.</p>
+      <p class="date">Today: Wednesday, 16 December 2026</p>
+    </div>
+
+    <section id="news" class="block" aria-labelledby="news-h">
+      <h2 id="news-h">Today's headlines</h2>
+      <p class="lede">Filter by topic. Every headline links to its original source.</p>
+
+      <div class="chips" role="group" aria-label="Filter by topic">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All <span class="n">13</span></button>
+        <button class="chip" type="button" data-f="security" aria-pressed="false">Security <span class="n">7</span></button>
+        <button class="chip" type="button" data-f="networking" aria-pressed="false">Networking <span class="n">1</span></button>
+        <button class="chip" type="button" data-f="linux" aria-pressed="false">Linux <span class="n">0</span></button>
+        <button class="chip" type="button" data-f="backend" aria-pressed="false">Backend <span class="n">2</span></button>
+        <button class="chip" type="button" data-f="devops" aria-pressed="false">DevOps <span class="n">7</span></button>
+      </div>
+
+      <ol class="story-list" id="stories">
+        <li class="story" data-topics="security devops">
+          <div class="tags"><span class="tag sec">Security</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://devops.com/hashicorp-suspends-hcp-terraform-cloud-service-after-intrusion">HashiCorp suspends HCP Terraform Cloud service after an intrusion</a></h3>
+          <div class="meta">DevOps.com &middot; Dec 11, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html">Bex supply chain attack dumps production secrets into public GitHub Actions logs</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html">Flawed signatures let researchers recover 678 Bitcoin Taproot private keys</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html">Apple iOS 27.3 brings back an iCloud Private Relay bug that exposes real IP addresses</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">Suspected AI agent exploits a critical Citrix NetScaler flaw and steals configs in a six-hour attack</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://www.bleepingcomputer.com/">Self-spreading malware scans for and exploits vulnerable IIS and ASP.NET servers</a></h3>
+          <div class="meta">BleepingComputer &middot; front page, undated</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://www.bleepingcomputer.com/">Popup Maker WordPress plugin notification feed abused to push malicious JavaScript</a></h3>
+          <div class="meta">BleepingComputer &middot; front page, undated</div>
+        </li>
+        <li class="story" data-topics="networking devops">
+          <div class="tags"><span class="tag net">Networking</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/">Cloudflare cuts DNS build delay and memory use with targeted zone builds</a></h3>
+          <div class="meta">InfoQ &middot; Dec 14, 2026</div>
+        </li>
+        <li class="story" data-topics="backend devops">
+          <div class="tags"><span class="tag back">Backend</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/">Jaeger previews AI-assisted troubleshooting for OpenTelemetry traces</a></h3>
+          <div class="meta">InfoQ &middot; Dec 16, 2026</div>
+        </li>
+        <li class="story" data-topics="devops">
+          <div class="tags"><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/aws-assurance-ga/">AWS Assurance automates audit evidence across accounts and AI agents</a></h3>
+          <div class="meta">InfoQ &middot; Dec 16, 2026</div>
+        </li>
+        <li class="story" data-topics="devops">
+          <div class="tags"><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/azure-devops-copilot/">Azure DevOps integration arrives in the GitHub Copilot app</a></h3>
+          <div class="meta">InfoQ &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="devops">
+          <div class="tags"><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/microsoft-outage-resilience/">Microsoft 365 outage exposes weaknesses in cloud resilience and incident response</a></h3>
+          <div class="meta">InfoQ &middot; Dec 14, 2026</div>
+        </li>
+        <li class="story" data-topics="backend devops">
+          <div class="tags"><span class="tag back">Backend</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://devops.com/encore-adds-open-source-sdk-to-ai-platform-for-configuring-cloud-services">Encore adds an open source SDK to its AI platform for configuring cloud services</a></h3>
+          <div class="meta">DevOps.com &middot; Dec 9, 2026</div>
+        </li>
+      </ol>
+      <p class="note">Linux news is not wired up yet, so that filter is empty for now. Networking has one story today. The feeds will be expanded before launch.</p>
+      <div class="empty" id="empty" hidden>No headlines for this topic today.</div>
+    </section>
+
+    <section id="topics" class="block" aria-labelledby="topics-h">
+      <h2 id="topics-h">What we cover</h2>
+      <p class="lede">Five topics, each with its own feed and a short explainer.</p>
+      <div class="grid">
+        <div class="card"><h3>Hacking and security</h3><p>Breaches, vulnerabilities and attacks, with what they mean for you and how to protect yourself.</p></div>
+        <div class="card"><h3>Networking</h3><p>DNS, routing, VPNs and the infrastructure that keeps things reachable.</p></div>
+        <div class="card"><h3>Linux</h3><p>Kernel releases, distributions and tooling, written for people who run real systems.</p></div>
+        <div class="card"><h3>Backend engineering</h3><p>APIs, databases, observability and the practices that keep services reliable.</p></div>
+        <div class="card"><h3>DevOps</h3><p>CI/CD, cloud platforms, infrastructure as code and incident response.</p></div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="block" aria-labelledby="portfolio-h">
+      <h2 id="portfolio-h">Portfolio</h2>
+      <p class="lede">Selected projects. A smaller part of the site.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Example project one</h3>
+          <p>One line on what this does and why it matters.</p>
+          <p class="placeholder">[placeholder] Replace with a real repo from github.com/redas24.</p>
+        </div>
+        <div class="card">
+          <h3>Example project two</h3>
+          <p>One line on the problem it solves.</p>
+          <p class="placeholder">[placeholder] Replace with a real repo from github.com/redas24.</p>
+        </div>
+      </div>
+      <p class="sub">GitHub stats and the full repo list will appear here once the profile can be read.</p>
+    </section>
+
+    <section id="about" class="block" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>[placeholder] A short bio goes here: who writes the site, the background, and how the news is chosen and checked.</p>
+      <p>Contact: <a href="https://github.com/redas24">github.com/redas24</a></p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">redas23.com &middot; Preview of the news-first layout. Headlines link to the original sources.</div>
+</footer>
+
+<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var stories = Array.prototype.slice.call(document.querySelectorAll('#stories .story'));
+  var empty = document.getElementById('empty');
+  function apply(f) {
+    var shown = 0;
+    stories.forEach(function (s) {
+      var ok = f === 'all' || (' ' + s.dataset.topics + ' ').indexOf(' ' + f + ' ') !== -1;
+      s.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown !== 0;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+})();
+</script>
+</body>
+</html>

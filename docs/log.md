@@ -2,6 +2,11 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-18
+- **Main domain is redas23.com.** redas24.com will redirect to it with a permanent 301 (Caddy in `site/Caddyfile`).
+- **Merge:** the rednews-lab news site is merged into this repo: news pipeline in `news/`, pages in `site/html/`. Homepage in the dark Gruvbox look with Redleo red and blue accents, plus a Redleo Lab shop section.
+- Design proposals A, B and C were shown; the person chose **A** (dark Gruvbox + Redleo accents).
+
 ## 2026-12-14
 - Test batch of 3 Linux CLI TikTok videos (about 34 s, silent, vertical): tiling WM (Hyprland), tmux, ranger + Neovim. Captions, hashtags and the render script are in [video/linux-cli-batch-1](../video/linux-cli-batch-1/README.md). The MP4s are not in the repo; they are in project files.
 

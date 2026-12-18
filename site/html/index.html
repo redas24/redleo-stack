@@ -3,232 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redleo Lab</title>
-<meta name="claude:search" content="Portfolio website for Redleo Lab: a TikTok Shop store for Ethernet cables, phone screen protectors and clean-desk gear, plus a personal timeline of getting back into computer networking. White page with ink, red and blue, a drawn network illustration, a sideways gallery of product ad cards, a shop section and a learning journey timeline.">
-<meta name="description" content="Redleo Lab: Ethernet, screen protectors and clean-desk gear on TikTok Shop. Plus my road back into networking.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<title>redas23.com: security, networking, Linux and backend news</title>
+<meta name="description" content="Daily headlines on hacking and cybersecurity, networking, Linux and backend engineering, each linked to its original source.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1114);--ink:light-dark(#14161A,#eef0f3);--mut:light-dark(#5b6170,#a3a9b5);--line:light-dark(#e6e8ec,#262a31);--soft:light-dark(#f4f5f7,#171a1f);--red:#D7261E;--blue:#1D5FD1;--deep:#14161A}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
-a{color:inherit}
-.w{max-width:1240px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.logo{font-size:21px;font-weight:700;text-decoration:none}.logo b{color:var(--red)}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}nav a:hover{background:var(--soft)}
-nav .tt{background:var(--ink);color:var(--bg)}nav .tt:hover{background:var(--red);color:#fff}
-@media(max-width:700px){nav a:not(.tt){display:none}}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center;padding:56px 20px 64px}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:36px}}
-.hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.04;margin-bottom:18px}
-.hero p{font-size:18px;color:var(--mut);max-width:520px;margin:0 0 28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;margin:0 8px 8px 0}
-.btn.o{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
-a:focus-visible,.nb:focus-visible,.ads:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.art{background:var(--deep);border-radius:20px;aspect-ratio:6/5;overflow:hidden}
-.art svg{width:100%;height:100%;display:block}
-section{padding:72px 0;border-top:1px solid var(--line)}
-.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.head h2,.h2{font-size:clamp(30px,4vw,44px);line-height:1.05}
-.head p{color:var(--mut);max-width:560px;margin:8px 0 0}
-.nbs{display:flex;gap:8px}
-.nb{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
-.nb:hover{border-color:var(--ink)}
-.ads{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px}
-.ad{flex:0 0 min(300px,82vw);scroll-snap-align:start;border-radius:18px;overflow:hidden;background:var(--c);color:#fff;display:flex;flex-direction:column}
-.ad svg{display:block;width:100%;aspect-ratio:300/230}
-.ad div{padding:18px 20px 22px}
-.ad small{font-size:13px;opacity:.85}
-.ad h3{font-size:24px;line-height:1.1;margin:4px 0 8px}
-.ad p{margin:0;font-size:15px;opacity:.9}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-.shop{background:var(--soft)}
-.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.prod{background:var(--bg);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:6px}
-.prod .cat{font-size:13px;font-weight:600;color:var(--blue)}
-.prod h3{font-size:21px}
-.prod p{margin:0;color:var(--mut);font-size:15px;flex:1}
-.prod a{margin-top:12px;font-weight:600;text-decoration:none;color:var(--red)}
-.prod a:hover{text-decoration:underline}
-.trust{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:26px;font-size:15px}
-.trust span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:middle}
-.jour{background:var(--deep);color:#eef0f3;border:0}
-.jour .head p{color:#a3a9b5}
-.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.tl li{position:relative;padding:34px 22px 10px 0}
-.tl li::before{content:"";position:absolute;top:10px;left:0;right:0;height:3px;background:#2e333c}
-.tl li::after{content:"";position:absolute;top:3px;left:0;width:17px;height:17px;border-radius:50%;background:var(--deep);border:3px solid var(--d)}
-.tl li.now::before{background:linear-gradient(90deg,var(--red),#2e333c)}
-.tl .when{font-size:14px;color:var(--d);font-weight:600}
-.tl h3{font-size:20px;margin:4px 0 6px}
-.tl p{margin:0;color:#b8bdc7;font-size:15px}
-.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:44px}
-.stack div{border:1px solid #2e333c;border-radius:12px;padding:16px}
-.stack b{display:block;font-family:"Space Grotesk",sans-serif;font-size:18px}
-.stack span{font-size:14px;color:#a3a9b5}
-.guide{display:block;margin-top:28px;padding:22px 24px;border-radius:14px;background:var(--red);color:#fff;text-decoration:none;max-width:560px}
-.guide small{font-size:13px;font-weight:600;opacity:.85}.guide b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;line-height:1.2;margin:2px 0 4px}.guide span{font-size:15px;opacity:.92}
-.guide:hover b{text-decoration:underline}.guide:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-@media(max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
-.about p{color:var(--mut);margin:0 0 14px;max-width:560px}
-.about .big{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3.2vw,36px);line-height:1.2;color:var(--ink);margin-top:20px}
-.big b{color:var(--red)}
-.facts{display:grid;gap:12px}
-.facts div{background:var(--soft);border-radius:14px;padding:18px 20px}
-.facts b{display:block;font-family:"Space Grotesk",sans-serif;font-size:19px}
-.facts span{color:var(--mut);font-size:15px}
-.cta{background:var(--red);color:#fff;border:0;text-align:center}
-.cta h2{font-size:clamp(30px,4.4vw,48px);line-height:1.05;margin-bottom:12px}
-.cta p{margin:0 auto 26px;max-width:520px;opacity:.92}
-.cta .btn{background:#fff;color:var(--deep)}
-footer{padding:28px 0;color:var(--mut);font-size:14px}
-footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.25}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none}}
+  :root{
+    --bg:#282828; --bg1:#32302f; --bg2:#3c3836; --line:#504945;
+    --fg:#ebdbb2; --fg2:#d5c4a1; --muted:#bdae93;
+    --yellow:#fabd2f; --green:#b8bb26; --aqua:#8ec07c; --blue:#83a598; --orange:#fe8019; --red:#fb4934;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-decoration:underline;text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header.site{background:var(--bg1);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none;letter-spacing:.2px}
+  .logo span{color:var(--muted);font-weight:400}
+  nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  nav.main a{display:block;padding:7px 12px;border-radius:6px;color:var(--fg2);text-decoration:none}
+  nav.main a:hover{background:var(--bg2);color:var(--fg)}
+  nav.main a[aria-current="true"]{background:var(--bg2);color:var(--yellow)}
+  .hero{padding:44px 0 26px}
+  .hero h1{font-size:clamp(30px,4.2vw,44px);line-height:1.15;margin:0 0 12px;color:var(--fg);letter-spacing:-.01em}
+  .hero p{margin:0;color:var(--fg2);max-width:62ch;font-size:18px}
+  .date{color:var(--muted);font-size:15px;margin-top:14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 6px}
+  .chip{font:inherit;font-size:15px;background:var(--bg1);color:var(--fg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+  .chip:hover{border-color:var(--muted);color:var(--fg)}
+  .chip[aria-pressed="true"]{background:var(--yellow);color:#1d2021;border-color:var(--yellow);font-weight:700}
+  .chip .n{color:var(--muted);margin-left:4px}
+  .chip[aria-pressed="true"] .n{color:#3c3836}
+  section.block{padding:30px 0 10px}
+  h2{font-size:24px;margin:0 0 6px;color:var(--fg)}
+  .lede{color:var(--muted);margin:0 0 18px;font-size:15px}
+  .story-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+  .story{background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .story[hidden]{display:none}
+  .story .tags{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:8px}
+  .tag{border-radius:4px;padding:2px 8px;background:var(--bg2);color:var(--fg2);font-weight:600}
+  .tag.sec{color:var(--red)}
+  .tag.net{color:var(--blue)}
+  .tag.linux{color:var(--yellow)}
+  .tag.back{color:var(--green)}
+  .tag.ops{color:var(--orange)}
+  .story h3{font-size:19px;line-height:1.35;margin:0 0 6px;font-weight:700}
+  .story h3 a{color:var(--fg);text-decoration:none}
+  .story h3 a:hover{color:var(--yellow);text-decoration:underline}
+  .meta{font-size:14px;color:var(--muted)}
+  .empty{background:var(--bg1);border:1px dashed var(--line);border-radius:10px;padding:18px 20px;color:var(--fg2)}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;color:var(--fg2);font-size:15px;margin:18px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:18px}
+  .card p{margin:0;color:var(--fg2);font-size:15px}
+  .placeholder{color:var(--orange);font-size:14px;margin-top:8px}
+  .sub{color:var(--muted);font-size:14px;margin-top:4px}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:28px}}
 </style>
 </head>
 <body>
-<header><div class="w">
-<a class="logo" href="#top">Redleo<b>.</b>Lab</a>
-<nav><a href="#ads">Promos</a><a href="#shop">Shop</a><a href="#journey">My journey</a><a href="/guide/oracle-vps/">Guide</a><a href="#about">About</a><a class="tt" href="https://www.tiktok.com/@reddas24">TikTok</a></nav>
-</div></header>
+<a class="skip" href="#news">Skip to news</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top">redas23<span>.com</span></a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="#news" aria-current="true">News</a></li>
+        <li><a href="#topics">Topics</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
 
 <main id="top">
-<div class="w hero">
-<div>
-<h1>Faster connections. Cleaner desks.</h1>
-<p>Redleo Lab picks small tech that fixes everyday annoyances: lag, cracked screens, cable mess. See it working on TikTok, buy it in our TikTok Shop.</p>
-<a class="btn" href="#shop">Shop on TikTok</a><a class="btn o" href="#journey">Follow my journey</a>
-</div>
-<div class="art">
-<svg viewBox="0 0 600 500" role="img" aria-label="Drawing of a home network: a router, a flat red Ethernet cable to a desk with a laptop and phone, and a small server rack">
-<defs><pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1f232a"/></pattern></defs>
-<rect width="600" height="500" fill="url(#g)"/>
-<rect x="54" y="90" width="130" height="250" rx="10" fill="#22262d" stroke="#3a3f48" stroke-width="2"/>
-<g fill="#2e333c" stroke="#454b55"><rect x="68" y="108" width="102" height="34" rx="4"/><rect x="68" y="152" width="102" height="34" rx="4"/><rect x="68" y="196" width="102" height="34" rx="4"/><rect x="68" y="240" width="102" height="34" rx="4"/></g>
-<g fill="#1D5FD1"><circle cx="82" cy="125" r="4"/><circle cx="82" cy="169" r="4"/><circle cx="82" cy="213" r="4"/></g>
-<circle class="pulse" cx="96" cy="125" r="4" fill="#3ddc84"/><circle class="pulse" cx="96" cy="213" r="4" fill="#3ddc84"/>
-<g fill="#0f1114"><rect x="110" y="118" width="8" height="14"/><rect x="122" y="118" width="8" height="14"/><rect x="134" y="118" width="8" height="14"/><rect x="146" y="118" width="8" height="14"/></g>
-<text x="119" y="318" fill="#8a909c" font-family="Inter" font-size="14" text-anchor="middle">homelab</text>
-<rect x="250" y="70" width="120" height="44" rx="10" fill="#eef0f3"/>
-<rect x="268" y="38" width="6" height="34" rx="3" fill="#eef0f3"/><rect x="346" y="38" width="6" height="34" rx="3" fill="#eef0f3"/>
-<circle cx="280" cy="92" r="4" fill="#3ddc84" class="pulse"/><circle cx="296" cy="92" r="4" fill="#1D5FD1"/>
-<text x="310" y="138" fill="#8a909c" font-family="Inter" font-size="14" text-anchor="middle">router</text>
-<path d="M170 128 C220 128 220 92 250 92" fill="none" stroke="#D7261E" stroke-width="7" stroke-linecap="round"/>
-<path d="M370 92 H520 V300 H450" fill="none" stroke="#D7261E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#eef0f3"><rect x="512" y="150" width="16" height="10" rx="2"/><rect x="512" y="220" width="16" height="10" rx="2"/></g>
-<text x="540" y="170" fill="#D7261E" font-family="Space Grotesk" font-size="15" font-weight="700" transform="rotate(90 540 170)">flat Cat6</text>
-<rect x="210" y="380" width="340" height="14" rx="4" fill="#3a3f48"/>
-<rect x="230" y="394" width="10" height="80" fill="#3a3f48"/><rect x="520" y="394" width="10" height="80" fill="#3a3f48"/>
-<rect x="280" y="270" width="170" height="106" rx="8" fill="#eef0f3"/>
-<rect x="290" y="280" width="150" height="86" rx="4" fill="#1D5FD1"/>
-<text x="365" y="318" fill="#fff" font-family="Space Grotesk" font-size="22" font-weight="700" text-anchor="middle">wired</text>
-<text x="365" y="342" fill="#cfe0ff" font-family="Inter" font-size="13" text-anchor="middle">steady connection</text>
-<rect x="262" y="372" width="206" height="10" rx="4" fill="#cfd3da"/>
-<rect x="478" y="312" width="38" height="66" rx="7" fill="#eef0f3"/>
-<rect x="482" y="318" width="30" height="54" rx="4" fill="#9cc0ff" opacity=".55"/>
-<path d="M484 322 L508 346" stroke="#fff" stroke-width="2" opacity=".8"/>
-<text x="497" y="425" fill="#8a909c" font-family="Inter" font-size="13" text-anchor="middle">tempered glass</text>
-<path d="M260 410 H460" stroke="#D7261E" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>
-<text x="330" y="445" fill="#8a909c" font-family="Inter" font-size="13" text-anchor="middle">cables tidied under the desk</text>
-</svg>
-</div>
-</div>
+  <div class="wrap">
 
-<section id="ads"><div class="w">
-<div class="head"><div><h2>Product promos</h2><p>Short ads for the first Redleo Lab range. Each one becomes a TikTok video.</p></div>
-<div class="nbs"><button class="nb" id="prev" aria-label="Previous promo">&#8592;</button><button class="nb" id="next" aria-label="Next promo">&#8594;</button></div></div>
-<div class="ads" id="adlist" tabindex="0" aria-label="Product promos"></div>
-<p class="note">Concept ads. Products and prices are not live yet.</p>
-</div></section>
+    <div class="hero">
+      <h1>Security, networking, Linux and backend news, explained clearly.</h1>
+      <p>Daily headlines on hacking and cybersecurity, networking, Linux and backend engineering, with a short plain-language note on why each story matters.</p>
+      <p class="date">Today: Wednesday, 16 December 2026</p>
+    </div>
 
-<section id="shop" class="shop"><div class="w">
-<div class="head"><div><h2>Shop on TikTok</h2><p>Every order is placed and paid in TikTok Shop, so TikTok's buyer protection, tracking and returns apply.</p></div>
-<a class="btn" href="https://www.tiktok.com/@reddas24">Open TikTok Shop</a></div>
-<div class="prods" id="prods"></div>
-<div class="trust"><span>Paid securely in TikTok</span><span>Tracked delivery</span><span>Questions answered in TikTok messages</span></div>
-<p class="note">The shop opens soon. Links go to @reddas24 until then.</p>
-</div></section>
+    <section id="news" class="block" aria-labelledby="news-h">
+      <h2 id="news-h">Today's headlines</h2>
+      <p class="lede">Filter by topic. Every headline links to its original source.</p>
 
-<section id="journey" class="jour"><div class="w">
-<div class="head"><div><h2>My road back into networking</h2><p>I studied networking years ago, then life went another way. Now I'm getting back in by building a real setup at home and in the cloud, and logging every step here.</p></div></div>
-<ol class="tl" id="tl"></ol>
-<div class="stack" id="stack"></div>
-<a class="guide" href="/guide/oracle-vps/"><small>Guide</small><b>How I built a free VPS on Oracle Cloud</b><span>7 beginner steps, each one explained &#8594;</span></a>
-</div></section>
+      <div class="chips" role="group" aria-label="Filter by topic">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All <span class="n">13</span></button>
+        <button class="chip" type="button" data-f="security" aria-pressed="false">Security <span class="n">7</span></button>
+        <button class="chip" type="button" data-f="networking" aria-pressed="false">Networking <span class="n">1</span></button>
+        <button class="chip" type="button" data-f="linux" aria-pressed="false">Linux <span class="n">0</span></button>
+        <button class="chip" type="button" data-f="backend" aria-pressed="false">Backend <span class="n">2</span></button>
+        <button class="chip" type="button" data-f="devops" aria-pressed="false">DevOps <span class="n">7</span></button>
+      </div>
 
-<section id="about"><div class="w about">
-<div>
-<h2 class="h2">About</h2>
-<p class="big">One person, a homelab, and <b>AI agents</b> helping to run a small shop.</p>
-</div>
-<div>
-<p>I'm the person behind Redleo Lab, based in the UK. I hold an HND in Computing (Networking), and I'm turning that old knowledge back into daily practice.</p>
-<p>This site runs on my own cloud server, which is part of the learning too.</p>
-<div class="facts">
-<div><b>Shop</b><span>TikTok Shop UK, @reddas24</span></div>
-<div><b>Hosted on</b><span>Oracle Cloud free tier, Caddy in Docker, Cloudflare Tunnel</span></div>
-<div><b>Questions</b><span>Message @reddas24 on TikTok</span></div>
-</div>
-</div>
-</div></section>
+      <ol class="story-list" id="stories">
+        <li class="story" data-topics="security devops">
+          <div class="tags"><span class="tag sec">Security</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://devops.com/hashicorp-suspends-hcp-terraform-cloud-service-after-intrusion">HashiCorp suspends HCP Terraform Cloud service after an intrusion</a></h3>
+          <div class="meta">DevOps.com &middot; Dec 11, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html">Bex supply chain attack dumps production secrets into public GitHub Actions logs</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html">Flawed signatures let researchers recover 678 Bitcoin Taproot private keys</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html">Apple iOS 27.3 brings back an iCloud Private Relay bug that exposes real IP addresses</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html">Suspected AI agent exploits a critical Citrix NetScaler flaw and steals configs in a six-hour attack</a></h3>
+          <div class="meta">The Hacker News &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks">Critical NemesIIS Microsoft flaw now widely exploited in attacks</a></h3>
+          <div class="meta">BleepingComputer</div>
+        </li>
+        <li class="story" data-topics="security">
+          <div class="tags"><span class="tag sec">Security</span></div>
+          <h3><a href="https://dailysecurityreview.com/cyber-security/popup-maker-notice-feed-hijacked-to-backdoor-wordpress-sites/">Popup Maker notice feed hijacked to backdoor WordPress sites</a></h3>
+          <div class="meta">Daily Security Review</div>
+        </li>
+        <li class="story" data-topics="networking devops">
+          <div class="tags"><span class="tag net">Networking</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/cloudflare-targeted-dns-builds/">Cloudflare cuts DNS build delay and memory use with targeted zone builds</a></h3>
+          <div class="meta">InfoQ &middot; Dec 14, 2026</div>
+        </li>
+        <li class="story" data-topics="backend devops">
+          <div class="tags"><span class="tag back">Backend</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/jaeger-ai-troubleshooting-otel/">Jaeger previews AI-assisted troubleshooting for OpenTelemetry traces</a></h3>
+          <div class="meta">InfoQ &middot; Dec 16, 2026</div>
+        </li>
+        <li class="story" data-topics="devops">
+          <div class="tags"><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/aws-assurance-ga/">AWS Assurance automates audit evidence across accounts and AI agents</a></h3>
+          <div class="meta">InfoQ &middot; Dec 16, 2026</div>
+        </li>
+        <li class="story" data-topics="devops">
+          <div class="tags"><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/azure-devops-copilot/">Azure DevOps integration arrives in the GitHub Copilot app</a></h3>
+          <div class="meta">InfoQ &middot; Dec 15, 2026</div>
+        </li>
+        <li class="story" data-topics="devops">
+          <div class="tags"><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://www.infoq.com/news/2026/12/microsoft-outage-resilience/">Microsoft 365 outage exposes weaknesses in cloud resilience and incident response</a></h3>
+          <div class="meta">InfoQ &middot; Dec 14, 2026</div>
+        </li>
+        <li class="story" data-topics="backend devops">
+          <div class="tags"><span class="tag back">Backend</span><span class="tag ops">DevOps</span></div>
+          <h3><a href="https://devops.com/encore-adds-open-source-sdk-to-ai-platform-for-configuring-cloud-services">Encore adds an open source SDK to its AI platform for configuring cloud services</a></h3>
+          <div class="meta">DevOps.com &middot; Dec 9, 2026</div>
+        </li>
+      </ol>
+      <p class="note">Headlines are picked each day, and each one links to its original source.</p>
+      <div class="empty" id="empty" hidden>No headlines for this topic today.</div>
+    </section>
 
-<section class="cta"><div class="w">
-<h2>See it working, then decide.</h2>
-<p>Every product gets a short, honest video first.</p>
-<a class="btn" href="https://www.tiktok.com/@reddas24">Follow @reddas24</a>
-</div></section>
+    <section id="topics" class="block" aria-labelledby="topics-h">
+      <h2 id="topics-h">What we cover</h2>
+      <p class="lede">Five topics, each with its own feed and a short explainer.</p>
+      <div class="grid">
+        <div class="card"><h3>Hacking and security</h3><p>Breaches, vulnerabilities and attacks, with what they mean for you and how to protect yourself.</p></div>
+        <div class="card"><h3>Networking</h3><p>DNS, routing, VPNs and the infrastructure that keeps things reachable.</p></div>
+        <div class="card"><h3>Linux</h3><p>Kernel releases, distributions and tooling, written for people who run real systems.</p></div>
+        <div class="card"><h3>Backend engineering</h3><p>APIs, databases, observability and the practices that keep services reliable.</p></div>
+        <div class="card"><h3>DevOps</h3><p>CI/CD, cloud platforms, infrastructure as code and incident response.</p></div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="block" aria-labelledby="portfolio-h">
+      <h2 id="portfolio-h">Portfolio</h2>
+      <p class="lede">Selected projects. A smaller part of the site.</p>
+      <div class="grid">
+        <div class="card">
+          <h3><a href="https://github.com/redas24/redleo-vps-server">redleo-vps-server</a></h3>
+          <p>The Oracle Cloud VPS behind this site: Docker, Caddy and a Cloudflare Tunnel, with no open ports.</p>
+        </div>
+      </div>
+      <p class="sub">More projects are on <a href="https://github.com/redas24">github.com/redas24</a>.</p>
+    </section>
+
+    <section id="about" class="block" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <p>redas23.com covers security, networking, Linux and backend engineering news. Each headline links to the original article.</p>
+      <p>Contact: <a href="https://github.com/redas24">github.com/redas24</a></p>
+    </section>
+
+  </div>
 </main>
 
-<footer><div class="w"><span>&copy; 2026 Redleo Lab</span><span>redas24.com</span></div></footer>
+<footer>
+  <div class="wrap">redas23.com &middot; Headlines link to the original sources.</div>
+</footer>
 
 <script>
-{
-const TT='https://www.tiktok.com/@reddas24';
-const ads=[
- {c:'#D7261E',t:'Network',h:'Wi-Fi lag? Go flat.',p:'Flat Cat6 cable that hides along the skirting board. Plug in, play.',
-  s:'<rect x="40" y="60" width="220" height="120" rx="10" fill="#fff" opacity=".12"/><path d="M20 200 H140 Q160 200 160 180 V40" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/><rect x="148" y="22" width="24" height="26" rx="3" fill="#fff"/><text x="180" y="130" fill="#fff" font-family="Space Grotesk" font-size="30" font-weight="700">Cat6</text>'},
- {c:'#1D5FD1',t:'Phone',h:'Drop it. Keep the screen.',p:'Tempered glass protectors with an install frame. No bubbles, no stress.',
-  s:'<rect x="105" y="30" width="90" height="170" rx="16" fill="#fff"/><rect x="113" y="42" width="74" height="146" rx="9" fill="#9cc0ff"/><rect x="95" y="20" width="110" height="190" rx="20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><path d="M120 60 L170 110" stroke="#fff" stroke-width="3"/>'},
- {c:'#14161A',t:'Desk',h:'Hide the mess.',p:'Under-desk trays, sleeves and clips. Before and after in 20 seconds.',
-  s:'<rect x="30" y="80" width="240" height="12" rx="3" fill="#fff"/><path d="M60 140 C80 200 120 150 150 205 S220 160 240 215" stroke="#D7261E" stroke-width="4" fill="none" opacity=".6"/><rect x="60" y="100" width="180" height="26" rx="4" fill="none" stroke="#fff" stroke-width="3"/><path d="M70 113 H230" stroke="#1D5FD1" stroke-width="5"/>'},
- {c:'#0e3a8a',t:'Homelab',h:'A tiny rack corner.',p:'10-inch rack parts for a small home server. Later in the range.',
-  s:'<rect x="90" y="30" width="120" height="170" rx="8" fill="none" stroke="#fff" stroke-width="4"/><g fill="#fff" opacity=".85"><rect x="102" y="46" width="96" height="26" rx="3"/><rect x="102" y="82" width="96" height="26" rx="3"/><rect x="102" y="118" width="96" height="26" rx="3"/></g><circle cx="114" cy="59" r="4" fill="#3ddc84"/><circle cx="114" cy="95" r="4" fill="#3ddc84"/>'}
-];
-const list=document.getElementById('adlist');
-list.innerHTML=ads.map(a=>`<article class="ad" style="--c:${a.c}"><svg viewBox="0 0 300 230" aria-hidden="true">${a.s}</svg><div><small>${a.t}</small><h3>${a.h}</h3><p>${a.p}</p></div></article>`).join('');
-const step=d=>{const card=list.querySelector('.ad');list.scrollBy({left:d*(card.offsetWidth+18),behavior:'smooth'})};
-document.getElementById('prev').addEventListener('click',()=>step(-1));
-document.getElementById('next').addEventListener('click',()=>step(1));
-list.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-
-const prods=[
- ['Network','Flat Cat6 Ethernet cable','Thin enough to run under carpet and along walls. Several lengths.'],
- ['Phone','Screen protector 2-pack','Tempered glass with an easy-fit frame, for popular phone models.'],
- ['Desk','Cable tidy set','Under-desk tray, sleeves and clips for a clean setup.']
-];
-document.getElementById('prods').innerHTML=prods.map(p=>`<div class="prod"><span class="cat">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p><a href="${TT}">Coming to TikTok Shop &#8594;</a></div>`).join('');
-
-const tl=[
- {w:'Then',d:'#8a909c',h:'HND Computing (Networking)',p:'Routing, switching, subnets, cabling. The foundation.'},
- {w:'The gap',d:'#8a909c',h:'Years away from it',p:'Other work. The skills went quiet, but not away.'},
- {w:'Dec 2026',d:'#1D5FD1',h:'Homelab "redlab"',p:'Linux box with Docker, firewall, fail2ban and Tailscale.'},
- {w:'Dec 2026',d:'#1D5FD1',h:'Cloud server',p:'Oracle free tier ARM VPS, SSH reachable only over Tailscale. <a href="/guide/oracle-vps/">Read the guide</a>.'},
- {w:'Now',d:'#D7261E',h:'This site + AI agents',p:'Caddy, Cloudflare Tunnel, and an agent that drafts content for the shop.',now:1},
- {w:'Next',d:'#8a909c',h:'Deeper networking',p:'VLANs, a 10-inch rack, monitoring. The plan, not done yet.'}
-];
-document.getElementById('tl').innerHTML=tl.map(i=>`<li class="${i.now?'now':''}" style="--d:${i.d}"><div class="when">${i.w}</div><h3>${i.h}</h3><p>${i.p}</p></li>`).join('');
-const st=[['Linux','CachyOS, Oracle Linux 9'],['Docker','Containers for every service'],['Tailscale','Private mesh network'],['Cloudflare','DNS and Tunnel'],['Caddy','Web server for this site'],['Claude API','AI agents for the shop']];
-document.getElementById('stack').innerHTML=st.map(s=>`<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
-}
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var stories = Array.prototype.slice.call(document.querySelectorAll('#stories .story'));
+  var empty = document.getElementById('empty');
+  function apply(f) {
+    var shown = 0;
+    stories.forEach(function (s) {
+      var ok = f === 'all' || (' ' + s.dataset.topics + ' ').indexOf(' ' + f + ' ') !== -1;
+      s.hidden = !ok;
+      if (ok) shown++;
+    });
+    empty.hidden = shown !== 0;
+    buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === f ? 'true' : 'false'); });
+  }
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.dataset.f); }); });
+})();
 </script>
 </body>
 </html>

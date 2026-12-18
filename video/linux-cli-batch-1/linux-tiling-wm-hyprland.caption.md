@@ -3,7 +3,7 @@
 Video: linux-tiling-wm-hyprland.mp4 (1080x1920, 35 s, silent). Add a TikTok sound when you post.
 
 ## Caption (paste into TikTok)
-Windows that tile themselves, no mouse. This is Hyprland on my Linux machine. Keys are plain text, so I can change them. More at redas24.com
+Windows that tile themselves, no mouse. This is Hyprland on my Linux machine. Keys are plain text, so I can change them. More at redas23.com
 
 #linux #hyprland #tilingwm #cachyos #archlinux #terminal #cli #dotfiles #devops #homelab
 
@@ -20,4 +20,4 @@ Windows that tile themselves, no mouse. This is Hyprland on my Linux machine. Ke
 
 ## Notes
 - The bind lines on screen are examples. Check your own hyprland.conf before you post, because the keys depend on your config.
-- Ends on the end card: redas24.com and @reddas24.
+- Ends on the end card: redas23.com and @reddas24.

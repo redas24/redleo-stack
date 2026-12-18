@@ -1,6 +1,6 @@
 # How I built a free VPS on Oracle Cloud (beginner guide)
 
-A short guide to the server that runs my website [redas24.com](https://redas24.com)
+A short guide to the server that runs my website [redas23.com](https://redas23.com)
 and my AI agents. It costs nothing on Oracle's **Always Free** tier. I built it in
 December 2026 coming back into networking after my HND, so every step says
 **what** to do and **why**.

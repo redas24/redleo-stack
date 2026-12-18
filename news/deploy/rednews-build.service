@@ -1,0 +1,13 @@
+# User service: rebuilds site/index.html from the news feeds.
+# Install on the VPS only after cheps approves (see README "Daily rebuild").
+[Unit]
+Description=Rebuild the redas23.com news page
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/news
+# Optional settings: DISCORD_WEBHOOK_URL and DISCORD_GUILD_ID. The "-" means no error if the file is missing.
+EnvironmentFile=-%h/news/.env
+ExecStart=/usr/bin/python3 %h/news/scripts/build_news.py

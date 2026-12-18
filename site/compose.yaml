@@ -2,8 +2,8 @@ services:
   web:
     image: caddy:2-alpine
     restart: unless-stopped
-    command: caddy file-server --root /srv --listen :80
     volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./html:/srv:ro
   tunnel:
     image: cloudflare/cloudflared:latest

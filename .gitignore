@@ -24,3 +24,6 @@ backups/
 .DS_Store
 .vscode/
 .idea/
+
+# News pipeline state (discussion links), kept on the VPS
+news/state/

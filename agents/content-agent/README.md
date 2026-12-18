@@ -1,6 +1,6 @@
 # Content agent v1
 
-It writes a plan of 3 TikTok product video ideas with hook, shot list, voiceover script, caption, hashtags and a call to action (TikTok Shop or redas24.com). It only drafts. I film, edit and post (TikTok limits automated posting, so a human approves everything).
+It writes a plan of 3 TikTok product video ideas with hook, shot list, voiceover script, caption, hashtags and a call to action (TikTok Shop or redas23.com). It only drafts. I film, edit and post (TikTok limits automated posting, so a human approves everything).
 
 **Updated 2026-12-12 for the TikTok Shop plan.** After merging, copy the new `brand.md` and `agent.py` to the VPS and rebuild (see "Update the agent" below).
 
@@ -66,9 +66,9 @@ Spending: console.anthropic.com, then Usage (and Billing for credit left).
 
 Safety: set a **monthly spend limit** in the console (Limits) so a bug can never run up a bill. Rotate the key if it is ever shown on screen or in a video.
 
-## Promo agent (added 2026-12-13): promote redas24.com before the shop opens
+## Promo agent (added 2026-12-13): promote redas23.com before the shop opens
 `promo.py` drafts **3 posts a week** (Mon, Wed, Fri) for TikTok and Instagram that send
-people to redas24.com. It reads `brand.md`, `promo.md` (the promo brief) and the live
+people to redas23.com. It reads `brand.md`, `promo.md` (the promo brief) and the live
 website, so posts match what visitors see. It never says the shop is open and never
 gives prices or dates. Saved to `~/content-agent/output/promo/YYYY-MM-DD.md`.
 I check each post, film it and post it myself.

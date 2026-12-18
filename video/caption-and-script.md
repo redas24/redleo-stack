@@ -3,7 +3,7 @@
 Video: tiktok-oracle-guide-test.mp4 (1080x1920, 35 s, silent). Add a TikTok sound when you post.
 
 ## Caption (paste into TikTok)
-I built a FREE server in 7 steps. No open ports, and it runs my website and AI agents. Full guide: redas24.com
+I built a FREE server in 7 steps. No open ports, and it runs my website and AI agents. Full guide: redas23.com
 
 #homelab #selfhosted #oraclecloud #tailscale #docker #linux #networking
 
@@ -16,7 +16,7 @@ I built a FREE server in 7 steps. No open ports, and it runs my website and AI a
 - 0:19 Step five: Docker, so every app runs in its own box.
 - 0:23 Step six: close public SSH. Bots knock on port 22 all day. Now only Tailscale can reach it.
 - 0:27 Step seven: put the website behind a Cloudflare Tunnel. No web ports open.
-- 0:31 Full guide at redas24.com. Follow for the next step.
+- 0:31 Full guide at redas23.com. Follow for the next step.
 
 ## Notes
 - The on-screen commands are shortened. The full commands are in the guide.

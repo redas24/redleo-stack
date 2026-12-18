@@ -25,28 +25,28 @@ build on it.
   full time / part time / distance learning, start date, fees
 - [ ] Find my HND certificate and transcript (units and grades)
 - [ ] Ask someone for a reference (old tutor or employer)
-- [ ] Write the personal statement. Use this repo and redas24.com as evidence:
+- [ ] Write the personal statement. Use this repo and redas23.com as evidence:
   home lab, Oracle VPS, Tailscale, Docker, Cloudflare Tunnel, AI agents
 - [ ] Apply through **UCAS** (or directly, if the university allows it for top-ups).
   For 2027 entry the main "equal consideration" deadline is in **January 2027**;
   check the exact date on [ucas.com](https://www.ucas.com). Many top-up courses
   still accept later applications.
 - [ ] Apply for student finance (Student Finance England) once I have applied
-- [ ] Add the application to the timeline on redas24.com
+- [ ] Add the application to the timeline on redas23.com
 
 ## 2. Server and website
 - [x] Oracle free VPS with Tailscale-only SSH and Docker ([vps-setup.md](vps-setup.md))
-- [x] redas24.com live via Cloudflare Tunnel ([website.md](website.md))
+- [x] redas23.com live via Cloudflare Tunnel ([website.md](website.md))
 - [ ] Automatic security updates (`dnf-automatic`) and fail2ban on the VPS
 - [ ] Back up `~/site` and `~/content-agent` (to redlab over Tailscale)
-- [ ] Simple uptime check for redas24.com
+- [ ] Simple uptime check for redas23.com
 
 ## 3–5. Shop
 - [ ] List 3–5 products in CJ UK warehouse (EU as backup); target cost and sale price for each
 - [ ] Order samples, film them
 - [ ] Post 2–3 videos a week on TikTok @reddas24
 - [ ] Get a UTR (sole trader), then open TikTok Shop UK and link CJ
-- [ ] Add TikTok Shop links to redas24.com
+- [ ] Add TikTok Shop links to redas23.com
 
 ## 6. Agents
 - [x] Content agent v1 on the VPS ([agents/content-agent](../agents/content-agent/README.md))

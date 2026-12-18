@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure SSH on Linux | redas23.com</title>
+<meta name="description" content="Set up key-based SSH login, turn off password and root login, and check the result on a Linux server.">
+<link rel="canonical" href="https://redas23.com/guides/secure-ssh-linux/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="redas23.com">
+<meta property="og:url" content="https://redas23.com/guides/secure-ssh-linux/">
+<meta property="og:title" content="Secure SSH on Linux">
+<meta property="og:description" content="Set up key-based SSH login, turn off password and root login, and check the result on a Linux server.">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;line-height:1.3;margin:34px 0 8px;color:var(--fg)}
+  h3{font-size:18px;margin:24px 0 6px;color:var(--fg)}
+  p,li{color:var(--fg2)}
+  li{margin:4px 0}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;margin:18px 0;color:var(--fg2)}
+  pre{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:0.95em}
+  p code,li code{background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+  .expect{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <article class="wrap">
+    <p class="meta"><a href="/guides/">Guides</a> · Linux · Security · Last updated 17 December 2026</p>
+    <h1>Secure SSH on Linux</h1>
+    <p>SSH is how you log in to a remote server. By default many servers accept a password, and any bot on the internet can try to guess it. This guide sets up key-based login, turns off password login and direct root login, and shows you how to check each change. It takes about 30 minutes.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A Linux server you can already log in to over SSH, with a user account that has <code>sudo</code>.</li>
+      <li>A computer with an SSH client. Linux and macOS have one built in. On Windows, use the OpenSSH client in PowerShell or Windows Terminal.</li>
+      <li>The steps were written for Ubuntu and Oracle Linux 9. On other distributions, the commands are much the same, but check the output at every step.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Before you change anything:</strong> keep your current SSH session open. Open a second terminal and test each change there. If a new login fails, the open session is how you fix it. Also make sure you can reach the server's web console from your cloud provider, in case you lock yourself out.
+    </div>
+
+    <h2>Step 1: Create a key pair on your computer</h2>
+    <p>Run this on your own computer, not on the server:</p>
+    <pre><code>ssh-keygen -t ed25519 -C "your-name@your-laptop"</code></pre>
+    <p>Press Enter to accept the default file, <code>~/.ssh/id_ed25519</code>. Set a passphrase when asked. The passphrase protects the private key if someone copies the file.</p>
+    <p>Two files are created:</p>
+    <ul>
+      <li><code>id_ed25519</code> is the <strong>private key</strong>. Never share it or copy it to a server.</li>
+      <li><code>id_ed25519.pub</code> is the <strong>public key</strong>. This one goes on the server.</li>
+    </ul>
+
+    <h2>Step 2: Copy the public key to the server</h2>
+    <pre><code>ssh-copy-id -i ~/.ssh/id_ed25519.pub your-user@server-address</code></pre>
+    <p>Enter your password once. The tool adds the key to <code>~/.ssh/authorized_keys</code> on the server with the right file permissions.</p>
+    <p>If <code>ssh-copy-id</code> is not available, add the key by hand. Log in on the server with your password, then run:</p>
+    <pre><code>mkdir -p ~/.ssh &amp;&amp; chmod 700 ~/.ssh
+nano ~/.ssh/authorized_keys      # paste the whole line from id_ed25519.pub
+chmod 600 ~/.ssh/authorized_keys</code></pre>
+
+    <h2>Step 3: Test key login</h2>
+    <p>From your computer, open a new terminal and run:</p>
+    <pre><code>ssh your-user@server-address</code></pre>
+    <p class="expect">Expected: you are logged in. SSH asks for the passphrase of your key, not the server password. If it still asks for the server password, the key was not installed correctly. Go back to step 2 and check the file permissions.</p>
+
+    <h2>Step 4: Turn off password login and direct root login</h2>
+    <p>Only do this after step 3 works. On the server, create a new settings file:</p>
+    <pre><code>whoami                                  # note your user name
+sudo nano /etc/ssh/sshd_config.d/00-hardening.conf</code></pre>
+    <p>Put this in the file, and replace <code>your-user</code> with the name from <code>whoami</code>:</p>
+    <pre><code># Key login only
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+
+# No direct root login
+PermitRootLogin no
+
+# Only this account may log in over SSH
+AllowUsers your-user
+
+# Fewer guesses, shorter idle logins, no GUI forwarding
+MaxAuthTries 3
+LoginGraceTime 30
+X11Forwarding no</code></pre>
+    <p>Two details matter here:</p>
+    <ul>
+      <li>The file name starts with <code>00</code> so it is read first. OpenSSH uses the first value it finds for each setting. Some Ubuntu cloud images include a file called <code>50-cloud-init.conf</code> that can turn password login on. Because the first value wins, a file that sorts after it would be ignored.</li>
+      <li>Check that the main file, <code>/etc/ssh/sshd_config</code>, has a line <code>Include /etc/ssh/sshd_config.d/*.conf</code>. Both Ubuntu and Oracle Linux 9 have it by default.</li>
+    </ul>
+    <p>If your server runs OpenSSH older than 8.7, replace <code>KbdInteractiveAuthentication no</code> with <code>ChallengeResponseAuthentication no</code>. Check the version with <code>ssh -V</code>.</p>
+
+    <h2>Step 5: Check the config and reload SSH</h2>
+    <p>Check the syntax first. A typo here can stop SSH from starting.</p>
+    <pre><code>sudo sshd -t &amp;&amp; echo "config OK"
+sudo systemctl reload sshd      # on Ubuntu, use: sudo systemctl reload ssh</code></pre>
+    <p class="expect">Expected: <code>config OK</code> and no error text. If <code>sshd -t</code> prints an error, fix the line it names before you reload.</p>
+    <p>Then check the settings SSH is actually using:</p>
+    <pre><code>sudo sshd -T | grep -Ei '^(passwordauthentication|permitrootlogin|pubkeyauthentication) '</code></pre>
+    <p class="expect">Expected output:</p>
+    <pre><code>passwordauthentication no
+permitrootlogin no
+pubkeyauthentication yes</code></pre>
+
+    <h2>Step 6: Test in a new terminal</h2>
+    <p>Open a new terminal on your computer and log in again with your key. Only after that works, close the old session.</p>
+    <p>Optional test: try to log in as root, or with a password. Both should fail with <code>Permission denied (publickey)</code>. That is the result you want.</p>
+
+    <h2>Step 7: Open only the ports you need</h2>
+    <p>A firewall on the server blocks every port except the ones you allow. Allow SSH before you turn the firewall on, or you will lock yourself out.</p>
+    <ul>
+      <li><strong>Ubuntu (ufw):</strong> <code>sudo ufw allow OpenSSH</code>, then <code>sudo ufw enable</code>, then <code>sudo ufw status</code>.</li>
+      <li><strong>Oracle Linux (firewalld):</strong> <code>sudo firewall-cmd --list-all</code> shows what is open. Add the services you run, for example <code>sudo firewall-cmd --permanent --add-service=https</code>, then <code>sudo firewall-cmd --reload</code>.</li>
+    </ul>
+    <p>Cloud providers also have a firewall outside the server, such as security lists or network security groups. Check both. Opening a port in only one of them is not enough to make it reachable, and closing it in only one of them does not hide it from the other path.</p>
+
+    <h2>Step 8: Keep the server updated</h2>
+    <ul>
+      <li><strong>Ubuntu:</strong> <code>sudo apt install unattended-upgrades</code>, then <code>sudo dpkg-reconfigure -plow unattended-upgrades</code> to turn on automatic security updates.</li>
+      <li><strong>Oracle Linux 9:</strong> <code>sudo dnf install dnf-automatic</code>. In <code>/etc/dnf/automatic.conf</code>, set <code>apply_updates = yes</code>. Then run <code>sudo systemctl enable --now dnf-automatic.timer</code>.</li>
+    </ul>
+    <p>Optional: install <code>fail2ban</code> to block addresses that keep failing. With password login off, it matters less, but it keeps the logs quieter.</p>
+
+    <h2>If you get locked out</h2>
+    <p>Use your cloud provider's web console to log in to the server directly. Then remove the hardening file and reload SSH:</p>
+    <pre><code>sudo rm /etc/ssh/sshd_config.d/00-hardening.conf
+sudo sshd -t &amp;&amp; sudo systemctl reload sshd</code></pre>
+    <p>Then fix the problem, check that your key login works, and apply the file again.</p>
+
+    <h2>Checklist</h2>
+    <ul>
+      <li>Key pair created, with a passphrase on the private key.</li>
+      <li>Key login tested from a new terminal.</li>
+      <li>Password login and direct root login turned off, and <code>sshd -T</code> shows it.</li>
+      <li>Only your user is allowed to log in over SSH.</li>
+      <li>Firewall open only for SSH and the services you run.</li>
+      <li>Automatic security updates turned on.</li>
+    </ul>
+
+    <h2>What this guide does not cover</h2>
+    <p>SSH certificates, hardware security keys, two-factor login, and private access over a VPN or Tailscale are useful next steps, but they need their own guides. Moving SSH to a different port hides the noise in the logs, but it is not real protection, so this guide does not use it.</p>
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/guides/">All guides</a> · <a href="/">Back to the news</a></div>
+</footer>
+</body>
+</html>

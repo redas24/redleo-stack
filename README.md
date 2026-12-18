@@ -1,7 +1,7 @@
 # redleo-vps-server
 
 Home lab, VPS and AI agents for **Redleo Lab**, a one-person shop selling small tech on
-**TikTok Shop UK**, with the website [redas24.com](https://redas24.com).
+**TikTok Shop UK**. The website [redas23.com](https://redas23.com) is the main domain; [redas24.com](https://redas24.com) redirects to it.
 
 I have an HND in Computing Networking and I'm getting back into the field. This repo is
 both the setup for the business and a record of what I learn.
@@ -22,16 +22,16 @@ New to this repo? Pick what interests you:
 
 ---
 
-## Status (2026-12-12)
+## Status (2026-12-18)
 
 | Area | Status |
 |---|---|
-| Website | **Live** on [redas24.com](https://redas24.com): portfolio, product promos, my networking timeline |
+| Website | **Live** on [redas23.com](https://redas23.com): daily security and networking news, shop, my networking timeline. Merge in progress (see news/README.md) |
 | Server | Oracle Cloud free VPS `redleo-vps` (Oracle Linux 9, ARM), Docker, Tailscale-only SSH |
 | Domain | DNS on Cloudflare; site served through a Cloudflare Tunnel (no open ports) |
 | Shop | Planning: **TikTok Shop UK**, CJ dropshipping (UK warehouse first, then EU) |
 | Products | Flat Ethernet cables, phone screen protectors, clean-desk items |
-| AI agents | Content agent v1 running on the VPS (drafts video ideas; I approve and post) + promo agent (3 posts a week sending people to redas24.com) |
+| AI agents | Content agent v1 running on the VPS (drafts video ideas; I approve and post) + promo agent (3 posts a week sending people to redas23.com) |
 | reddwm | Base build in [reddwm/](reddwm/README.md): Arch + dwm installer, not yet tested in a VM |
 | On hold | UTR (tax number) until everything else is ready |
 | Dropped | Shopify store and the kits + guides plan ([archive](docs/archive/README.md)) |
@@ -54,7 +54,7 @@ Details and checklists: [docs/roadmap.md](docs/roadmap.md)
 ```
           Customers on TikTok            Visitors
                  │                           │
-         TikTok Shop UK ◄─── link ─── redas24.com (Cloudflare)
+         TikTok Shop UK ◄─── link ─── redas23.com (Cloudflare)
                  │                           │ Cloudflare Tunnel
      CJ Dropshipping (UK / EU)    ┌──────────┴──────────────┐
                                   │ Oracle VPS "redleo-vps" │
@@ -79,7 +79,7 @@ reddwm is a small, lightweight Linux desktop built on **Arch Linux** and the
 The code lives in [`reddwm/`](reddwm/README.md): an installer for a minimal Arch
 system, the dwm `config.h`, and dotfiles. It is a base build and has not been run
 end to end in a VM yet. The plan is to publish it as its own GitHub repo and on
-redas24.com within about three months.
+redas23.com within about three months.
 
 _Screenshot coming soon: it will go here once the first VirtualBox build works._
 
@@ -93,13 +93,14 @@ redleo-vps-server/
 ├── docs/
 │   ├── roadmap.md          # priorities, uni application, 12-month plan
 │   ├── business-model.md   # TikTok Shop plan, products, suppliers, costs
-│   ├── website.md          # redas24.com: how it runs, deploy, problems we hit
+│   ├── website.md          # redas23.com: how it runs, deploy, problems we hit
 │   ├── agents.md           # content + promo agents: what they do, update, check
 │   ├── vps-setup.md        # rebuild the Oracle VPS from scratch
 │   ├── oracle-free-vps-guide.md # beginner guide: build a free Oracle VPS
 │   ├── log.md              # what happened, day by day
 │   └── archive/            # old Shopify plans, kept for history
-├── site/                   # website: compose.yaml, html/, .env.example
+├── news/                   # redas23.com news homepage: feeds, build script, template, tests, timer
+├── site/                   # website: compose.yaml, Caddyfile (redas24 → redas23 redirect), html/, .env.example
 ├── reddwm/                 # custom Linux desktop: Arch installer, dwm config (see reddwm/README.md)
 └── agents/
     └── content-agent/      # content agent + promo agent (Docker + Claude API)

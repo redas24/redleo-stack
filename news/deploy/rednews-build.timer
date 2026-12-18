@@ -1,0 +1,10 @@
+# Runs the news rebuild every day at 07:00 London time.
+[Unit]
+Description=Daily rebuild of the redas23.com news page
+
+[Timer]
+OnCalendar=*-*-* 07:00:00 Europe/London
+Persistent=true
+
+[Install]
+WantedBy=timers.target

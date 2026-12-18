@@ -1,0 +1,11 @@
+# Caddy serves the site on port 80 behind the Cloudflare Tunnel (TLS is handled by Cloudflare).
+# redas23.com is the main domain. The old redas24.com hostnames get a permanent (301)
+# redirect to it, so search engines and visitors end up on one address.
+
+:80 {
+	@alt host redas24.com www.redas24.com www.redas23.com
+	redir @alt https://redas23.com{uri} permanent
+
+	root * /srv
+	file_server
+}

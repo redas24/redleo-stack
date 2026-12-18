@@ -41,6 +41,17 @@ python3 news/scripts/build_news.py              # rebuild site/html/index.html
 
 The feed URLs are checked by the first live run, not by the tests. If a feed moves, the log says which one was skipped.
 
+## Pages
+
+| Address | Source | Built by |
+|---|---|---|
+| `/` | `news/template/index.html` (news, topics) | `build_news.py`, daily at 07:00 |
+| `/shop/` | `site/html/shop/index.html` | by hand |
+| `/about/` | `site/html/about/index.html` (road back into networking, portfolio) | by hand |
+| `/guide/oracle-vps/`, `/guides/`, `/privacy/` | `site/html/...` | by hand |
+
+The shop and about pages copy the template's CSS. If you change the look in the template, copy the change into those two pages too. Ads (`{{ADSENSE}}`) are only on the homepage for now; add the same snippet to the other pages before AdSense is turned on.
+
 ## Where it runs
 
 - **Host:** the Oracle Cloud Always Free VPS `redleo-vps` (Oracle Linux 9, ARM). SSH is over Tailscale only.

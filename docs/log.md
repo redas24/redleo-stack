@@ -2,6 +2,11 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-19
+- **7th TikTok video posted** on @reddas24. The first seven videos have passed 1,000 views combined (a total across all seven, not one video).
+- redas23.com: short "New on TikTok" section added to the shop page.
+- Roadmap: first TikTok videos marked as started.
+
 ## 2026-12-18
 - **Main domain is redas23.com.** redas24.com will redirect to it with a permanent 301 (Caddy in `site/Caddyfile`).
 - **Merge:** the rednews-lab news site is merged into this repo: news pipeline in `news/`, pages in `site/html/`. Homepage in the dark Gruvbox look with Redleo red and blue accents, plus a Redleo Lab shop section.

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Host a website with Caddy and a Cloudflare Tunnel | redas23.com</title>
+<meta name="description" content="Serve a website from a home or VPS server in Docker, with no open ports, using Caddy and cloudflared.">
+<link rel="canonical" href="https://redas23.com/guides/caddy-cloudflare-tunnel/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="redas23.com">
+<meta property="og:url" content="https://redas23.com/guides/caddy-cloudflare-tunnel/">
+<meta property="og:title" content="Host a website with Caddy and a Cloudflare Tunnel">
+<meta property="og:description" content="Serve a website from a home or VPS server in Docker, with no open ports, using Caddy and cloudflared.">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;line-height:1.3;margin:34px 0 8px;color:var(--fg)}
+  h3{font-size:18px;margin:24px 0 6px;color:var(--fg)}
+  p,li{color:var(--fg2)}
+  li{margin:4px 0}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;margin:18px 0;color:var(--fg2)}
+  pre{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:0.95em}
+  p code,li code{background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+  .expect{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}h1{font-size:28px}}
+  .expect{color:var(--muted);font-size:15px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--fg2)}
+  th{background:var(--bg1);color:var(--fg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <article class="wrap">
+    <p class="meta"><a href="/guides/">Guides</a> · Web · Docker · Networking · About 45 minutes</p>
+    <h1>Host a website with Caddy and a Cloudflare Tunnel</h1>
+
+    <p>Most home servers cannot host a website, because the router blocks incoming connections and your internet provider may change your address. A Cloudflare Tunnel avoids both problems. A small program on your server connects <em>out</em> to Cloudflare, and Cloudflare sends visitors' requests back through that connection. You open no ports. This guide sets up the same arrangement that serves redas23.com: Caddy as the web server and <code>cloudflared</code> as the tunnel, both in Docker. It takes about 45 minutes.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A server with Docker and the Compose plugin installed. Check with <code>docker compose version</code>.</li>
+      <li>A domain whose nameservers point to Cloudflare, with the zone showing <strong>Active</strong> in the Cloudflare dashboard. Adding the domain to Cloudflare is free.</li>
+      <li>A Cloudflare account with Zero Trust enabled. The free plan is enough.</li>
+      <li>Your website files. This guide uses a folder called <code>html/</code> with an <code>index.html</code> inside.</li>
+    </ul>
+
+    <h2>How the pieces fit</h2>
+    <pre><code>Visitor ─► Cloudflare (DNS + HTTPS) ─► Tunnel ─► cloudflared (container)
+                                                     │  inside Docker network
+                                                     ▼
+                                                 web (Caddy, container)
+                                                     │
+                                                     ▼
+                                                 html/ (your files)</code></pre>
+    <p>Two containers share a private Docker network. <code>cloudflared</code> reaches Caddy by the service name <code>web</code>. That name only works inside Docker, so you will type <code>http://web:80</code> in Cloudflare. It is not a public address.</p>
+
+    <h2>Step 1: Create the tunnel in Cloudflare</h2>
+    <ol>
+      <li>Open the Cloudflare dashboard and go to <strong>Zero Trust</strong>, then <strong>Networks</strong>, then <strong>Tunnels</strong>.</li>
+      <li>Click <strong>Create a tunnel</strong>, choose <strong>Cloudflared</strong>, and give it a name, for example <code>redleo-vps</code>.</li>
+      <li>Cloudflare shows an install command. Do not run it. Copy only the token: the long string after <code>--token</code>.</li>
+    </ol>
+    <div class="note">
+      <strong>The token is a password for your tunnel.</strong> Anyone who has it can run a tunnel for your account. Never paste it into a public file, a chat or a Git commit.
+    </div>
+
+    <h2>Step 2: Add a public hostname</h2>
+    <p>Still in the tunnel settings, open <strong>Public hostname</strong> and add a row:</p>
+    <table>
+      <tr><th>Field</th><th>Value</th><th>Why</th></tr>
+      <tr><td>Subdomain</td><td>leave empty</td><td>This row is for the bare domain.</td></tr>
+      <tr><td>Domain</td><td>your domain, e.g. <code>redas23.com</code></td><td>The address visitors type.</td></tr>
+      <tr><td>Service type</td><td><code>HTTP</code></td><td>Caddy speaks plain HTTP inside Docker. Cloudflare does the HTTPS for visitors.</td></tr>
+      <tr><td>URL</td><td><code>web:80</code></td><td>The Caddy container and its port on the Docker network.</td></tr>
+    </table>
+    <p>Repeat for <code>www</code> if you want it. Cloudflare creates the DNS record for you, a proxied CNAME that points at the tunnel.</p>
+
+    <h2>Step 3: Put the files on the server</h2>
+    <pre><code>mkdir -p ~/site/html
+cd ~/site</code></pre>
+    <p>Copy three things into <code>~/site</code>: <code>compose.yaml</code>, <code>Caddyfile</code>, and your <code>html/</code> folder. You can copy them from your computer with <code>scp</code>, for example <code>scp -r html compose.yaml Caddyfile your-server:~/site/</code>, where <code>your-server</code> is the name of your SSH alias.</p>
+    <p>The <code>compose.yaml</code> file describes the two containers:</p>
+    <pre><code>services:
+  web:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./html:/srv:ro
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - web</code></pre>
+    <p><code>:ro</code> means read-only. The web server can read your files but cannot change them. <code>${TUNNEL_TOKEN}</code> is filled in from a separate file, which the next step creates.</p>
+
+    <h2>Step 4: Store the token in a .env file</h2>
+    <pre><code>cd ~/site
+echo 'TUNNEL_TOKEN=paste-your-token-here' &gt; .env
+chmod 600 .env
+nano .env        # replace the placeholder with your real token</code></pre>
+    <p>Docker Compose reads <code>.env</code> in the same folder as <code>compose.yaml</code> and fills in <code>${TUNNEL_TOKEN}</code>. The file stays on the server, and <code>chmod 600</code> makes it readable by your user only. Do not commit <code>.env</code> to Git. Use <code>.gitignore</code> for it.</p>
+    <p class="expect">Check: <code>ls -la ~/site/.env</code> shows <code>-rw-------</code>.</p>
+
+    <h2>Step 5: Write the Caddyfile</h2>
+    <pre><code># Caddy serves the site on port 80 behind the Cloudflare Tunnel.
+# TLS (the padlock) is handled by Cloudflare, so Caddy does not need certificates.
+:80 {
+	root * /srv
+	file_server
+}</code></pre>
+    <p><code>:80</code> means "listen on port 80 for any host name". <code>root * /srv</code> points at the folder mounted from <code>html/</code>. <code>file_server</code> sends the files. That is the whole site.</p>
+    <p>Check the file before you start anything. Caddy reads it at start-up, so a typo would stop the web container:</p>
+    <pre><code>docker run --rm -v ~/site/Caddyfile:/etc/caddy/Caddyfile:ro caddy:2-alpine caddy validate --config /etc/caddy/Caddyfile</code></pre>
+    <p class="expect">Expected: a line ending in <code>Valid configuration</code>.</p>
+
+    <h2>Step 6: Start the containers</h2>
+    <pre><code>cd ~/site
+docker compose up -d
+docker compose ps
+docker compose logs tunnel</code></pre>
+    <p class="expect">Expected: <code>ps</code> shows <code>web</code> and <code>tunnel</code> both <code>running</code>. The tunnel log has lines containing <code>Registered tunnel connection</code>. Those lines mean the connection to Cloudflare is up. Your server did not open any port to do it.</p>
+
+    <h2>Step 7: Test the site</h2>
+    <pre><code>curl -sI https://your-domain.example | head -1</code></pre>
+    <p class="expect">Expected: <code>HTTP/2 200</code>. If you see <code>HTTP/2 530</code> or an error page from Cloudflare, the tunnel is not connected. Check the tunnel log in step 6.</p>
+    <p>Then open the address in a browser. A padlock means Cloudflare's certificate is working.</p>
+
+    <h2>Step 8: Add a redirect from a second domain</h2>
+    <p>If you own a second domain and want it to send visitors to the main one, add it to Caddy and to the tunnel. Caddy then answers with a permanent <code>301</code> redirect. Search engines learn the new address, and visitors end up in one place.</p>
+    <pre><code>:80 {
+	@alt host second-domain.example www.second-domain.example
+	redir @alt https://your-domain.example{uri} permanent
+
+	root * /srv
+	file_server
+}</code></pre>
+    <p>Add a public hostname for the second domain in the tunnel, with service <code>http://web:80</code>, as in step 2. Then restart Caddy, because it reads the Caddyfile only at start-up:</p>
+    <pre><code>docker compose restart web
+curl -sI https://second-domain.example | head -3</code></pre>
+    <p class="expect">Expected: <code>HTTP/2 301</code> and a line <code>location: https://your-domain.example/</code>.</p>
+
+    <h2>Updating the site</h2>
+    <ul>
+      <li><strong>Only HTML or images changed:</strong> copy the new files into <code>~/site/html/</code>. No restart is needed, because Caddy reads the files on each request.</li>
+      <li><strong>Caddyfile changed:</strong> run <code>docker compose restart web</code>.</li>
+      <li><strong>Token changed or <code>compose.yaml</code> changed:</strong> run <code>docker compose up -d</code>.</li>
+    </ul>
+
+    <h2>Problems we hit</h2>
+    <table>
+      <tr><th>Error</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td><code>cloudflared</code>: <code>requires the ID or name of the tunnel</code></td><td>The <code>.env</code> file was not in the same folder as <code>compose.yaml</code>, so <code>TUNNEL_TOKEN</code> was empty.</td><td>Move <code>.env</code> into <code>~/site</code>, then run <code>docker compose up -d</code>.</td></tr>
+      <tr><td>The site does not load right after changing nameservers</td><td>The new nameservers are still spreading across the internet.</td><td>Wait. The zone shows <strong>Active</strong> in Cloudflare when it is done.</td></tr>
+      <tr><td>Redirect does not happen</td><td>Caddy was not restarted after the Caddyfile change, or the second domain has no public hostname.</td><td>Run <code>docker compose restart web</code>, and check the hostname list in the tunnel.</td></tr>
+    </table>
+
+    <h2>Checklist</h2>
+    <ul>
+      <li>Tunnel created in Zero Trust, token copied.</li>
+      <li>Public hostname points to <code>http://web:80</code>.</li>
+      <li><code>.env</code> is in <code>~/site</code>, with permissions <code>600</code>.</li>
+      <li><code>docker compose ps</code> shows both containers running.</li>
+      <li>The tunnel log shows <code>Registered tunnel connection</code>.</li>
+      <li><code>curl</code> returns <code>HTTP/2 200</code>.</li>
+    </ul>
+
+    <h2>What this guide does not cover</h2>
+    <p>Cloudflare Access (login in front of a page), caching rules, and a database behind the site are separate topics. They are good next steps.</p>
+
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/guides/">All guides</a> · <a href="/">Back to the news</a></div>
+</footer>
+</body>
+</html>

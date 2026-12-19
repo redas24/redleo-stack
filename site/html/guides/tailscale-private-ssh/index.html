@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private SSH to a server with Tailscale | redas23.com</title>
+<meta name="description" content="Reach your Linux server only over a private Tailscale network, then close public SSH port 22 in the cloud firewall.">
+<link rel="canonical" href="https://redas23.com/guides/tailscale-private-ssh/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="redas23.com">
+<meta property="og:url" content="https://redas23.com/guides/tailscale-private-ssh/">
+<meta property="og:title" content="Private SSH to a server with Tailscale">
+<meta property="og:description" content="Reach your Linux server only over a private Tailscale network, then close public SSH port 22 in the cloud firewall.">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;line-height:1.3;margin:34px 0 8px;color:var(--fg)}
+  h3{font-size:18px;margin:24px 0 6px;color:var(--fg)}
+  p,li{color:var(--fg2)}
+  li{margin:4px 0}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;margin:18px 0;color:var(--fg2)}
+  pre{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:0.95em}
+  p code,li code{background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+  .expect{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}h1{font-size:28px}}
+  .expect{color:var(--muted);font-size:15px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--fg2)}
+  th{background:var(--bg1);color:var(--fg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <article class="wrap">
+    <p class="meta"><a href="/guides/">Guides</a> · Linux · Networking · Security · About 30 minutes</p>
+    <h1>Private SSH to a server with Tailscale</h1>
+
+    <p>A server on the internet with port 22 open gets login attempts all day, from bots that never stop. This guide shows a different setup: the server is reachable only from your own devices, through a private network called Tailscale. Nothing on the public internet can even see port 22. It takes about 30 minutes.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A Linux server with a user account that has <code>sudo</code>. The steps are written for Oracle Linux 9 with <code>firewalld</code>. On Ubuntu, the firewall step uses <code>ufw</code> instead (see below).</li>
+      <li>SSH access to the server that already works, from your computer over the public internet. You need this for the first set-up. You will remove it at the end.</li>
+      <li>A free Tailscale account. Sign in with Google, Microsoft, GitHub or email.</li>
+      <li>Tailscale installed on your own computer, signed in with the same account.</li>
+    </ul>
+
+    <div class="note">
+      <strong>Before you close the public SSH rule:</strong> open the server's web console from your cloud provider's dashboard and check that it loads. You will need it if Tailscale stops working. Keep your current SSH session open until step 6 is done.
+    </div>
+
+    <h2>How it works</h2>
+    <p>Tailscale gives each device a private address on a network that only your signed-in devices belong to. Your laptop and server talk to each other through an encrypted tunnel. The public internet is not part of that path. Once it works, port 22 can be closed to the world, and SSH still works over Tailscale.</p>
+
+    <h2>Step 1: Install Tailscale on the server</h2>
+    <p>Log in to the server with your usual SSH command, then run:</p>
+    <pre><code>curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up</code></pre>
+    <p><code>tailscale up</code> prints a link. Open it in a browser and approve the device. The install script adds Tailscale's package repository, so updates come through <code>dnf</code> like everything else.</p>
+    <p class="expect">Expected: the command prints a line like <code>To authenticate, visit: https://login.tailscale.com/...</code>. After you approve it, the terminal returns to the prompt.</p>
+
+    <h2>Step 2: Find the server's Tailscale name</h2>
+    <pre><code>tailscale status</code></pre>
+    <p class="expect">Expected: one line for each device on your account. The server has its own line with an address that starts with <code>100.</code> and a name such as <code>redleo-vnic</code>. That name is the one you use in SSH. Tailscale names are part of your private network, so they do not need a public DNS record.</p>
+
+    <h2>Step 3: Install Tailscale on your computer and test</h2>
+    <p>Install Tailscale on your own computer from <a href="https://tailscale.com/download">tailscale.com/download</a> and sign in with the same account. Then check that the server is reachable:</p>
+    <pre><code>tailscale ping redleo-vnic</code></pre>
+    <p class="expect">Expected: replies such as <code>pong from redleo-vnic (100.x.x.x) via DERP(...)</code> or a direct address. A pong means the private path works. If you see <code>no matching peer</code>, the server or your computer is signed in to a different account, or Tailscale is not running on one of them.</p>
+
+    <h2>Step 4: Let Tailscale traffic through the server firewall</h2>
+    <p>The server runs <code>firewalld</code>, which blocks anything that is not on its allow list. Tailscale traffic arrives on a network interface called <code>tailscale0</code>. Putting that interface in the <strong>trusted</strong> zone tells the firewall that traffic from it is allowed. Nothing else changes.</p>
+    <pre><code>sudo firewall-cmd --permanent --zone=trusted --add-interface=tailscale0
+sudo firewall-cmd --reload
+sudo firewall-cmd --get-active-zones</code></pre>
+    <p class="expect">Expected: the last command shows <code>trusted</code> with <code>tailscale0</code> listed under it.</p>
+    <p>On Ubuntu, allow the Tailscale interface with <code>sudo ufw allow in on tailscale0</code>, then check with <code>sudo ufw status</code>.</p>
+
+    <h2>Step 5: Set up an SSH alias on your computer</h2>
+    <p>An alias saves you from typing the user, the name and the key file every time. Add this to <code>~/.ssh/config</code> on your computer, and change the key file and user to match yours:</p>
+    <pre><code>Host vps
+    HostName redleo-vnic
+    User opc
+    IdentityFile ~/.ssh/oracle_vps</code></pre>
+    <p>Now connect with the alias:</p>
+    <pre><code>ssh vps</code></pre>
+    <p class="expect">Expected: you land at the server's prompt, and SSH uses your key without asking for a password.</p>
+    <p>If you get <code>Could not resolve hostname vps</code>, SSH does not know what <code>vps</code> means. It looks for the name in <code>~/.ssh/config</code> and then in DNS. Usually the file is missing, the <code>Host</code> line is misspelled, or the file is in the wrong folder. Check with <code>cat ~/.ssh/config</code>.</p>
+
+    <h2>Step 6: Close port 22 to the internet</h2>
+    <p>Only do this after <code>ssh vps</code> works over Tailscale. In the Oracle Cloud console:</p>
+    <ol>
+      <li>Open <strong>Networking</strong>, then <strong>Virtual Cloud Networks</strong>, then your VCN.</li>
+      <li>Open <strong>Security</strong>, then the <strong>Default Security List</strong>.</li>
+      <li>Find the ingress rule for <strong>TCP port 22</strong> from <code>0.0.0.0/0</code>, and delete it.</li>
+    </ol>
+    <p>Your cloud firewall and the server firewall are two separate layers. Removing the rule here stops traffic before it reaches the server. That is why both layers matter.</p>
+    <p class="expect">Test: on a network that is not your Tailscale network, for example your phone on mobile data with Tailscale off, run <code>nc -vz YOUR_PUBLIC_IP 22</code> or try the connection from a terminal. Expected: no connection, or a timeout. Replace <code>YOUR_PUBLIC_IP</code> with the server's public address from the console. Do not write the address into a public file.</p>
+
+    <h2>Step 7: Check the server still listens only where you want</h2>
+    <pre><code>sudo firewall-cmd --list-all
+sudo ss -tlnp | grep ':22'</code></pre>
+    <p>The first command shows the zones and services that are allowed. The second shows that SSH is listening. Both are fine. What matters is that the cloud rule from step 6 is gone.</p>
+
+    <h2>If Tailscale breaks</h2>
+    <p>If Tailscale stops, the public rule is gone, so the normal SSH route is closed. Use the provider's console instead. In Oracle Cloud, open the instance and use <strong>Console connection</strong> or <strong>Cloud Shell</strong>. From there you can run <code>sudo tailscale up</code> and fix the problem. If you must, add the port 22 rule back for your home IP only, fix the cause, and remove the rule again.</p>
+
+    <h2>Checklist</h2>
+    <ul>
+      <li>Tailscale installed on the server and on your computer, same account.</li>
+      <li><code>tailscale ping</code> works from your computer.</li>
+      <li><code>tailscale0</code> is in the trusted zone.</li>
+      <li><code>ssh vps</code> works over Tailscale.</li>
+      <li>TCP 22 from <code>0.0.0.0/0</code> is removed in the cloud firewall.</li>
+      <li>The provider's console is tested as your way back in.</li>
+    </ul>
+
+    <h2>What this guide does not cover</h2>
+    <p>Access rules in the Tailscale admin console, MagicDNS names, and sharing a device with someone else are good next steps. They need their own guide.</p>
+
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/guides/">All guides</a> · <a href="/">Back to the news</a></div>
+</footer>
+</body>
+</html>

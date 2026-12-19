@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slow internet? Ping the router, then the internet | redas23.com</title>
+<meta name="description" content="A two-step ping test that shows whether a slow or lossy connection is inside your home or outside it.">
+<link rel="canonical" href="https://redas23.com/guides/slow-internet-ping-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="redas23.com">
+<meta property="og:url" content="https://redas23.com/guides/slow-internet-ping-test/">
+<meta property="og:title" content="Slow internet? Ping the router, then the internet">
+<meta property="og:description" content="A two-step ping test that shows whether a slow or lossy connection is inside your home or outside it.">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;line-height:1.3;margin:34px 0 8px;color:var(--fg)}
+  h3{font-size:18px;margin:24px 0 6px;color:var(--fg)}
+  p,li{color:var(--fg2)}
+  li{margin:4px 0}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;margin:18px 0;color:var(--fg2)}
+  pre{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:0.95em}
+  p code,li code{background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+  .expect{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}h1{font-size:28px}}
+  .expect{color:var(--muted);font-size:15px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--fg2)}
+  th{background:var(--bg1);color:var(--fg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <article class="wrap">
+    <p class="meta"><a href="/guides/">Guides</a> · Networking · Troubleshooting · About 5 minutes</p>
+    <h1>Slow internet? Ping the router, then the internet</h1>
+
+    <p>Your internet feels slow. Before you call your provider or buy a new router, you can find out where the problem is with two <code>ping</code> tests. Ping sends small test packets and counts how many come back. The first test checks your home network. The second checks the internet. This guide takes about 5 minutes and needs nothing to install.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A computer on the network you want to test. Use Wi-Fi or a cable, and say which one in your notes, because the results differ.</li>
+      <li>A terminal. On Linux and macOS, open Terminal. On Windows, open PowerShell.</li>
+    </ul>
+
+    <h2>The idea: two tests, one question each</h2>
+    <p>Packets to your router travel only over your own Wi-Fi or cable. Packets to an internet address also cross your provider and the wider internet. So:</p>
+    <ul>
+      <li>If the router test loses packets, the problem is inside your home.</li>
+      <li>If the router test is clean but the internet test loses packets, the problem is between your home and the internet.</li>
+    </ul>
+
+    <h2>Step 1: Find your router's address</h2>
+    <p>Your router's address is the <strong>default gateway</strong>. It is usually <code>192.168.1.1</code> or <code>192.168.0.1</code>, but check your own.</p>
+    <table>
+      <tr><th>System</th><th>Command</th><th>What to look for</th></tr>
+      <tr><td>Linux</td><td><code>ip route show default</code></td><td>The address after <code>via</code>, e.g. <code>default via 192.168.1.1</code></td></tr>
+      <tr><td>macOS</td><td><code>route -n get default | grep gateway</code></td><td>The line <code>gateway: 192.168.1.1</code></td></tr>
+      <tr><td>Windows</td><td><code>ipconfig</code></td><td>The address next to <strong>Default Gateway</strong></td></tr>
+    </table>
+    <p>Write the address down. The rest of the guide calls it <code>ROUTER_IP</code>.</p>
+
+    <h2>Step 2: Ping the router</h2>
+    <pre><code>ping -c 4 ROUTER_IP        # Linux and macOS
+ping -n 4 ROUTER_IP        # Windows PowerShell</code></pre>
+    <p>The <code>-c 4</code> or <code>-n 4</code> part sends four packets and then stops.</p>
+    <p class="expect">Expected: four lines that each end with a <code>time=</code> value, then a summary such as <code>0% packet loss</code> or <code>0% loss</code>. Example output, shortened:</p>
+    <pre><code>PING 192.168.1.1 (192.168.1.1): 56 data bytes
+64 bytes from 192.168.1.1: icmp_seq=0 ttl=64 time=2.1 ms
+...
+--- 192.168.1.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss</code></pre>
+    <p>Times of a few milliseconds are normal on a cable or a good Wi-Fi signal. Times that jump between 50 ms and 500 ms usually mean a weak Wi-Fi signal, interference or a busy router.</p>
+
+    <h2>Step 3: Ping the internet</h2>
+    <pre><code>ping -c 4 1.1.1.1          # Linux and macOS
+ping -n 4 1.1.1.1          # Windows PowerShell</code></pre>
+    <p><code>1.1.1.1</code> is a public address run by Cloudflare. It is a good target because it answers almost always. You are testing the route to the internet, not a website.</p>
+    <p class="expect">Expected: 0% packet loss. Time values are higher than the router, and depend on your provider and distance to the target. If you see loss here but not in step 2, the problem is outside your home.</p>
+
+    <h2>Step 4: Test names as well</h2>
+    <p>Websites are reached by name, and a name has to be turned into an address first. This check finds out whether that step works:</p>
+    <pre><code>ping -c 4 one.one.one.one   # Linux and macOS
+ping -n 4 one.one.one.one   # Windows</code></pre>
+    <p>If step 3 works but this one fails with <code>Name or service not known</code> or <code>could not find host</code>, the internet connection is fine and the <strong>name lookup</strong> (DNS) is slow or broken. You can test a different DNS server with <code>nslookup one.one.one.one 1.1.1.1</code>. The lookup goes straight to <code>1.1.1.1</code> and skips your router's DNS.</p>
+
+    <h2>Step 5: Read the results</h2>
+    <table>
+      <tr><th>Router test</th><th>Internet test</th><th>Name test</th><th>Likely cause</th><th>What to try</th></tr>
+      <tr><td>Loss</td><td>any</td><td>any</td><td>Your home network</td><td>Move closer to the router, use a cable, restart the router, check for a faulty cable or device.</td></tr>
+      <tr><td>Clean</td><td>Loss</td><td>any</td><td>Between your home and the internet</td><td>Run the test again at a different time of day. Save the output and send it to your provider.</td></tr>
+      <tr><td>Clean</td><td>Clean</td><td>Fails</td><td>Name lookup (DNS)</td><td>Try a different DNS server in your router or computer settings, then test again.</td></tr>
+      <tr><td>Clean</td><td>Clean</td><td>Clean, but times high</td><td>Congestion or a weak signal</td><td>Check the time values in step 2. Try a cable, or a 5 GHz Wi-Fi band if your router has one.</td></tr>
+    </table>
+
+    <h2>Step 6: Keep the evidence</h2>
+    <p>A problem that happens only some of the time is hard to show. Save a longer test to a file, and send it to your provider if you need to:</p>
+    <pre><code>ping -c 50 1.1.1.1 | tee internet-test.txt</code></pre>
+    <p>On Windows, use <code>ping -n 50 1.1.1.1 | Tee-Object internet-test.txt</code>. The last lines show the loss percentage and the average time. Write down the date and time, and whether you were on Wi-Fi or a cable.</p>
+
+    <h2>Things that can confuse the test</h2>
+    <ul>
+      <li><strong>Some networks and sites block ping.</strong> If the internet test loses every packet, try another address, such as <code>8.8.8.8</code>, before you decide anything.</li>
+      <li><strong>Example numbers are not your numbers.</strong> The output above is shortened and made up for the example. Run the test on your own network before you believe any result.</li>
+      <li><strong>A busy network changes the result.</strong> Someone downloading a large file can add delay. Run the test when the network is quiet, and again when it is busy.</li>
+    </ul>
+
+    <h2>Checklist</h2>
+    <ul>
+      <li>Router address found.</li>
+      <li>Router test run: 0% loss, or the problem is local.</li>
+      <li>Internet test run with <code>1.1.1.1</code>.</li>
+      <li>Name test run, to tell DNS problems from connection problems.</li>
+      <li>Longer test saved to a file, with the date and connection type written down.</li>
+    </ul>
+
+    <h2>What this guide does not cover</h2>
+    <p>Speed tests that measure download bandwidth, Wi-Fi channel planning, and router firmware are separate topics. Ping shows delay and loss, not how fast your connection can download. For more guides, see the <a href="/guides/">guides page</a>.</p>
+
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/guides/">All guides</a> · <a href="/">Back to the news</a></div>
+</footer>
+</body>
+</html>

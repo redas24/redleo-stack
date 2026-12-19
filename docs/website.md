@@ -10,7 +10,7 @@ privacy page sit beside it.
 
 Pages: `/` (news homepage with shop), `/guide/oracle-vps/` (the Oracle free VPS guide,
 from [oracle-free-vps-guide.md](oracle-free-vps-guide.md); update both together),
-`/guides/` (guides), `/privacy/`, `/ads.txt`, `/sitemap.xml`.
+`/guides/` (guides index), `/guides/slow-internet-ping-test/`, `/guides/tailscale-private-ssh/`, `/guides/caddy-cloudflare-tunnel/`, `/guides/secure-ssh-linux/`, `/privacy/`, `/ads.txt`, `/sitemap.xml`.
 
 ## How it works
 

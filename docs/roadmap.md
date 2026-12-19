@@ -44,6 +44,7 @@ build on it.
 ## 3–5. Shop
 - [ ] List 3–5 products in CJ UK warehouse (EU as backup); target cost and sale price for each
 - [ ] Order samples, film them
+- [x] First TikTok videos posted on @reddas24 (7 so far, 1,000+ views combined, 2026-12-19)
 - [ ] Post 2–3 videos a week on TikTok @reddas24
 - [ ] Get a UTR (sole trader), then open TikTok Shop UK and link CJ
 - [ ] Add TikTok Shop links to redas23.com

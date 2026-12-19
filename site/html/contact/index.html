@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | redas23.com</title>
+<meta name="description" content="Contact redas23.com: send a question, a correction or a business enquiry.">
+<link rel="canonical" href="https://redas23.com/contact/">
+<meta name="robots" content="index, follow">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c;--red:#fb4934;--green:#b8bb26}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:640px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  p{color:var(--fg2)}
+  form{margin-top:24px}
+  label{display:block;font-weight:700;color:var(--fg);margin:18px 0 6px}
+  input,textarea{width:100%;font:inherit;color:var(--fg);background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+  textarea{min-height:160px;resize:vertical}
+  input:focus,textarea:focus{border-color:var(--yellow);outline:none}
+  .hint{font-size:14px;color:var(--muted);margin:4px 0 0}
+  /* Hidden from people. Bots that fill in every field will fill this one too. */
+  .hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  button{margin-top:24px;font:inherit;font-weight:700;color:#1d2021;background:var(--yellow);border:0;border-radius:4px;padding:12px 22px;cursor:pointer}
+  button:hover{background:#ffd75e}
+  .status{margin:20px 0 0;padding:12px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg1)}
+  .status.ok{border-color:var(--green);color:var(--green)}
+  .status.bad{border-color:var(--red);color:var(--red)}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <div class="wrap">
+    <h1>Contact</h1>
+    <p>Questions, corrections or a business enquiry? Send a message and I will reply by email. Please do not send passwords or payment details.</p>
+
+    <div id="status" class="status" role="status" hidden></div>
+
+    <form action="/api/contact" method="POST">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <p class="hint">Used only to reply to you.</p>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" maxlength="5000" required></textarea>
+
+      <!-- Honeypot: people never see or fill this field. -->
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <!-- Replace REPLACE_WITH_SITE_KEY with the site key from the Turnstile dashboard. -->
+      <div class="cf-turnstile" data-sitekey="REPLACE_WITH_SITE_KEY" data-action="contact" data-theme="dark"></div>
+
+      <button type="submit">Send message</button>
+    </form>
+  </div>
+</main>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  // Show a message after the form redirects back with ?status=...
+  (function () {
+    var messages = {
+      sent: ["ok", "Thanks, your message was sent. I will reply by email."],
+      invalid: ["bad", "Please check the form: name, a valid email and a message are required."],
+      captcha: ["bad", "The security check failed or expired. Please try again."],
+      error: ["bad", "Something went wrong on our side. Please try again later."]
+    };
+    var status = new URLSearchParams(location.search).get("status");
+    var box = document.getElementById("status");
+    if (status && messages[status]) {
+      box.className = "status " + messages[status][0];
+      box.textContent = messages[status][1];
+      box.hidden = false;
+    }
+  })();
+</script>
+<footer>
+  <div class="wrap"><a href="/">Back to the news</a> &middot; <a href="/privacy/">Privacy</a></div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "redas23-contact",
+  "private": true,
+  "description": "Cloudflare Worker that receives the redas23.com contact form and emails it to the owner.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

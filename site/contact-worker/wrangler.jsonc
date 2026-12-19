@@ -1,0 +1,27 @@
+{
+  // Cloudflare Worker for the contact form. See DEPLOY.md for the step-by-step guide.
+  "name": "redas23-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-19",
+
+  // Run this Worker only for the form's address. Every other URL still goes to the VPS.
+  "routes": [
+    { "pattern": "redas23.com/api/contact", "zone_name": "redas23.com" }
+  ],
+
+  // Lets the Worker send email. No address is written here: the receiving address
+  // is kept out of the public repo and stored as the secret CONTACT_TO.
+  "send_email": [
+    { "name": "SEND_EMAIL" }
+  ],
+
+  // Settings that are safe to publish. Secrets are added with `wrangler secret put`.
+  "vars": {
+    "CONTACT_FROM": "noreply@redas23.com",
+    "SITE_ORIGIN": "https://redas23.com",
+    "TURNSTILE_HOSTNAMES": "redas23.com"
+  },
+
+  // Keep logs in the Cloudflare dashboard, so you can see why a message failed.
+  "observability": { "enabled": true }
+}

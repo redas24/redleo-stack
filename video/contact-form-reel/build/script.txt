@@ -1,0 +1,1 @@
+Does your contact form actually work? Test it. Add your name, your email, and a message. Cloudflare checks you're human. Hit send. And there it is: message sent. Simple as that.

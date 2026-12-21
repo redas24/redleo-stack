@@ -27,3 +27,6 @@ backups/
 
 # News pipeline state (discussion links), kept on the VPS
 news/state/
+
+# Video renders (kept out of git)
+video/contact-form-reel/*.mp4

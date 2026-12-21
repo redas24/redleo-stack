@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fix and test a contact form with Cloudflare Turnstile | redas23.com</title>
+<meta name="description" content="How the redas23.com contact form works: a static page, Cloudflare Turnstile, and a Cloudflare Worker that emails the message. Plus a 10-minute test.">
+<link rel="canonical" href="https://redas23.com/guides/contact-form-turnstile/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="redas23.com">
+<meta property="og:url" content="https://redas23.com/guides/contact-form-turnstile/">
+<meta property="og:title" content="Fix and test a contact form with Cloudflare Turnstile">
+<meta property="og:description" content="How the redas23.com contact form works: a static page, Cloudflare Turnstile, and a Cloudflare Worker that emails the message. Plus a 10-minute test.">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;line-height:1.3;margin:34px 0 8px;color:var(--fg)}
+  h3{font-size:18px;margin:24px 0 6px;color:var(--fg)}
+  p,li{color:var(--fg2)}
+  li{margin:4px 0}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;margin:18px 0;color:var(--fg2)}
+  pre{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:0.95em}
+  p code,li code{background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+  .expect{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}h1{font-size:28px}}
+  .expect{color:var(--muted);font-size:15px}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--fg2)}
+  th{background:var(--bg1);color:var(--fg)}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <article class="wrap">
+    <p class="meta"><a href="/guides/">Guides</a> · Web · Cloudflare · About 10 minutes to test</p>
+    <h1>Fix and test a contact form with Cloudflare Turnstile</h1>
+
+    <p>A contact form that looks fine can still fail quietly: the bot check never loads, the message never arrives, or the success box shows when nothing was sent. This guide explains how the form on <a href="/contact/">redas23.com/contact/</a> is built, and gives a short test that proves it works from the visitor to your inbox.</p>
+
+    <h2>How the form is built</h2>
+    <ul>
+      <li>The page at <code>/contact/</code> is plain HTML, served by Caddy on the VPS.</li>
+      <li><strong>Cloudflare Turnstile</strong> (Managed mode) shows a small widget that says "Verifying..." and then "Success!". It gives the browser a one-time token.</li>
+      <li>The form sends a POST to <code>/api/contact</code>. A <strong>Cloudflare Worker</strong> checks the fields, a hidden honeypot field and the Turnstile token, then emails the message through Cloudflare Email Service to a verified address. Your inbox address is a Worker secret, not in the repo.</li>
+      <li>The visitor returns to <code>/contact/</code> and sees a green box: "Thanks, your message was sent."</li>
+    </ul>
+    <p>The full set-up steps, with the reason for each, are in <code>site/contact-worker/DEPLOY.md</code> in the <a href="https://github.com/redas24/redleo-stack">redleo-stack repo</a>.</p>
+
+    <h2>The 10-minute test</h2>
+    <ol>
+      <li>Open the page in a normal browser window. Wait for the Turnstile widget to change from "Verifying..." to "Success!". If it never does, check the domain list of the widget in the Cloudflare dashboard.</li>
+      <li>Type a wrong email, for example <code>name</code> without an @. The browser should warn you. That check is only a convenience.</li>
+      <li>Fill in name, a correct email and a short message. Press send.</li>
+      <li>You should land back on the form with the green "message was sent" box, and empty fields.</li>
+      <li>Open your inbox. The subject starts with <code>Contact form:</code>. Press Reply and check that the reply goes to the address you typed.</li>
+    </ol>
+    <p class="expect">Use a throwaway message. Do not paste anything private into a public test.</p>
+
+    <h2>If it fails</h2>
+    <table>
+      <tr><th>You see</th><th>Likely cause</th><th>Check</th></tr>
+      <tr><td>"The security check failed or expired."</td><td>Turnstile rejected the token, or the widget is set for another domain.</td><td>Domain list of the widget, and the <code>TURNSTILE_HOSTNAMES</code> variable.</td></tr>
+      <tr><td>"Something went wrong on our side."</td><td>The Worker could not send the email, or a secret is missing.</td><td>Worker logs in the dashboard, then Email Routing and Email Sending.</td></tr>
+      <tr><td>Nothing happens, or a 404</td><td>The Worker route is not active, or the page was not uploaded.</td><td>Run <code>npx wrangler deploy</code> again and check the route.</td></tr>
+    </table>
+
+    <h2>Keys</h2>
+    <p>The Turnstile <strong>site key</strong> is public and lives in the page. The <strong>secret key</strong> stays in the Worker as a secret and never goes in the repo. Tokens are single-use and expire after a few minutes, so a second send needs a fresh check.</p>
+    <p>While building, Cloudflare publishes dummy keys for testing: site key <code>1x00000000000000000000AA</code> always passes, <code>2x00000000000000000000AB</code> always blocks, and the secret <code>1x0000000000000000000000000000000AA</code> always passes. Replace them with your real keys before going live.</p>
+
+    <h2>Short video</h2>
+    <p>A 12-second reel of this test is on the redas23 YouTube channel. The link will be added here after upload.</p>
+
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/guides/">All guides</a> · <a href="/">Back to the news</a></div>
+</footer>
+</body>
+</html>

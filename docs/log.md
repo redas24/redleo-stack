@@ -6,6 +6,7 @@ Newest first. Old plans are in [archive/](archive/README.md).
 - **YouTube channel started** with Shorts: [@LucasCh](https://www.youtube.com/@LucasCh). The Shorts have reached 270 views in 7 hours.
 - **Six networking TikToks ready** for 28 December to 8 January (Monday, Wednesday, Friday at 18:00 UK). Stored on the home lab machine, not in the repo.
 - **Posting stays manual.** TikTok's API only allows private posts for apps that have not been audited.
+- **iPhone 15 Pro set up for recording.** First test clip: 48 seconds, vertical 4K at 25 fps. Lesson: filming a monitor up close gives blur and moiré.
 - **Daily news page** added at `/daily/`, with one short entry per day. How to add one: [site/daily](../daily/README.md).
 
 ## 2026-12-19

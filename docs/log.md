@@ -2,10 +2,17 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-21
+- **YouTube channel started** with Shorts: [@LucasCh](https://www.youtube.com/@LucasCh). The Shorts have reached 270 views in 7 hours.
+- **Six networking TikToks ready** for 28 December to 8 January (Monday, Wednesday, Friday at 18:00 UK). Stored on the home lab machine, not in the repo.
+- **Posting stays manual.** TikTok's API only allows private posts for apps that have not been audited.
+- **Daily news page** added at `/daily/`, with one short entry per day. How to add one: [site/daily](../daily/README.md).
+
 ## 2026-12-19
 - **7th TikTok video posted** on @reddas24. The first seven videos have passed 1,000 views combined (a total across all seven, not one video).
 - redas23.com: short "New on TikTok" section added to the shop page.
 - Roadmap: first TikTok videos marked as started.
+- Three how-to guides (PR #20) and the contact form page (PR #21) merged. Copying them to the VPS is a separate step.
 
 ## 2026-12-18
 - **Main domain is redas23.com.** redas24.com will redirect to it with a permanent 301 (Caddy in `site/Caddyfile`).

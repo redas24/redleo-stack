@@ -22,15 +22,16 @@ New to this repo? Pick what interests you:
 
 ---
 
-## Status (2026-12-18)
+## Status (2026-12-21)
 
 | Area | Status |
 |---|---|
-| Website | **Live** on [redas23.com](https://redas23.com): daily security and networking news, shop, my networking timeline. Merge in progress (see news/README.md) |
+| Website | **Live** on [redas23.com](https://redas23.com): daily security and networking news, shop, my networking timeline, and a daily log at /daily/. Merge in progress (see news/README.md) |
 | Server | Oracle Cloud free VPS `redleo-vps` (Oracle Linux 9, ARM), Docker, Tailscale-only SSH |
 | Domain | DNS on Cloudflare; site served through a Cloudflare Tunnel (no open ports) |
 | Shop | Planning: **TikTok Shop UK**, CJ dropshipping (UK warehouse first, then EU) |
 | Products | Flat Ethernet cables, phone screen protectors, clean-desk items |
+| Channels | TikTok [@reddas24](https://www.tiktok.com/@reddas24) and YouTube [@LucasCh](https://www.youtube.com/@LucasCh) (Shorts started 2026-12-21) |
 | AI agents | Content agent v1 running on the VPS (drafts video ideas; I approve and post) + promo agent (3 posts a week sending people to redas23.com) |
 | reddwm | Base build in [reddwm/](reddwm/README.md): Arch + dwm installer, not yet tested in a VM |
 | On hold | UTR (tax number) until everything else is ready |

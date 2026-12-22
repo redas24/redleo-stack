@@ -40,7 +40,7 @@ def extract_json(reply: str) -> dict:
 
 def check(d: dict) -> None:
     """Refuse a draft that breaks the brief's hard limits, so the person never sees it by mistake."""
-    for key in ("topic", "x_post", "instagram", "tiktok"):
+    for key in ("topic", "x_post", "instagram", "tiktok", "linkedin"):
         if key not in d:
             raise ValueError(f"missing key: {key}")
     x_text = d["x_post"]["text"]
@@ -53,6 +53,12 @@ def check(d: dict) -> None:
     tags = len(re.findall(r"#\w+", d["instagram"]["caption"]))
     if not 5 <= tags <= 10:
         raise ValueError(f"Instagram caption has {tags} hashtags (need 5 to 10)")
+    li_post = d["linkedin"]["post"]
+    if len(li_post) > 1300:
+        raise ValueError(f"LinkedIn post is {len(li_post)} characters (keep it under 1,300 so it shows in full)")
+    li_tags = len(re.findall(r"#\w+", li_post))
+    if not 3 <= li_tags <= 5:
+        raise ValueError(f"LinkedIn post has {li_tags} hashtags (need 3 to 5)")
 
 
 def main() -> int:

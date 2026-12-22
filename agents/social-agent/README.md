@@ -12,7 +12,8 @@ X and Instagram posting is not built: it needs API access for those accounts fir
 Before a draft is saved, `social.py` checks the hard limits in the brief:
 - X main post: 280 characters or fewer, at most 2 hashtags, no link in the main post (the link goes in `reply_with_link`).
 - Instagram caption: 5 to 10 hashtags.
-- All four keys present.
+- LinkedIn post: under 1,300 characters, 3 to 5 hashtags.
+- All five keys present (topic, x_post, instagram, tiktok, linkedin).
 
 If a draft breaks a rule, the agent sends the error back to the model once. If it still fails, the raw reply is saved as `*.rejected.txt` and nothing else is written.
 

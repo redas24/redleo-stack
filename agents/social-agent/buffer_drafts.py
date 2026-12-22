@@ -69,15 +69,20 @@ def gql(query: str, variables: dict | None = None) -> dict:
     return payload["data"]
 
 
-def post_for(service: str, draft: dict) -> str:
-    """The text of one service's draft. The X reply with the link is not sent as a thread yet
-    (its metadata field is still to be confirmed), so it is noted for the person to add in Buffer."""
+def post_for(service: str, draft: dict) -> tuple[str, dict | None]:
+    """The text and platform metadata of one service's draft.
+    For X, the link reply goes in as the second item of a thread. Buffer's threaded-post example
+    repeats the first item as the top-level text, so both are set to the main X post."""
     if service == "twitter":
-        return draft["x_post"]["text"]
+        main = draft["x_post"]["text"]
+        reply = draft["x_post"].get("reply_with_link")
+        if not reply:
+            return main, None
+        return main, {"twitter": {"thread": [{"text": main}, {"text": reply}]}}
     if service == "instagram":
         # Instagram needs an image. The image prompt is not sent: add the picture in Buffer.
-        return draft["instagram"]["caption"]
-    return draft["linkedin"]["post"]
+        return draft["instagram"]["caption"], None
+    return draft["linkedin"]["post"], None
 
 
 def find_channels(call) -> dict[str, str]:
@@ -107,13 +112,16 @@ def send_drafts(draft: dict, day: str, out_dir: pathlib.Path, call=gql) -> dict:
         if service not in channels:
             results[service] = {"status": "skipped", "reason": "no connected channel found"}
             continue
+        text, meta = post_for(service, draft)
         input_obj = {
-            "text": post_for(service, draft),
+            "text": text,
             "channelId": channels[service],
             "schedulingType": GqlEnum("automatic"),
             "mode": GqlEnum("addToQueue"),
             "saveToDraft": True,  # keeps the post a draft: it is not published until someone schedules it
         }
+        if meta:
+            input_obj["metadata"] = meta
         if input_obj["saveToDraft"] is not True:  # hard stop: this agent never sends anything live
             raise RuntimeError("saveToDraft must be true")
         try:
@@ -124,8 +132,6 @@ def send_drafts(draft: dict, day: str, out_dir: pathlib.Path, call=gql) -> dict:
                 results[service] = {"status": "rejected", "reason": data.get("message", "unknown")}
         except Exception as e:  # one platform failing must not stop the others
             results[service] = {"status": "error", "reason": str(e)}
-        if service == "twitter" and draft["x_post"].get("reply_with_link"):
-            results[service]["note"] = "reply with the link is not sent; add it as a reply in Buffer"
 
     out_dir.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(results, indent=2) + "\n")

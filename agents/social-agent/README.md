@@ -1,0 +1,56 @@
+# Social agent: drafts posts for redas23.com (X, Instagram, TikTok)
+
+It writes one set of posts a run, as strict JSON, for the site redas23.com:
+one X post with a follow-up link, one Instagram caption with an image prompt, and one TikTok script with a caption.
+UK English. It reads `social-brief.md` (voice, rules, the JSON shape) and the live site, so the posts match what visitors see.
+
+**It only drafts.** Nothing is posted anywhere. The person reads each draft, then posts it by hand.
+TikTok posting stays manual (TikTok's API only allows private posts for unaudited apps).
+X and Instagram posting is not built: it needs API access for those accounts first, and neither account is confirmed yet.
+
+## What the checks stop
+Before a draft is saved, `social.py` checks the hard limits in the brief:
+- X main post: 280 characters or fewer, at most 2 hashtags, no link in the main post (the link goes in `reply_with_link`).
+- Instagram caption: 5 to 10 hashtags.
+- All four keys present.
+
+If a draft breaks a rule, the agent sends the error back to the model once. If it still fails, the raw reply is saved as `*.rejected.txt` and nothing else is written.
+
+## Files
+- `social.py`: the agent (reads the site, calls the Claude API, checks the JSON, saves it).
+- `social-brief.md`: the brief. Edit this to change voice or rules; no code change needed.
+- `Dockerfile`, `.env.example`, `.gitignore`: same pattern as `agents/content-agent`.
+
+## Run it on the VPS
+Copy the folder and build (first time):
+```
+scp -i ~/.ssh/oracle_vps -r ~/redleo-stack/agents/social-agent opc@redleo-vnic:~/
+ssh -i ~/.ssh/oracle_vps opc@redleo-vnic
+cd ~/social-agent
+cp .env.example .env          # paste the full API key into .env (same key as content-agent is fine)
+docker build -t social-agent .
+```
+Run by hand (costs a few pence):
+```
+docker run --rm --env-file ~/social-agent/.env -v ~/social-agent/output:/app/output:Z social-agent
+```
+Drafts are saved to `~/social-agent/output/social/YYYY-MM-DD.json`. `:Z` is needed on Oracle Linux (SELinux).
+
+Optional weekly cron (Thursday 08:00 UTC, which is 08:00 in winter and 09:00 UK time in summer):
+```
+0 8 * * 4 docker run --rm --env-file /home/opc/social-agent/.env -v /home/opc/social-agent/output:/app/output:Z social-agent >> /home/opc/social-agent/cron.log 2>&1
+```
+
+## Check it worked
+```
+ls -l ~/social-agent/output/social/            # a new YYYY-MM-DD.json
+cat $(ls ~/social-agent/output/social/*.json | tail -1)
+tail ~/social-agent/cron.log                   # errors from scheduled runs
+```
+
+## Troubleshooting
+| What you see | Why | Fix |
+|---|---|---|
+| `401 authentication_error` | Key in `.env` is wrong or still the placeholder | Make a new key in the console and paste it into `.env` |
+| `Rejected after 2 tries: ...` | The model broke a hard limit twice (for example a 300 character X post) | Read `*.rejected.txt`, then tighten the rule in `social-brief.md` |
+| `(could not read https://redas23.com: ...)` at the top of the prompt | Site down during the run | Check the site, then run again by hand |

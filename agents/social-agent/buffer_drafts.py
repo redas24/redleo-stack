@@ -107,6 +107,10 @@ def send_drafts(draft: dict, day: str, out_dir: pathlib.Path, call=gql) -> dict:
         return json.loads(record.read_text())
 
     channels = find_channels(call)
+    print(f"Buffer: connected channels found for: {', '.join(sorted(channels)) or 'none'}")
+    if not channels:
+        # Nothing to post to. No record is written, so a later run can try again.
+        return {"status": "no channels", "reason": "no connected X, Instagram or LinkedIn channel in Buffer"}
     results: dict[str, dict] = {}
     for service in SERVICES:
         if service not in channels:

@@ -66,6 +66,9 @@ def check(d: dict) -> None:
 
 def main() -> int:
     today = datetime.date.today()
+    # Always say whether the Buffer step is on, so a silent run is never a mystery.
+    print("Buffer step: " + ("enabled" if os.environ.get("BUFFER_API_KEY") else
+                             "DISABLED (BUFFER_API_KEY is empty or not passed into this container)"))
     brief = (HERE / "social-brief.md").read_text()
     OUT.mkdir(parents=True, exist_ok=True)
     past = sorted(OUT.glob("*.json"))[-4:]
@@ -118,7 +121,7 @@ Write one set of posts now, as the single JSON object described in the brief. Ou
                 results = buffer_drafts.send_drafts(draft, today.isoformat(), OUT)
                 print(f"Buffer: {json.dumps(results)}")
             except Exception as e:
-                print(f"Buffer step failed, JSON drafts are saved: {e}", file=sys.stderr)
+                print(f"Buffer step failed, JSON drafts are saved: {e}")
         return 0
     return 1
 

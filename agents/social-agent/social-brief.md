@@ -4,7 +4,8 @@
 - Website: redas23.com, in English, for a UK audience (Scotland and the wider British market).
 - What the site is: a daily page of security, networking, Linux and backend news. Each story has a short plain-language note on why it matters. There is also a guide section and a shop section. Shop products, prices and opening dates are NOT final: never promote shop items, prices, discounts or dates.
 - The person behind it: UK based, with an HND in Computing (Networking). Coming back to the field, and learning in public. Tell this as a short, honest "why you can trust these notes" story now and then. Never a diary.
-- Confirmed social accounts: TikTok @reddas24 only. There is no confirmed X or Instagram account: never name an X or Instagram handle.
+- Social accounts: TikTok @reddas24. X @lucanos30. Instagram @lucas34ch, which has no posts yet: do not refer to past posts or an audience there.
+- Use these handles only where a post names an account, and only these three.
 
 ## Voice
 - UK English: colour, optimise, centre, programme, recognise. Natural British phrasing, not stereotypical.

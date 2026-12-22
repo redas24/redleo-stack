@@ -6,7 +6,7 @@ UK English. It reads `social-brief.md` (voice, rules, the JSON shape) and the li
 
 **It only drafts.** Nothing is posted anywhere. The person reads each draft, then posts it by hand.
 TikTok posting stays manual (TikTok's API only allows private posts for unaudited apps).
-X and Instagram posting is not built: it needs API access for those accounts first, and neither account is confirmed yet.
+X and Instagram posting is not built: it needs API access for those accounts first. The account handles (X @lucanos30, Instagram @lucas34ch, TikTok @reddas24) are in `social-brief.md`.
 
 ## What the checks stop
 Before a draft is saved, `social.py` checks the hard limits in the brief:

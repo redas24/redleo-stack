@@ -127,7 +127,9 @@ describe("password strength", () => {
     expect(analyzePassword("aB3!").poolSize).toBe(95);
     expect(analyzePassword("").entropyBits).toBe(0);
   });
-  it("warns about common passwords", () => expect(analyzePassword("password123").warnings.join()).toMatch(/common/));
+  it.each(["qwerty", "letmein", "welcome"])("warns that %s is a common choice", (word) => {
+    expect(analyzePassword(word).warnings.join()).toMatch(/common/);
+  });
   it("formats long times", () => {
     expect(formatDuration(3600)).toBe("1 hour");
     expect(formatDuration(7.7e17 * 31_557_600)).toBe("about 7.7 × 10^17 years");

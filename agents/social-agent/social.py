@@ -1,0 +1,110 @@
+"""Redleo social agent: drafts one set of posts for redas23.com on X, Instagram and TikTok.
+Saves the JSON to output/social/YYYY-MM-DD.json. It only drafts: nothing is posted automatically,
+and TikTok posting stays manual. Rules and voice are in social-brief.md."""
+import datetime
+import html
+import json
+import os
+import pathlib
+import re
+import sys
+import urllib.request
+
+import anthropic
+
+HERE = pathlib.Path(__file__).parent
+OUT = pathlib.Path(os.environ.get("OUTPUT_DIR", HERE / "output")) / "social"
+MODEL = os.environ.get("MODEL", "claude-sonnet-5-5")
+SITE = os.environ.get("SITE_URL", "https://redas23.com")
+
+
+def site_text() -> str:
+    """The live site as plain text, so the posts match what visitors will see."""
+    try:
+        req = urllib.request.Request(SITE, headers={"User-Agent": "redleo-social-agent"})
+        raw = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
+    except Exception as e:  # site down: still draft, but say so in the prompt
+        return f"(could not read {SITE}: {e})"
+    raw = re.sub(r"<style.*?</style>", " ", raw, flags=re.S | re.I)
+    text = html.unescape(re.sub(r"<[^>]+>", " ", raw))
+    return re.sub(r"\s+", " ", text)[:12000]
+
+
+def extract_json(reply: str) -> dict:
+    """Pull the JSON object out of the reply, even if the model added a code fence."""
+    match = re.search(r"\{.*\}", reply, flags=re.S)
+    if not match:
+        raise ValueError("the reply has no JSON object")
+    return json.loads(match.group(0))
+
+
+def check(d: dict) -> None:
+    """Refuse a draft that breaks the brief's hard limits, so the person never sees it by mistake."""
+    for key in ("topic", "x_post", "instagram", "tiktok"):
+        if key not in d:
+            raise ValueError(f"missing key: {key}")
+    x_text = d["x_post"]["text"]
+    if len(x_text) > 280:
+        raise ValueError(f"X text is {len(x_text)} characters (limit 280)")
+    if len(re.findall(r"#\w+", x_text)) > 2:
+        raise ValueError("X text has more than 2 hashtags")
+    if "redas23.com" in x_text:
+        raise ValueError("keep the link out of the main X post; use reply_with_link")
+    tags = len(re.findall(r"#\w+", d["instagram"]["caption"]))
+    if not 5 <= tags <= 10:
+        raise ValueError(f"Instagram caption has {tags} hashtags (need 5 to 10)")
+
+
+def main() -> int:
+    today = datetime.date.today()
+    brief = (HERE / "social-brief.md").read_text()
+    OUT.mkdir(parents=True, exist_ok=True)
+    past = sorted(OUT.glob("*.json"))[-4:]
+    history = "\n\n".join(p.read_text() for p in past) or "(none yet)"
+    notes_file = OUT / "notes.txt"  # optional: news for this week, e.g. "new video on TikTok"
+    notes = notes_file.read_text() if notes_file.exists() else "(no notes)"
+
+    base_prompt = f"""{brief}
+
+## Today's date (UK)
+{today.strftime('%A %d %B %Y')}
+
+## The live website today (text only)
+{site_text()}
+
+## Posts from previous runs (do not repeat these angles)
+{history}
+
+## Notes from the person
+{notes}
+
+Write one set of posts now, as the single JSON object described in the brief. Output only the JSON."""
+
+    client = anthropic.Anthropic()
+    prompt = base_prompt
+    for attempt in (1, 2):
+        msg = client.messages.create(
+            model=MODEL, max_tokens=3000, messages=[{"role": "user", "content": prompt}]
+        )
+        reply = "".join(b.text for b in msg.content if b.type == "text")
+        try:
+            draft = extract_json(reply)
+            check(draft)
+        except (ValueError, KeyError, TypeError) as e:
+            # Send the problem back once, then give up rather than save a broken draft.
+            prompt = f"{base_prompt}\n\nYour last reply broke a rule: {e}. Fix it and output only the corrected JSON."
+            if attempt == 2:
+                raw = OUT / f"{today.isoformat()}.rejected.txt"
+                raw.write_text(reply)
+                print(f"Rejected after 2 tries: {e}. Raw reply saved to {raw}", file=sys.stderr)
+                return 1
+            continue
+        out = OUT / f"{today.isoformat()}.json"
+        out.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n")
+        print(f"Saved {out}")
+        return 0
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

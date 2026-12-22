@@ -2,6 +2,10 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-22
+- **New TikTok video posted** on @reddas24: [watch it](https://www.tiktok.com/@reddas24/video/7722187354555075843).
+- Shop page "New on TikTok" section now links to this video. Daily page has a short entry for it.
+
 ## 2026-12-21
 - **YouTube channel started** with Shorts: [@LucasCh](https://www.youtube.com/@LucasCh). The Shorts have reached 270 views in 7 hours.
 - **Six networking TikToks ready** for 28 December to 8 January (Monday, Wednesday, Friday at 18:00 UK). Stored on the home lab machine, not in the repo.

@@ -17,13 +17,37 @@ CHANNELS_QUERY = (
     "query GetChannels($organizationId: OrganizationId!) { "
     "channels(organizationId: $organizationId) { id name service isDisconnected } }"
 )
-CREATE_MUTATION = (
-    "mutation CreatePost($input: CreatePostInput!) { "
-    "createPost(input: $input) { ... on Post { id status } ... on InvalidInputError { message } } }"
-)
 
 # Buffer service name -> the part of today's JSON that becomes that post.
 SERVICES = ("twitter", "instagram", "linkedin")
+
+
+class GqlEnum(str):
+    """A GraphQL enum value, sent unquoted (for example mode: addToQueue)."""
+
+
+def gql_literal(value) -> str:
+    """Write a value as a GraphQL input literal. JSON strings are valid GraphQL strings,
+    but object keys must be unquoted, so the keys are written by hand."""
+    if isinstance(value, GqlEnum):
+        return str(value)
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, str):
+        return json.dumps(value)
+    if isinstance(value, dict):
+        return "{" + ", ".join(f"{k}: {gql_literal(v)}" for k, v in value.items()) + "}"
+    if isinstance(value, list):
+        return "[" + ", ".join(gql_literal(v) for v in value) + "]"
+    return str(value)
+
+
+def create_mutation(input_obj: dict) -> str:
+    """The createPost mutation, as documented in Buffer's create-draft-post example."""
+    return (
+        "mutation { createPost(input: " + gql_literal(input_obj) + ") { "
+        "... on PostActionSuccess { post { id text } } ... on MutationError { message } } }"
+    )
 
 
 def gql(query: str, variables: dict | None = None) -> dict:
@@ -45,16 +69,15 @@ def gql(query: str, variables: dict | None = None) -> dict:
     return payload["data"]
 
 
-def post_for(service: str, draft: dict) -> tuple[str, dict | None]:
-    """The text and platform settings for one service's draft."""
+def post_for(service: str, draft: dict) -> str:
+    """The text of one service's draft. The X reply with the link is not sent as a thread yet
+    (its metadata field is still to be confirmed), so it is noted for the person to add in Buffer."""
     if service == "twitter":
-        reply = draft["x_post"].get("reply_with_link")
-        meta = {"twitter": {"thread": [{"text": reply}]}} if reply else None
-        return draft["x_post"]["text"], meta
+        return draft["x_post"]["text"]
     if service == "instagram":
         # Instagram needs an image. The image prompt is not sent: add the picture in Buffer.
-        return draft["instagram"]["caption"], {"instagram": {"type": "post"}}
-    return draft["linkedin"]["post"], None
+        return draft["instagram"]["caption"]
+    return draft["linkedin"]["post"]
 
 
 def find_channels(call) -> dict[str, str]:
@@ -84,24 +107,25 @@ def send_drafts(draft: dict, day: str, out_dir: pathlib.Path, call=gql) -> dict:
         if service not in channels:
             results[service] = {"status": "skipped", "reason": "no connected channel found"}
             continue
-        text, meta = post_for(service, draft)
-        variables = {
-            "input": {
-                "channelId": channels[service],
-                "text": text,
-                "schedulingType": "draft",  # never "scheduled" or "now" from this agent
-                "mode": "queue",
-                **({"metadata": meta} if meta else {}),
-            }
+        input_obj = {
+            "text": post_for(service, draft),
+            "channelId": channels[service],
+            "schedulingType": GqlEnum("automatic"),
+            "mode": GqlEnum("addToQueue"),
+            "saveToDraft": True,  # keeps the post a draft: it is not published until someone schedules it
         }
+        if input_obj["saveToDraft"] is not True:  # hard stop: this agent never sends anything live
+            raise RuntimeError("saveToDraft must be true")
         try:
-            data = call(CREATE_MUTATION, variables)["createPost"]
-            if "message" in data:  # InvalidInputError branch
-                results[service] = {"status": "rejected", "reason": data["message"]}
-            else:
-                results[service] = {"status": "draft", "id": data["id"]}
+            data = call(create_mutation(input_obj))["createPost"]
+            if "post" in data:  # PostActionSuccess branch
+                results[service] = {"status": "draft", "id": data["post"]["id"]}
+            else:  # MutationError branch
+                results[service] = {"status": "rejected", "reason": data.get("message", "unknown")}
         except Exception as e:  # one platform failing must not stop the others
             results[service] = {"status": "error", "reason": str(e)}
+        if service == "twitter" and draft["x_post"].get("reply_with_link"):
+            results[service]["note"] = "reply with the link is not sent; add it as a reply in Buffer"
 
     out_dir.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(results, indent=2) + "\n")

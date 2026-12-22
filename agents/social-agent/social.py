@@ -1,6 +1,7 @@
-"""Redleo social agent: drafts one set of posts for redas23.com on X, Instagram and TikTok.
-Saves the JSON to output/social/YYYY-MM-DD.json. It only drafts: nothing is posted automatically,
-and TikTok posting stays manual. Rules and voice are in social-brief.md."""
+"""Redleo social agent: drafts one set of posts for redas23.com on X, Instagram, LinkedIn and TikTok.
+Saves the JSON to output/social/YYYY-MM-DD.json. With BUFFER_API_KEY set, X, Instagram and LinkedIn
+drafts are also created in Buffer as drafts (never scheduled). TikTok stays manual.
+Rules and voice are in social-brief.md."""
 import datetime
 import html
 import json
@@ -11,6 +12,8 @@ import sys
 import urllib.request
 
 import anthropic
+
+import buffer_drafts
 
 HERE = pathlib.Path(__file__).parent
 OUT = pathlib.Path(os.environ.get("OUTPUT_DIR", HERE / "output")) / "social"
@@ -108,6 +111,14 @@ Write one set of posts now, as the single JSON object described in the brief. Ou
         out = OUT / f"{today.isoformat()}.json"
         out.write_text(json.dumps(draft, indent=2, ensure_ascii=False) + "\n")
         print(f"Saved {out}")
+        if os.environ.get("BUFFER_API_KEY"):
+            # Drafts only: the person approves and publishes each post inside Buffer.
+            # If Buffer fails, the JSON above is already saved, so nothing is lost.
+            try:
+                results = buffer_drafts.send_drafts(draft, today.isoformat(), OUT)
+                print(f"Buffer: {json.dumps(results)}")
+            except Exception as e:
+                print(f"Buffer step failed, JSON drafts are saved: {e}", file=sys.stderr)
         return 0
     return 1
 

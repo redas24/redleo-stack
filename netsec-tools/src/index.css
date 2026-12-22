@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Gruvbox Dark, the same palette as redas23.com.
+   "ink" is the neutral scale (dark to light), "term" is the terminal green accent. */
+@theme {
+  --color-ink-950: #1d2021;
+  --color-ink-900: #282828;
+  --color-ink-800: #3c3836;
+  --color-ink-700: #665c54;
+  --color-ink-600: #928374;
+  --color-ink-500: #a89984;
+  --color-ink-400: #bdae93;
+  --color-ink-300: #d5c4a1;
+  --color-ink-200: #ebdbb2;
+  --color-ink-100: #fbf1c7;
+  --color-term-300: #b8bb26;
+  --color-term-400: #b8bb26;
+  --color-term-500: #98971a;
+  --color-warn: #fabd2f;
+  --color-danger: #fb4934;
+  --font-mono: ui-monospace, "JetBrains Mono", "Cascadia Code", Menlo, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink-950);
+}

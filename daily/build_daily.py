@@ -78,6 +78,7 @@ PAGE = """<!DOCTYPE html>
         <li><a href="/about/">About</a></li>
         <li><a href="/guide/oracle-vps/">Guide</a></li>
         <li><a href="/daily/" aria-current="true">Daily</a></li>
+        <li><a href="https://tools.redas23.com">Tools</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </nav>

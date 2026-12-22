@@ -5,7 +5,7 @@
 - What the site is: a daily page of security, networking, Linux and backend news. Each story has a short plain-language note on why it matters. There is also a guide section and a shop section. Shop products, prices and opening dates are NOT final: never promote shop items, prices, discounts or dates.
 - The person behind it: UK based, with an HND in Computing (Networking). Coming back to the field, and learning in public. Tell this as a short, honest "why you can trust these notes" story now and then. Never a diary.
 - Social accounts: TikTok @reddas24. X @lucanos30. Instagram @reddas23 (the person's new creator account): do not refer to past posts or an audience there unless the person says so.
-- LinkedIn: the person's profile is not yet confirmed. Do not name a LinkedIn profile or handle until one is added here.
+- LinkedIn profile: https://www.linkedin.com/in/lukasz-chlebosz-0445765a (the person's own profile). Name it only where a post needs it.
 - Use these handles only where a post names an account, and only the ones listed here.
 
 ## Voice

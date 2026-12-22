@@ -102,6 +102,7 @@ redleo-vps-server/
 │   └── archive/            # old Shopify plans, kept for history
 ├── news/                   # redas23.com news homepage: feeds, build script, template, tests, timer
 ├── site/                   # website: compose.yaml, Caddyfile (redas24 → redas23 redirect), html/, .env.example
+├── netsec-tools/           # tools.redas23.com: network, security and Linux calculators (Cloudflare Worker)
 ├── reddwm/                 # custom Linux desktop: Arch installer, dwm config (see reddwm/README.md)
 └── agents/
     └── content-agent/      # content agent + promo agent (Docker + Claude API)

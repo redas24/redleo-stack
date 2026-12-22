@@ -1,8 +1,13 @@
 """Send the social agent's drafts to Buffer as DRAFTS for X, Instagram and LinkedIn.
 
-Nothing is scheduled or published from here. Every post is created with schedulingType "draft",
+Nothing is scheduled or published from here. Every post is created with saveToDraft true,
 so the person opens Buffer, checks the post, adds an image where needed, and publishes it there.
 TikTok is not sent: its video is filmed and posted by hand.
+
+Requests follow Buffer's documented shapes (developers.buffer.com):
+- account { organizations { id name } }
+- channels(input: { organizationId }) { id name service }
+- createPost(input: {...}) with PostActionSuccess / MutationError results.
 
 Runs only when BUFFER_API_KEY is set. Without it, the agent only writes its JSON drafts."""
 import json
@@ -13,10 +18,6 @@ import urllib.request
 API_URL = os.environ.get("BUFFER_API_URL", "https://api.buffer.com")
 
 ACCOUNT_QUERY = "query { account { organizations { id name } } }"
-CHANNELS_QUERY = (
-    "query GetChannels($organizationId: OrganizationId!) { "
-    "channels(organizationId: $organizationId) { id name service isDisconnected } }"
-)
 
 # Buffer service name -> the part of today's JSON that becomes that post.
 SERVICES = ("twitter", "instagram", "linkedin")
@@ -40,6 +41,14 @@ def gql_literal(value) -> str:
     if isinstance(value, list):
         return "[" + ", ".join(gql_literal(v) for v in value) + "]"
     return str(value)
+
+
+def channels_query(organization_id: str) -> str:
+    """Connected channels of one organisation. The argument is a single input object."""
+    return (
+        "query { channels(input: " + gql_literal({"organizationId": organization_id})
+        + ") { id name service } }"
+    )
 
 
 def create_mutation(input_obj: dict) -> str:
@@ -72,7 +81,8 @@ def gql(query: str, variables: dict | None = None) -> dict:
 def post_for(service: str, draft: dict) -> tuple[str, dict | None]:
     """The text and platform metadata of one service's draft.
     For X, the link reply goes in as the second item of a thread. Buffer's threaded-post example
-    repeats the first item as the top-level text, so both are set to the main X post."""
+    repeats the first item as the top-level text, so both are set to the main X post.
+    Instagram carries its post type in metadata, as in Buffer's Instagram example."""
     if service == "twitter":
         main = draft["x_post"]["text"]
         reply = draft["x_post"].get("reply_with_link")
@@ -80,39 +90,48 @@ def post_for(service: str, draft: dict) -> tuple[str, dict | None]:
             return main, None
         return main, {"twitter": {"thread": [{"text": main}, {"text": reply}]}}
     if service == "instagram":
-        # Instagram needs an image. The image prompt is not sent: add the picture in Buffer.
-        return draft["instagram"]["caption"], None
+        # Instagram may refuse a draft with no image. If so, the result says so and the others go on.
+        meta = {"instagram": {"type": GqlEnum("post"), "shouldShareToFeed": True}}
+        return draft["instagram"]["caption"], meta
     return draft["linkedin"]["post"], None
 
 
 def find_channels(call) -> dict[str, str]:
-    """Map each service we post to onto its connected Buffer channel id."""
+    """Map each service we post to onto its connected Buffer channel id.
+    One organisation failing to list its channels does not stop the others."""
     data = call(ACCOUNT_QUERY)
     found: dict[str, str] = {}
     for org in data["account"]["organizations"]:
-        chans = call(CHANNELS_QUERY, {"organizationId": org["id"]})["channels"]
+        try:
+            chans = call(channels_query(org["id"]))["channels"]
+        except Exception as e:
+            print(f"Buffer: could not list channels for organisation {org.get('id')}: {e}")
+            continue
         for ch in chans:
-            svc = ch["service"]
-            if svc in SERVICES and not ch.get("isDisconnected") and svc not in found:
+            svc = ch.get("service")
+            if svc in SERVICES and svc not in found:
                 found[svc] = ch["id"]
     return found
 
 
 def send_drafts(draft: dict, day: str, out_dir: pathlib.Path, call=gql) -> dict:
-    """Create one Buffer draft per connected service. Returns what happened for each.
-    A record file stops the same day's run from creating the drafts twice."""
+    """Create one Buffer draft per connected service and return what happened for each.
+
+    The day's record file holds the result per service. A later run the same day creates only
+    the services that are not already drafts, so a partial failure can be retried without
+    duplicating the drafts that went through."""
     record = out_dir / f"{day}.buffer.json"
-    if record.exists():
-        print(f"Buffer drafts for {day} already created; skipping ({record})")
-        return json.loads(record.read_text())
+    results: dict[str, dict] = json.loads(record.read_text()) if record.exists() else {}
 
     channels = find_channels(call)
     print(f"Buffer: connected channels found for: {', '.join(sorted(channels)) or 'none'}")
     if not channels:
         # Nothing to post to. No record is written, so a later run can try again.
         return {"status": "no channels", "reason": "no connected X, Instagram or LinkedIn channel in Buffer"}
-    results: dict[str, dict] = {}
+
     for service in SERVICES:
+        if results.get(service, {}).get("status") == "draft":
+            continue  # already drafted on an earlier run today
         if service not in channels:
             results[service] = {"status": "skipped", "reason": "no connected channel found"}
             continue
@@ -136,6 +155,8 @@ def send_drafts(draft: dict, day: str, out_dir: pathlib.Path, call=gql) -> dict:
                 results[service] = {"status": "rejected", "reason": data.get("message", "unknown")}
         except Exception as e:  # one platform failing must not stop the others
             results[service] = {"status": "error", "reason": str(e)}
+        print(f"Buffer: {service} -> {results[service]['status']}"
+              + (f" ({results[service].get('reason', '')})" if results[service]["status"] != "draft" else ""))
 
     out_dir.mkdir(parents=True, exist_ok=True)
     record.write_text(json.dumps(results, indent=2) + "\n")

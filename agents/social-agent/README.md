@@ -48,10 +48,18 @@ docker run --rm --env-file ~/social-agent/.env -v ~/social-agent/output:/app/out
 ```
 Drafts are saved to `~/social-agent/output/social/YYYY-MM-DD.json`. `:Z` is needed on Oracle Linux (SELinux).
 
-Optional weekly cron (Thursday 08:00 UTC, which is 08:00 in winter and 09:00 UK time in summer):
+Scheduled run, Monday, Wednesday and Friday at 08:00 UTC (08:00 UK time in winter, 09:00 in summer). Add with `crontab -e`:
 ```
-0 8 * * 4 docker run --rm --env-file /home/opc/social-agent/.env -v /home/opc/social-agent/output:/app/output:Z social-agent >> /home/opc/social-agent/cron.log 2>&1
+0 8 * * 1,3,5 docker run --rm --env-file /home/opc/social-agent/.env -v /home/opc/social-agent/output:/app/output:Z social-agent >> /home/opc/social-agent/cron.log 2>&1
 ```
+The cron line is `minute hour day-of-month month day-of-week`, so `1,3,5` means Monday, Wednesday and Friday.
+
+Each day has its own angle, set in `social.py` (`ANGLES`) and described in `social-brief.md`:
+- **Monday:** promote the site (the daily news page or a calculator on tools.redas23.com).
+- **Wednesday:** the career goal. The LinkedIn post is the main post.
+- **Friday:** both goals: a useful tip, a link to the site, and one line on learning in public.
+
+The agent never puts a weekday, a month or a date in a post. The day appears only in the `topic` field, so a later publish does not read wrong. Buffer gets drafts only; the person approves each one.
 
 ## Check it worked
 ```

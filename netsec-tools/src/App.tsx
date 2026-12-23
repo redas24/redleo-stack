@@ -2,11 +2,13 @@ import { useEffect, useState, type ComponentType } from "react";
 import { ToastProvider } from "./components/Toast";
 import { Ipv4Tool, Ipv6Tool, VlsmTool } from "./components/SubnetTools";
 import { ChmodCalc } from "./components/ChmodCalc";
+import { CronTool } from "./components/CronTool";
 import { EntropyTool } from "./components/EntropyTool";
 import { EncodeTool, HashTool } from "./components/HashTool";
 import { PortsTool } from "./components/PortsTool";
 import { SavedPage, useSaved } from "./components/SavedPage";
 import { TransferCalc } from "./components/TransferCalc";
+import { UmaskTool } from "./components/UmaskTool";
 import { selectClass } from "./components/ui";
 import { parseHash, type ToolProps } from "./lib/link";
 
@@ -36,7 +38,14 @@ const SECTIONS: { title: string; tools: Tool[] }[] = [
       { id: "encode", label: "Base64 and hex", Component: EncodeTool },
     ],
   },
-  { title: "Linux", tools: [{ id: "chmod", label: "Permissions (chmod)", Component: ChmodCalc }] },
+  {
+    title: "Linux",
+    tools: [
+      { id: "chmod", label: "Permissions (chmod)", Component: ChmodCalc },
+      { id: "umask", label: "Umask", Component: UmaskTool },
+      { id: "cron", label: "Cron schedule", Component: CronTool },
+    ],
+  },
   { title: "My results", tools: [{ id: "saved", label: "Saved", Component: SavedPage }] },
 ];
 

@@ -13,6 +13,8 @@ Network, security and Linux calculators for **tools.redas23.com**. One Cloudflar
 | Security | Hash generator | `/#hash` | MD5, SHA-1, SHA-256 and SHA-512 |
 | Security | Base64 and hex | `/#encode` | Text to Base64 or hex, and back |
 | Linux | Permissions (chmod) | `/#chmod` | Checkboxes, octal and symbolic modes in sync, plus a ready `chmod` command |
+| Linux | Umask | `/#umask` | Permissions that new files and directories get |
+| Linux | Cron schedule | `/#cron` | Explains a schedule, shows the next runs, writes the crontab line |
 | My results | Saved | `/#saved` | Results kept in this browser |
 
 To add a tool, write its component and add one line to `SECTIONS` in `src/App.tsx`.

@@ -2,16 +2,41 @@
 
 Network, security and Linux calculators for **tools.redas23.com**. One Cloudflare Worker serves both the React page and a small Hono API. Nothing runs on the VPS.
 
-| Tool | What it does |
-|---|---|
-| Subnet calculator | IPv4 and IPv6 ranges, masks, wildcard, class, binary, and a VLSM planner |
-| Linux chmod | Checkboxes, octal and symbolic modes in sync, plus a ready `chmod` command (`-R`, setuid, setgid, sticky) |
-| Password strength | Entropy and crack time for three attack speeds |
-| Hashes & encoders | MD5, SHA-1, SHA-256, SHA-512, Base64 and hex |
-| Port reference | Searchable list of common ports with security notes |
-| Transfer time | File size and link speed, minus protocol overhead |
+| Section | Tool | Address | What it does |
+|---|---|---|---|
+| Network | IPv4 subnet | `/#subnet` | Ranges, masks, wildcard, class and binary |
+| Network | IPv6 subnet | `/#ipv6` | Network, last address and size of a prefix |
+| Network | VLSM planner | `/#vlsm` | Splits one network into subnets of different sizes |
+| Network | Port reference | `/#ports` | Searchable list of common ports with security notes |
+| Network | Transfer time | `/#transfer` | File size and link speed, minus protocol overhead |
+| Security | Password strength | `/#password` | Entropy and crack time for three attack speeds |
+| Security | Hash generator | `/#hash` | MD5, SHA-1, SHA-256 and SHA-512 |
+| Security | Base64 and hex | `/#encode` | Text to Base64 or hex, and back |
+| Linux | Permissions (chmod) | `/#chmod` | Checkboxes, octal and symbolic modes in sync, plus a ready `chmod` command |
+| My results | Saved | `/#saved` | Results kept in this browser |
+
+To add a tool, write its component and add one line to `SECTIONS` in `src/App.tsx`.
 
 Every calculation runs in the visitor's browser, so passwords and text are never sent to a server. The API offers hashing and port search for scripts.
+
+## Saving and sending a result
+
+Under each result there are buttons:
+
+- **Save** keeps it on the Saved page, in this browser's `localStorage`. It is not uploaded, so it does not appear on your other devices.
+- **Email** opens your mail app or Gmail with the email already written. You add the address and press Send.
+- **Phone** shows a QR code. Scan it and the same calculation opens on the phone. If the device has a share menu, there is a Share button too.
+- **Download** gives you a text file.
+- **Copy link** copies an address that holds the inputs, for example `/#subnet?ip=10.0.0.1%2F24`.
+
+The site has no accounts and sends no email itself. A public page that emails any address you type would soon be used for spam.
+
+Privacy rules in the code:
+- Inputs in a link come after `#`. Browsers do not send that part to the server.
+- The hash tool saves and sends only the hashes, never the original text.
+- The password tool has no Save or Send buttons.
+
+When you test with `npm run dev`, the QR code points to `localhost`, which your phone cannot open. Test the QR code on the live site.
 
 ## How it fits together
 
@@ -40,7 +65,7 @@ netsec-tools/
 ├── src/
 │   ├── index.ts          # backend: Hono API (the Worker)
 │   ├── main.tsx          # frontend start
-│   ├── App.tsx           # header, sidebar, footer
+│   ├── App.tsx           # sections and tools in the menu, header, footer
 │   ├── index.css         # colours (Gruvbox Dark, same as redas23.com)
 │   ├── components/       # one file per tool, plus shared buttons and toasts
 │   └── lib/              # the maths, with no page code, so it is easy to test

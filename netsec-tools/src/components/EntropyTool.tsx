@@ -81,7 +81,7 @@ export function EntropyTool() {
       )}
       <p className={helpClass}>
         This assumes a truly random string of this length and mix. A dictionary word or a pattern is far weaker than the number suggests. For real
-        secrets, use a password manager to generate them.
+        secrets, use a password manager to generate them. This tool has no Save or Send button on purpose, so a password cannot end up in an inbox.
       </p>
     </Card>
   );

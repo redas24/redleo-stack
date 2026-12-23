@@ -3,9 +3,12 @@ import { describe, expect, it } from "vitest";
 import app from "../src/index";
 import { chmodCommand, fromOctal, toOctal, toSymbolic } from "../src/lib/chmod";
 import { fromBase64, fromHex, toBase64, toHex } from "../src/lib/encoding";
+import { buildHash, parseHash, type Params } from "../src/lib/link";
 import { md5 } from "../src/lib/md5";
 import { calcIpv4, calcIpv6, vlsm } from "../src/lib/net";
 import { searchPorts } from "../src/lib/ports";
+import { mailLinks, qrContent, resultText, type Result } from "../src/lib/result";
+import { MAX_SAVED, addSaved, parseSaved } from "../src/lib/saved";
 import { analyzePassword, formatDuration } from "../src/lib/security";
 import { formatSeconds, transferSeconds } from "../src/lib/transfer";
 
@@ -178,5 +181,61 @@ describe("Worker API", () => {
   it("searches ports and returns JSON 404s", async () => {
     expect((await (await app.request("/api/ports?q=ssh")).json()).results.length).toBeGreaterThan(0);
     expect((await app.request("/api/nothing")).status).toBe(404);
+  });
+});
+
+describe("links", () => {
+  it("round-trips inputs, including awkward characters", () => {
+    const params: Params = [["path", "/srv/a b&c?#é"], ["net", "10:Wi-Fi: guests"], ["net", "2:WAN"]];
+    const parsed = parseHash(buildHash("vlsm", params));
+    expect(parsed.id).toBe("vlsm");
+    expect([...parsed.params]).toEqual(params);
+    expect(parseHash("#chmod").id).toBe("chmod");
+    expect(parseHash("").id).toBe("");
+  });
+});
+
+describe("saving and sending", () => {
+  const origin = "https://tools.redas23.com";
+  const subnet: Result = {
+    tool: "subnet",
+    title: "IPv4 subnet 10.0.0.1/24",
+    params: [["ip", "10.0.0.1/24"]],
+    rows: [{ label: "Network address", value: "10.0.0.0" }],
+  };
+  const hashOnly: Result = { tool: "hash", title: "Text hashes", rows: [{ label: "MD5", value: "abc" }] };
+
+  it("writes a readable text with a link back", () => {
+    expect(resultText(subnet, origin)).toBe(
+      "IPv4 subnet 10.0.0.1/24\n\nNetwork address: 10.0.0.0\n\nOpen it again: https://tools.redas23.com/#subnet?ip=10.0.0.1%2F24",
+    );
+    expect(resultText(hashOnly, origin)).not.toContain("http");
+  });
+  it("puts the whole text in the email", () => {
+    const links = mailLinks(subnet, origin)!;
+    expect(new URL(links.app).searchParams.get("body")).toBe(resultText(subnet, origin).replace(/\n/g, "\r\n"));
+    expect(new URL(links.gmail).searchParams.get("su")).toContain("10.0.0.1/24");
+  });
+  it("falls back to the link, then to nothing, when the result is long", () => {
+    const rows = [{ label: "x", value: "y".repeat(5000) }];
+    expect(mailLinks({ ...subnet, rows }, origin)).toMatchObject({ shortened: true });
+    expect(mailLinks({ ...hashOnly, rows }, origin)).toBeNull();
+    expect(qrContent({ ...subnet, rows }, origin)).toMatchObject({ isLink: true });
+    expect(qrContent({ ...hashOnly, rows }, origin)).toBeNull();
+  });
+  it("saves newest first, without copies, up to the limit", () => {
+    const now = new Date("2026-12-23T12:00:00Z");
+    let list = addSaved([], subnet, "1", now);
+    list = addSaved(list, hashOnly, "2", now);
+    list = addSaved(list, subnet, "3", now);
+    expect(list.map((s) => s.id)).toEqual(["3", "2"]);
+    expect(parseSaved(JSON.stringify(list))).toEqual(JSON.parse(JSON.stringify(list)));
+    const full = Array.from({ length: MAX_SAVED }, (_, i) => ({ ...subnet, title: `t${i}`, id: `${i}`, savedAt: "" }));
+    expect(() => addSaved(full, hashOnly, "x", now)).toThrow(/Delete some/);
+  });
+  it("skips damaged storage", () => {
+    expect(parseSaved(null)).toEqual([]);
+    expect(parseSaved("{broken")).toEqual([]);
+    expect(parseSaved('[null, 5, {"id":"1"}, {"id":"1","savedAt":"","tool":"a","title":"b","rows":[null]}]')).toEqual([]);
   });
 });

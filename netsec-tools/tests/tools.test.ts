@@ -2,6 +2,7 @@ import { createHash, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import app from "../src/index";
 import { chmodCommand, fromOctal, toOctal, toSymbolic } from "../src/lib/chmod";
+import { crontabLine, describeCron, nextRuns, parseCron } from "../src/lib/cron";
 import { fromBase64, fromHex, toBase64, toHex } from "../src/lib/encoding";
 import { buildHash, parseHash, type Params } from "../src/lib/link";
 import { md5 } from "../src/lib/md5";
@@ -10,6 +11,7 @@ import { searchPorts } from "../src/lib/ports";
 import { mailLinks, qrContent, resultText, type Result } from "../src/lib/result";
 import { MAX_SAVED, addSaved, parseSaved } from "../src/lib/saved";
 import { analyzePassword, formatDuration } from "../src/lib/security";
+import { calcUmask } from "../src/lib/umask";
 import { formatSeconds, transferSeconds } from "../src/lib/transfer";
 
 describe("IPv4", () => {
@@ -238,4 +240,59 @@ describe("saving and sending", () => {
     expect(parseSaved("{broken")).toEqual([]);
     expect(parseSaved('[null, 5, {"id":"1"}, {"id":"1","savedAt":"","tool":"a","title":"b","rows":[null]}]')).toEqual([]);
   });
+});
+
+describe("cron", () => {
+  const say = (text: string) => describeCron(parseCron(text));
+  const from = new Date(2026, 11, 23, 12, 0); // Wednesday, 23 December 2026, 12:00
+  const next = (text: string, count = 1) =>
+    nextRuns(parseCron(text), from, count).map((d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()} ${d.getHours()}:${d.getMinutes()}`);
+
+  it.each([
+    ["* * * * *", "Every minute."],
+    ["*/5 * * * *", "Every 5 minutes."],
+    ["0 * * * *", "At minute 0 of every hour."],
+    ["0 3 * * *", "At 03:00, every day."],
+    ["0 8 * * 1-5", "At 08:00, on Monday to Friday."],
+    ["30 9,17 * * *", "At 09:30 and 17:30, every day."],
+    ["0 */2 * * *", "Every 2 hours, at minute 0."],
+    ["*/15 9-17 * * mon-fri", "Every 15 minutes, from 09:00 to 17:59, on Monday to Friday."],
+    ["0 0 1 1 *", "At 00:00, on day 1 of the month, in January."],
+    ["0 0 13 * 5", "At 00:00, on day 13 of the month, and also on Friday."],
+    ["0 0 */2 * 1", "At 00:00, on day 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29 and 31 of the month, but only on Monday."],
+    ["@weekly", "At 00:00, on Sunday."],
+  ])("explains %s", (text, meaning) => expect(say(text)).toBe(meaning));
+
+  it("finds the next runs", () => {
+    expect(next("0 8 * * 1-5", 3)).toEqual(["2026-12-24 8:0", "2026-12-25 8:0", "2026-12-28 8:0"]);
+    expect(next("0 12 * * *")).toEqual(["2026-12-24 12:0"]); // now does not count
+    expect(next("0 18 * * 7")).toEqual(["2026-12-27 18:0"]); // 7 is Sunday too
+    expect(next("0 0 29 2 *")).toEqual(["2028-2-29 0:0"]);
+    expect(next("0 0 30 2 *")).toEqual([]);
+  });
+  it("runs on either day when both day fields are limited", () => {
+    expect(next("0 0 1 * 5", 3)).toEqual(["2026-12-25 0:0", "2027-1-1 0:0", "2027-1-8 0:0"]);
+  });
+  it.each(["* * * *", "60 * * * *", "* * 0 * *", "5-1 * * * *", "*/0 * * * *", "*/ * * * *", "5/15 * * * *", "* * * foo *", "1,,2 * * * *", "@reboot", "@often", ""])(
+    "rejects %j",
+    (bad) => expect(() => parseCron(bad)).toThrow(),
+  );
+  it("escapes % once in the crontab line", () => {
+    expect(crontabLine("0  3 * * *", "tar czf /b/$(date +%F).tgz /etc")).toBe("0 3 * * * tar czf /b/$(date +\\%F).tgz /etc");
+    expect(crontabLine("@daily", "date +\\%F")).toBe("@daily date +\\%F");
+  });
+});
+
+describe("umask", () => {
+  it.each([
+    ["022", "644", "755", "u=rwx,g=rx,o=rx"],
+    ["0002", "664", "775", "u=rwx,g=rwx,o=rx"],
+    ["027", "640", "750", "u=rwx,g=rx,o="],
+    ["077", "600", "700", "u=rwx,g=,o="],
+    ["000", "666", "777", "u=rwx,g=rwx,o=rwx"],
+    ["111", "666", "666", "u=rw,g=rw,o=rw"],
+  ])("umask %s", (mask, file, directory, allowed) => {
+    expect(calcUmask(mask)).toMatchObject({ file: { octal: file }, directory: { octal: directory }, allowed });
+  });
+  it.each(["22", "088", "1022", "abc"])("rejects %j", (bad) => expect(() => calcUmask(bad)).toThrow());
 });

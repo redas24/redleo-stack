@@ -41,11 +41,36 @@ def extract_json(reply: str) -> dict:
     return json.loads(match.group(0))
 
 
+# The angle for each weekday (Monday = 0). The brief explains each one.
+ANGLES = {
+    0: "Monday: promote the site (the daily news page or a calculator on tools.redas23.com). The main post is for the site.",
+    2: "Wednesday: the career goal. The LinkedIn post is the main post: one honest piece on something built or learned this month, with one practical networking or Linux point.",
+    4: "Friday: both goals. One useful tip, a link to the site, and one line on learning in public.",
+}
+DEFAULT_ANGLE = "Choose the angle that fits best, following the brief's two goals."
+
+# Dates in the posts go wrong once they are published later, so weekday and month names are
+# refused outside "topic". March and May are left out, because they are ordinary words.
+DATE_WORD = re.compile(
+    r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|January|February|April|June|July|"
+    r"August|September|October|November|December)\b"
+)
+
+
 def check(d: dict) -> None:
     """Refuse a draft that breaks the brief's hard limits, so the person never sees it by mistake."""
     for key in ("topic", "x_post", "instagram", "tiktok", "linkedin"):
         if key not in d:
             raise ValueError(f"missing key: {key}")
+    published = [
+        d["x_post"]["text"], d["x_post"].get("reply_with_link", ""),
+        d["instagram"]["caption"], d["tiktok"]["video_script"], d["tiktok"]["caption"],
+        d["linkedin"]["post"],
+    ]
+    for text in published:
+        m = DATE_WORD.search(text)
+        if m:
+            raise ValueError(f"'{m.group(0)}' is a weekday or month; put the day only in topic")
     x_text = d["x_post"]["text"]
     if len(x_text) > 280:
         raise ValueError(f"X text is {len(x_text)} characters (limit 280)")
@@ -80,6 +105,9 @@ def main() -> int:
 
 ## Today's date (UK)
 {today.strftime('%A %d %B %Y')}
+
+## Today's angle
+{ANGLES.get(today.weekday(), DEFAULT_ANGLE)}
 
 ## The live website today (text only)
 {site_text()}

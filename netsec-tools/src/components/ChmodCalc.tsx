@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { chmodCommand, fromOctal, toOctal, toSymbolic, type ChmodState, type Perms } from "../lib/chmod";
+import type { ToolProps } from "../lib/link";
 import { CopyButton } from "./CopyButton";
-import { Card, ErrorBox, Field, helpClass, inputClass } from "./ui";
+import { ResultActions } from "./ResultActions";
+import { Card, ErrorBox, Field, helpClass, inputClass, safe } from "./ui";
 
 type Role = "owner" | "group" | "other";
 type Bit = keyof Perms;
@@ -17,13 +19,13 @@ const BITS: { id: Bit; label: string }[] = [
   { id: "exec", label: "Execute (x = 1)" },
 ];
 
-export function ChmodCalc() {
-  const [perms, setPerms] = useState<ChmodState>(() => fromOctal("755"));
-  const [octalText, setOctalText] = useState("755");
+export function ChmodCalc({ params }: ToolProps) {
+  const [perms, setPerms] = useState<ChmodState>(() => safe(() => fromOctal(params.get("mode") ?? "755")).data ?? fromOctal("755"));
+  const [octalText, setOctalText] = useState(() => toOctal(perms));
   const [octalError, setOctalError] = useState<string | null>(null);
-  const [isDirectory, setIsDirectory] = useState(false);
-  const [path, setPath] = useState("/var/www/html");
-  const [recursive, setRecursive] = useState(false);
+  const [isDirectory, setIsDirectory] = useState(params.get("dir") === "1");
+  const [path, setPath] = useState(params.get("path") ?? "/var/www/html");
+  const [recursive, setRecursive] = useState(params.get("r") === "1");
 
   const applyState = (next: ChmodState) => {
     setPerms(next);
@@ -145,6 +147,24 @@ export function ChmodCalc() {
             <code className="min-w-0 flex-1 break-all font-mono text-sm text-term-300">{command}</code>
             <CopyButton value={command} />
           </div>
+
+          <ResultActions
+            result={{
+              tool: "chmod",
+              title: command,
+              params: [
+                ["mode", toOctal(perms)],
+                ["path", path],
+                ["r", recursive ? "1" : "0"],
+                ["dir", isDirectory ? "1" : "0"],
+              ],
+              rows: [
+                { label: "Command", value: command },
+                { label: "Octal", value: toOctal(perms) },
+                { label: "Symbolic", value: symbolic },
+              ],
+            }}
+          />
 
           <p className={helpClass}>
             Careful with -R: it gives every file the same mode, so 755 also makes plain files executable. To set files and folders separately, use

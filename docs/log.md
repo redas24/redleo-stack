@@ -2,11 +2,14 @@
 
 Newest first. Old plans are in [archive/](archive/README.md).
 
+## 2026-12-23
+- **NetSec Tools:** tools grouped into Network, Security and Linux. Results can be saved in the browser, emailed, sent to a phone with a QR code, or downloaded. See [netsec-tools/](../netsec-tools/README.md#saving-and-sending-a-result).
+
 ## 2026-12-22
 - **New TikTok video posted** on @reddas24: [watch it](https://www.tiktok.com/@reddas24/video/7722187354555075843).
 - Shop page "New on TikTok" section now links to this video. Daily page has a short entry for it.
 - **NetSec Tools** at tools.redas23.com (PR 28, a Cloudflare Worker). Linked from the site menu on every page, and the Daily page has an entry for it.
-- **NetSec Tools app built** in [netsec-tools/](../netsec-tools/README.md): subnet, chmod, password, hash, port and transfer calculators for tools.redas23.com. Not deployed yet.
+- **NetSec Tools app built** in [netsec-tools/](../netsec-tools/README.md): subnet, chmod, password, hash, port and transfer calculators for tools.redas23.com. Deployed the same day.
 
 ## 2026-12-21
 - **YouTube channel started** with Shorts: [@LucasCh](https://www.youtube.com/@LucasCh). The Shorts have reached 270 views in 7 hours.

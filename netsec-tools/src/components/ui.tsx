@@ -32,7 +32,7 @@ export function Field({ label, children }: { label: string; children: ReactNode 
 export function Row({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-      <dt className="text-sm text-ink-400">{label}</dt>
+      <dt className="text-sm text-ink-400 sm:shrink-0">{label}</dt>
       <dd className="flex min-w-0 items-center gap-2">
         <code className="break-all rounded bg-ink-950 px-2 py-1 font-mono text-sm text-term-300">{value}</code>
         <CopyButton value={value} />

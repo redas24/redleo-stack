@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
 import { PORTS, searchPorts } from "../lib/ports";
+import type { ToolProps } from "../lib/link";
 import { CopyButton } from "./CopyButton";
+import { ResultActions } from "./ResultActions";
 import { Card, Field, helpClass, inputClass } from "./ui";
 
-export function PortsTool() {
-  const [query, setQuery] = useState("");
+export function PortsTool({ params }: ToolProps) {
+  const [query, setQuery] = useState(params.get("q") ?? "");
   const matches = useMemo(() => searchPorts(query), [query]);
 
   return (
@@ -12,6 +14,16 @@ export function PortsTool() {
       <Field label="Search">
         <input className={inputClass} value={query} onChange={(e) => setQuery(e.target.value)} placeholder="ssh, 443, database, udp..." spellCheck={false} />
       </Field>
+      {query.trim() && matches.length > 0 && (
+        <ResultActions
+          result={{
+            tool: "ports",
+            title: `Ports matching "${query.trim()}"`,
+            params: [["q", query.trim()]],
+            rows: matches.map((p) => ({ label: `${p.port} ${p.proto}`, value: `${p.service}. ${p.note}` })),
+          }}
+        />
+      )}
       <div className="relative overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-sm">
           <thead className="text-xs uppercase tracking-wider text-ink-500">

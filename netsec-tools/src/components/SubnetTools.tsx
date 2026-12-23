@@ -1,16 +1,36 @@
 import { useMemo, useState } from "react";
 import { calcIpv4, calcIpv6, vlsm } from "../lib/net";
+import type { ToolProps } from "../lib/link";
+import type { Result } from "../lib/result";
 import { CopyButton } from "./CopyButton";
-import { Card, ErrorBox, Field, Row, Segmented, buttonClass, helpClass, inputClass, safe } from "./ui";
+import { ResultActions, ResultView } from "./ResultActions";
+import { Card, ErrorBox, Field, buttonClass, helpClass, inputClass, safe } from "./ui";
 
-type Mode = "ipv4" | "ipv6" | "vlsm";
-
-function IPv4Panel() {
-  const [input, setInput] = useState("192.168.10.77/26");
+export function Ipv4Tool({ params }: ToolProps) {
+  const [input, setInput] = useState(params.get("ip") ?? "192.168.10.77/26");
   const { data: r, error } = useMemo(() => safe(() => calcIpv4(input)), [input]);
 
+  const result: Result | null = r && {
+    tool: "subnet",
+    title: `IPv4 subnet ${input.trim()}`,
+    params: [["ip", input.trim()]],
+    rows: [
+      { label: "CIDR", value: `/${r.cidr}` },
+      { label: "Subnet mask", value: r.netmask },
+      { label: "Wildcard mask", value: r.wildcard },
+      { label: "Network address", value: r.network },
+      { label: "Broadcast address", value: r.broadcast },
+      { label: "Usable host range", value: `${r.firstHost} - ${r.lastHost}` },
+      { label: "Usable hosts", value: r.usableHosts.toLocaleString("en-GB") },
+      { label: "IP class", value: r.ipClass },
+      { label: "Address scope", value: r.scope },
+      { label: "Address (binary)", value: r.binaryAddress },
+      { label: "Mask (binary)", value: r.binaryMask },
+    ],
+  };
+
   return (
-    <>
+    <Card title="IPv4 subnet calculator" description="Network, broadcast, host range and masks for one address.">
       <Field label="IPv4 address and prefix">
         <input
           className={inputClass}
@@ -21,34 +41,33 @@ function IPv4Panel() {
         />
       </Field>
       <ErrorBox message={error} />
-      {r && (
-        <>
-          <dl className="divide-y divide-ink-800">
-            <Row label="CIDR" value={`/${r.cidr}`} />
-            <Row label="Subnet mask" value={r.netmask} />
-            <Row label="Wildcard mask" value={r.wildcard} />
-            <Row label="Network address" value={r.network} />
-            <Row label="Broadcast address" value={r.broadcast} />
-            <Row label="Usable host range" value={`${r.firstHost} - ${r.lastHost}`} />
-            <Row label="Usable hosts" value={r.usableHosts.toLocaleString("en-GB")} />
-            <Row label="IP class" value={r.ipClass} />
-            <Row label="Address scope" value={r.scope} />
-            <Row label="Address (binary)" value={r.binaryAddress} />
-            <Row label="Mask (binary)" value={r.binaryMask} />
-          </dl>
-          {r.note && <p className={helpClass}>{r.note}</p>}
-        </>
-      )}
-    </>
+      {result && <ResultView result={result} />}
+      {r?.note && <p className={helpClass}>{r.note}</p>}
+    </Card>
   );
 }
 
-function IPv6Panel() {
-  const [input, setInput] = useState("2001:db8:abcd:12::1/64");
+export function Ipv6Tool({ params }: ToolProps) {
+  const [input, setInput] = useState(params.get("ip") ?? "2001:db8:abcd:12::1/64");
   const { data: r, error } = useMemo(() => safe(() => calcIpv6(input)), [input]);
 
+  const result: Result | null = r && {
+    tool: "ipv6",
+    title: `IPv6 subnet ${input.trim()}`,
+    params: [["ip", input.trim()]],
+    rows: [
+      { label: "Address (compressed)", value: r.address },
+      { label: "Address (full)", value: r.full },
+      { label: "Prefix length", value: `/${r.cidr}` },
+      { label: "Network address", value: `${r.network}/${r.cidr}` },
+      { label: "Last address", value: r.lastAddress },
+      { label: "Total addresses", value: r.totalAddresses },
+      { label: "Address scope", value: r.scope },
+    ],
+  };
+
   return (
-    <>
+    <Card title="IPv6 subnet calculator" description="Network, last address and size of an IPv6 prefix.">
       <Field label="IPv6 address and prefix">
         <input
           className={inputClass}
@@ -59,18 +78,8 @@ function IPv6Panel() {
         />
       </Field>
       <ErrorBox message={error} />
-      {r && (
-        <dl className="divide-y divide-ink-800">
-          <Row label="Address (compressed)" value={r.address} />
-          <Row label="Address (full)" value={r.full} />
-          <Row label="Prefix length" value={`/${r.cidr}`} />
-          <Row label="Network address" value={`${r.network}/${r.cidr}`} />
-          <Row label="Last address" value={r.lastAddress} />
-          <Row label="Total addresses" value={r.totalAddresses} />
-          <Row label="Address scope" value={r.scope} />
-        </dl>
-      )}
-    </>
+      {result && <ResultView result={result} />}
+    </Card>
   );
 }
 
@@ -80,15 +89,27 @@ interface Request {
   hosts: string;
 }
 
-function VlsmPanel() {
-  const [base, setBase] = useState("10.20.0.0/22");
-  const [nextId, setNextId] = useState(5);
-  const [requests, setRequests] = useState<Request[]>([
-    { id: 1, name: "Servers", hosts: "100" },
-    { id: 2, name: "Users", hosts: "400" },
-    { id: 3, name: "Printers", hosts: "20" },
-    { id: 4, name: "WAN link", hosts: "2" },
-  ]);
+const EXAMPLE: Request[] = [
+  { id: 1, name: "Servers", hosts: "100" },
+  { id: 2, name: "Users", hosts: "400" },
+  { id: 3, name: "Printers", hosts: "20" },
+  { id: 4, name: "WAN link", hosts: "2" },
+];
+
+/** In a link, each subnet is one "net" value: the hosts, a colon, then the name. */
+function requestsFromLink(params: URLSearchParams): Request[] {
+  const nets = params.getAll("net").slice(0, 64);
+  if (!nets.length) return EXAMPLE;
+  return nets.map((net, i) => {
+    const colon = net.indexOf(":");
+    return { id: i + 1, hosts: net.slice(0, colon), name: net.slice(colon + 1) };
+  });
+}
+
+export function VlsmTool({ params }: ToolProps) {
+  const [base, setBase] = useState(params.get("base") ?? "10.20.0.0/22");
+  const [requests, setRequests] = useState<Request[]>(() => requestsFromLink(params));
+  const [nextId, setNextId] = useState(() => requests.length + 1);
 
   const { data: rows, error } = useMemo(
     () => safe(() => vlsm(base, requests.map((r) => ({ name: r.name, hosts: Number(r.hosts) })))),
@@ -98,8 +119,18 @@ function VlsmPanel() {
   const update = (id: number, patch: Partial<Request>) =>
     setRequests((list) => list.map((r) => (r.id === id ? { ...r, ...patch } : r)));
 
+  const result: Result | null = rows && {
+    tool: "vlsm",
+    title: `VLSM plan for ${base.trim()}`,
+    params: [["base", base.trim()], ...requests.map((r): [string, string] => ["net", `${r.hosts}:${r.name}`])],
+    rows: rows.map((r) => ({
+      label: r.name,
+      value: `${r.network}/${r.cidr}, hosts ${r.firstHost} - ${r.lastHost}, broadcast ${r.broadcast}, ${r.usableHosts} usable`,
+    })),
+  };
+
   return (
-    <>
+    <Card title="VLSM planner" description="Splits one network into subnets of different sizes, so few addresses go to waste.">
       <Field label="Base network to carve up">
         <input className={inputClass} value={base} onChange={(e) => setBase(e.target.value)} spellCheck={false} placeholder="10.20.0.0/22" />
       </Field>
@@ -145,7 +176,7 @@ function VlsmPanel() {
 
       <ErrorBox message={error} />
 
-      {rows && rows.length > 0 && (
+      {result && rows && rows.length > 0 && (
         <>
           <p className={helpClass}>Largest blocks are placed first, so each one starts on a clean boundary. Every block also needs one network and one broadcast address on top of the hosts.</p>
           <CopyButton
@@ -183,30 +214,9 @@ function VlsmPanel() {
               </tbody>
             </table>
           </div>
+          <ResultActions result={result} />
         </>
       )}
-    </>
-  );
-}
-
-const MODES: { id: Mode; label: string }[] = [
-  { id: "ipv4", label: "IPv4" },
-  { id: "ipv6", label: "IPv6" },
-  { id: "vlsm", label: "VLSM" },
-];
-
-export function SubnetCalc() {
-  const [mode, setMode] = useState<Mode>("ipv4");
-
-  return (
-    <Card
-      title="Subnet calculator"
-      description="Works out network, broadcast and host ranges for IPv4 and IPv6, and splits a block with VLSM."
-    >
-      <Segmented label="Subnet mode" options={MODES} value={mode} onChange={setMode} />
-      {mode === "ipv4" && <IPv4Panel />}
-      {mode === "ipv6" && <IPv6Panel />}
-      {mode === "vlsm" && <VlsmPanel />}
     </Card>
   );
 }

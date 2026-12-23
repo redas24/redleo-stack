@@ -1,6 +1,9 @@
 import { useMemo, useState } from "react";
 import { OVERHEAD_PROFILES, SIZE_UNITS, SPEED_UNITS, formatSeconds, transferSeconds, type OverheadId, type SizeUnit, type SpeedUnit } from "../lib/transfer";
-import { Card, ErrorBox, Field, Row, helpClass, inputClass, selectClass, safe } from "./ui";
+import type { ToolProps } from "../lib/link";
+import type { Result } from "../lib/result";
+import { ResultView } from "./ResultActions";
+import { Card, ErrorBox, Field, helpClass, inputClass, selectClass, safe } from "./ui";
 
 const SAMPLE_SIZES: { label: string; value: number; unit: SizeUnit }[] = [
   { label: "1 GB", value: 1, unit: "GB" },
@@ -9,14 +12,19 @@ const SAMPLE_SIZES: { label: string; value: number; unit: SizeUnit }[] = [
   { label: "1 TB", value: 1, unit: "TB" },
 ];
 
-export function TransferCalc() {
-  const [size, setSize] = useState("50");
-  const [sizeUnit, setSizeUnit] = useState<SizeUnit>("GB");
-  const [speed, setSpeed] = useState("1");
-  const [speedUnit, setSpeedUnit] = useState<SpeedUnit>("Gbps");
-  const [overhead, setOverhead] = useState<OverheadId>("tcp4");
+/** Takes a value from a link only when it is one of the choices in the list. */
+const pick = <T extends string>(value: string | null, allowed: readonly T[], fallback: T): T =>
+  allowed.find((a) => a === value) ?? fallback;
 
-  const efficiency = OVERHEAD_PROFILES.find((p) => p.id === overhead)?.efficiency ?? 1;
+export function TransferCalc({ params }: ToolProps) {
+  const [size, setSize] = useState(params.get("size") ?? "50");
+  const [sizeUnit, setSizeUnit] = useState<SizeUnit>(pick(params.get("unit"), Object.keys(SIZE_UNITS) as SizeUnit[], "GB"));
+  const [speed, setSpeed] = useState(params.get("speed") ?? "1");
+  const [speedUnit, setSpeedUnit] = useState<SpeedUnit>(pick(params.get("rate"), Object.keys(SPEED_UNITS) as SpeedUnit[], "Gbps"));
+  const [overhead, setOverhead] = useState<OverheadId>(pick(params.get("overhead"), OVERHEAD_PROFILES.map((p) => p.id), "tcp4"));
+
+  const profile = OVERHEAD_PROFILES.find((p) => p.id === overhead) ?? OVERHEAD_PROFILES[0];
+  const efficiency = profile.efficiency;
 
   const { data: seconds, error } = useMemo(
     () => safe(() => transferSeconds(Number(size), sizeUnit, Number(speed), speedUnit, efficiency)),
@@ -24,6 +32,19 @@ export function TransferCalc() {
   );
 
   const effectiveMbps = (Number(speed) * SPEED_UNITS[speedUnit] * efficiency) / 1e6;
+  const format = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits: 1 });
+
+  const result: Result | null = seconds === null ? null : {
+    tool: "transfer",
+    title: `Transfer time: ${size} ${sizeUnit} at ${speed} ${speedUnit}`,
+    params: [["size", size], ["unit", sizeUnit], ["speed", speed], ["rate", speedUnit], ["overhead", overhead]],
+    rows: [
+      { label: "Estimated time", value: formatSeconds(seconds) },
+      { label: "Effective throughput", value: `${format(effectiveMbps)} Mbps` },
+      { label: "File throughput in megabytes", value: `${format(effectiveMbps / 8)} MB/s` },
+      { label: "Overhead model", value: profile.label },
+    ],
+  };
 
   return (
     <Card title="Transfer time calculator" description="How long a file takes over a link, after protocol overhead. Decimal units, as drive and network vendors use them.">
@@ -54,13 +75,7 @@ export function TransferCalc() {
 
       <ErrorBox message={error} />
 
-      {seconds !== null && (
-        <dl className="divide-y divide-ink-800">
-          <Row label="Estimated time" value={formatSeconds(seconds)} />
-          <Row label="Effective throughput" value={`${effectiveMbps.toLocaleString("en-GB", { maximumFractionDigits: 1 })} Mbps`} />
-          <Row label="File throughput in megabytes" value={`${(effectiveMbps / 8).toLocaleString("en-GB", { maximumFractionDigits: 1 })} MB/s`} />
-        </dl>
-      )}
+      {result && <ResultView result={result} />}
 
       <div>
         <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-ink-400">Same link, common sizes</div>

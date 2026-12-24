@@ -85,6 +85,13 @@
   .prod small{display:block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:4px}
   .prod b{display:block;font-size:17px;margin-bottom:4px;color:var(--fg)}
   .prod span{font-size:14px;color:var(--muted)}
+  .guide-card{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:22px;align-items:start;background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}
+  .guide-cover{aspect-ratio:16/10;border-radius:8px;background:var(--bg2);border:1px dashed var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;color:var(--orange);font-size:14px;padding:12px}
+  .guide-card small{display:block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:6px}
+  .guide-card h3{font-size:22px;line-height:1.3;margin:0 0 8px;color:var(--fg)}
+  .guide-card p{margin:0 0 10px;color:var(--fg2)}
+  .guide-card .price{font-size:20px;font-weight:700;color:var(--yellow);margin:4px 0 12px}
+  @media (max-width:640px){.guide-card{grid-template-columns:1fr}}
   footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:14px}
   @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:28px}}
 </style>
@@ -148,6 +155,24 @@
           <div class="prod"><small>Desk</small><b>Cable tidy kit</b><span>Coming soon</span></div>
         </div>
         <p class="sub">Back to <a href="/">the news</a>.</p>
+      </div>
+    </section>
+
+    <!-- DRAFT: this section stays hidden until the guide is ready to sell.
+         Before removing the hidden attribute, replace every [PLACEHOLDER] and the Gumroad link. -->
+    <section class="block" id="guides" aria-labelledby="guides-h" hidden>
+      <h2 id="guides-h">Paid guide</h2>
+      <p class="lede">A step-by-step digital guide, with the parts I got wrong the first time.</p>
+      <div class="guide-card">
+        <div class="guide-cover" role="img" aria-label="Guide cover, to be added">[COVER IMAGE: 1280 x 800 px]</div>
+        <div>
+          <small>Digital guide &middot; PDF &middot; [NUMBER] pages</small>
+          <h3>[GUIDE TITLE]</h3>
+          <p>[One or two sentences: what the reader can do once they have finished the guide.]</p>
+          <p class="price">&pound;[PRICE]</p>
+          <a class="btn" href="[GUMROAD PRODUCT URL: https://lchlebosz.gumroad.com/l/...]">Buy on Gumroad</a>
+          <p class="sub">Instant download after purchase. Payment is taken by Gumroad.</p>
+        </div>
       </div>
     </section>
 

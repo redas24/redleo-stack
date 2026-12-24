@@ -88,6 +88,8 @@
   footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:14px}
   @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:28px}}
 </style>
+<link rel="stylesheet" href="/assets/clock.css">
+<script src="/assets/clock.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,6 +109,18 @@
         <li><a href="/guide/oracle-vps/">Guide</a></li>
       </ul>
     </nav>
+    <div class="clock" data-clock title="Your local time, shown three ways">
+      <span class="clock-digital" data-clock-digital>--:--:--</span>
+      <span class="clock-bin" title="Binary: each column is one digit. Top dot is 8, then 4, 2, 1. A lit dot is 1." aria-hidden="true"><span class="bin-col"></span><span class="bin-col"></span><span class="bin-col"></span><span class="bin-col"></span><span class="bin-col"></span><span class="bin-col"></span></span>
+      <svg class="clock-face" viewBox="0 0 44 44" aria-hidden="true" focusable="false">
+        <circle class="face" cx="22" cy="22" r="20"/>
+        <path class="tick" d="M22 4v3M40 22h-3M22 40v-3M4 22h3"/>
+        <line class="hand hour" x1="22" y1="22" x2="22" y2="13"/>
+        <line class="hand min" x1="22" y1="22" x2="22" y2="8"/>
+        <line class="hand sec" x1="22" y1="26" x2="22" y2="5"/>
+        <circle class="pin" cx="22" cy="22" r="1.8"/>
+      </svg>
+    </div>
   </div>
 </header>
 

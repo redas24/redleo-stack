@@ -74,12 +74,14 @@ The build script finds its output relative to its own folder. On the VPS, copy t
 From redlab, with Tailscale access to the VPS (`ssh vps`):
 
 ```bash
-# 1. Copy the news pipeline and the site config
+# 1. Copy the news pipeline (its template holds the header clock) and the site config
 scp -r news vps:~/
 scp site/Caddyfile site/compose.yaml vps:~/site/
 
-# 2. Copy the static pages and the current page
-scp -r site/html vps:~/site/
+# 2. Copy the static pages and assets, but NOT site/html/index.html.
+#    That file is a snapshot from redlab. The homepage is built on the VPS from the
+#    live feeds in step 5, so copying it would overwrite the live news with an old page.
+scp -r site/html/assets site/html/about site/html/daily site/html/shop site/html/contact site/html/guide site/html/guides site/html/privacy site/html/sitemap.xml site/html/ads.txt vps:~/site/html/
 
 # 3. Restart the web and tunnel containers with the new Caddy config
 ssh vps 'cd ~/site && docker compose up -d'
@@ -87,11 +89,13 @@ ssh vps 'cd ~/site && docker compose up -d'
 # 4. In the Cloudflare Zero Trust dashboard, tunnel redleo-vps, add public hostnames
 #    redas24.com and www.redas24.com, service http://web:80 (the person does this)
 
-# 5. Rebuild the page now (feeds), then check the redirect
-ssh vps 'python3 ~/news/scripts/build_news.py'
+# 5. Rebuild the homepage from the VPS news template and the live feeds, then check it
+ssh vps 'python3 ~/news/scripts/build_news.py && grep -c data-clock ~/site/html/index.html'   # expect 1
 curl -sI https://redas24.com | head -3     # expect 301 and location: https://redas23.com/
 curl -sI https://redas23.com | head -1     # expect HTTP/2 200
 ```
+
+If the daily timer is installed on the VPS, it rebuilds from `~/news/template` at 07:00 London time, so the clock stays after that run. Copy `news/` before the next 07:00 run, or that run puts back the old page.
 
 Caddy reads `site/html/` from disk, so a rebuilt `index.html` is served at once. No restart is needed for that.
 

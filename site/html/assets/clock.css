@@ -1,0 +1,32 @@
+/* Clock for the top-right of the site header: digital, binary and analogue.
+   Colours come from the page's Gruvbox variables, with fallbacks for pages that do not set them. */
+
+header.site .bar > nav.main{margin-left:auto}
+
+.clock{display:flex;align-items:center;gap:12px;flex:none;color:var(--fg2,#d5c4a1)}
+
+.clock-digital{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:16px;font-weight:700;line-height:1;color:var(--yellow,#fabd2f);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap}
+
+.clock-bin{display:flex;gap:4px}
+.bin-col{display:flex;flex-direction:column;gap:3px}
+.bin-col span{width:7px;height:7px;border-radius:50%;background:var(--bg2,#3c3836);box-shadow:inset 0 0 0 1px var(--line,#504945)}
+.bin-col span.on{background:var(--green,#b8bb26);box-shadow:none}
+
+.clock-face{width:36px;height:36px;flex:none;overflow:visible}
+.clock-face .face{fill:var(--bg2,#3c3836);stroke:var(--line,#504945);stroke-width:1.5}
+.clock-face .tick{fill:none;stroke:var(--muted,#bdae93);stroke-width:1.6;stroke-linecap:round}
+.clock-face .hand{fill:none;stroke-linecap:round}
+.clock-face .hour{stroke:var(--fg,#ebdbb2);stroke-width:2.6}
+.clock-face .min{stroke:var(--fg2,#d5c4a1);stroke-width:1.6}
+.clock-face .sec{stroke:var(--orange,#fe8019);stroke-width:.9}
+.clock-face .pin{fill:var(--orange,#fe8019)}
+
+@media (max-width:640px){
+  header.site .bar > nav.main{order:2;width:100%;margin-left:0}
+  .clock{gap:8px;margin-left:auto}
+  .clock-digital{font-size:14px}
+  .clock-bin{gap:3px}
+  .bin-col{gap:2px}
+  .bin-col span{width:6px;height:6px}
+  .clock-face{width:30px;height:30px}
+}

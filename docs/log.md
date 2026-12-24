@@ -5,6 +5,11 @@ Newest first. Old plans are in [archive/](archive/README.md).
 ## 2026-12-23
 - **NetSec Tools:** tools grouped into Network, Security and Linux. Results can be saved in the browser, emailed, sent to a phone with a QR code, or downloaded. Umask and cron calculators added to the Linux section. See [netsec-tools/](../netsec-tools/README.md#saving-and-sending-a-result).
 
+## 2026-12-24
+- **Clock in the site header** (digital, binary and analogue), live on the homepage, Daily, Shop and About.
+- **Social and promo agents fixed.** The social agent runs Monday, Wednesday and Friday. The promo agent now covers the daily page, the calculators, the guides and the return to IT.
+- **First paid guide** (Weekend Homelab Playbook) in final testing. Not on sale yet.
+
 ## 2026-12-22
 - **New TikTok video posted** on @reddas24: [watch it](https://www.tiktok.com/@reddas24/video/7722187354555075843).
 - Shop page "New on TikTok" section now links to this video. Daily page has a short entry for it.

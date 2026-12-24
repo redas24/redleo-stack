@@ -33,12 +33,47 @@ def site_text() -> str:
     return re.sub(r"\s+", " ", text)[:12000]
 
 
-def extract_json(reply: str) -> dict:
-    """Pull the JSON object out of the reply, even if the model added a code fence."""
-    match = re.search(r"\{.*\}", reply, flags=re.S)
-    if not match:
-        raise ValueError("the reply has no JSON object")
-    return json.loads(match.group(0))
+# The posts come back as the input of a tool call, so the API checks the structure for us.
+# Asking for free-text JSON failed on 24 December (a stray quote broke the JSON twice).
+SUBMIT_TOOL = {
+    "name": "submit_posts",
+    "description": "Submit today's one set of posts for redas23.com. Fill every field.",
+    "input_schema": {
+        "type": "object",
+        "properties": {
+            "topic": {"type": "string"},
+            "x_post": {
+                "type": "object",
+                "properties": {"text": {"type": "string"}, "reply_with_link": {"type": "string"}},
+                "required": ["text", "reply_with_link"],
+            },
+            "instagram": {
+                "type": "object",
+                "properties": {"image_prompt": {"type": "string"}, "caption": {"type": "string"}},
+                "required": ["image_prompt", "caption"],
+            },
+            "tiktok": {
+                "type": "object",
+                "properties": {"video_script": {"type": "string"}, "caption": {"type": "string"}},
+                "required": ["video_script", "caption"],
+            },
+            "linkedin": {
+                "type": "object",
+                "properties": {"image_prompt": {"type": "string"}, "post": {"type": "string"}},
+                "required": ["image_prompt", "post"],
+            },
+        },
+        "required": ["topic", "x_post", "instagram", "tiktok", "linkedin"],
+    },
+}
+
+
+def draft_from(msg) -> dict:
+    """The posts from the submit_posts tool call in the reply."""
+    for block in msg.content:
+        if block.type == "tool_use" and block.name == SUBMIT_TOOL["name"]:
+            return dict(block.input)
+    raise ValueError("the reply did not call submit_posts")
 
 
 # The angle for each weekday (Monday = 0). The brief explains each one.
@@ -118,17 +153,23 @@ def main() -> int:
 ## Notes from the person
 {notes}
 
-Write one set of posts now, as the single JSON object described in the brief. Output only the JSON."""
+Write one set of posts now, following the shape in the brief, and submit it with the submit_posts tool."""
 
     client = anthropic.Anthropic()
     prompt = base_prompt
     for attempt in (1, 2):
         msg = client.messages.create(
-            model=MODEL, max_tokens=3000, messages=[{"role": "user", "content": prompt}]
+            model=MODEL, max_tokens=3000, tools=[SUBMIT_TOOL],
+            tool_choice={"type": "tool", "name": SUBMIT_TOOL["name"]},
+            messages=[{"role": "user", "content": prompt}],
         )
-        reply = "".join(b.text for b in msg.content if b.type == "text")
+        # The whole reply, kept in the rejected-reply file if the posts are refused.
+        reply = json.dumps(
+            [b.model_dump() if hasattr(b, "model_dump") else str(b) for b in msg.content],
+            indent=2, ensure_ascii=False, default=str,
+        )
         try:
-            draft = extract_json(reply)
+            draft = draft_from(msg)
             check(draft)
         except (ValueError, KeyError, TypeError) as e:
             # Send the problem back once, then give up rather than save a broken draft.

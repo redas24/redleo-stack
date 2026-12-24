@@ -85,6 +85,13 @@
   .prod small{display:block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:4px}
   .prod b{display:block;font-size:17px;margin-bottom:4px;color:var(--fg)}
   .prod span{font-size:14px;color:var(--muted)}
+  .guide-card{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:22px;align-items:start;background:var(--bg1);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}
+  .guide-cover{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;border:1px solid var(--line)}
+  .guide-card small{display:block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:6px}
+  .guide-card h3{font-size:22px;line-height:1.3;margin:0 0 8px;color:var(--fg)}
+  .guide-card p{margin:0 0 10px;color:var(--fg2)}
+  .guide-card .price{font-size:20px;font-weight:700;color:var(--yellow);margin:4px 0 12px}
+  @media (max-width:640px){.guide-card{grid-template-columns:1fr}}
   footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;color:var(--muted);font-size:14px}
   @media (max-width:640px){.wrap{padding:0 16px}.hero{padding-top:28px}}
 </style>
@@ -148,6 +155,23 @@
           <div class="prod"><small>Desk</small><b>Cable tidy kit</b><span>Coming soon</span></div>
         </div>
         <p class="sub">Back to <a href="/">the news</a>.</p>
+      </div>
+    </section>
+
+    <section class="block" id="guides" aria-labelledby="guides-h">
+      <h2 id="guides-h">Paid guide</h2>
+      <p class="lede">A step-by-step guide to a hardened home server, written for Ubuntu Server 24.04 LTS and Debian 12.</p>
+      <div class="guide-card">
+        <img class="guide-cover" src="/assets/homelab-playbook-cover.png" width="1280" height="720" loading="lazy" alt="Cover of the Weekend Homelab Playbook guide">
+        <div>
+          <small>Digital guide &middot; PDF &middot; 64 pages</small>
+          <h3>Weekend Homelab Playbook</h3>
+          <p>SSH, firewall, Docker, WireGuard VPN, DNS, HTTPS, single sign-on, intrusion detection and encrypted backups.</p>
+          <p class="price">&pound;15</p>
+          <!-- The link works for buyers only after the product is published on Gumroad. -->
+          <a class="btn" href="https://lchlebosz.gumroad.com/l/tswjk">Buy on Gumroad</a>
+          <p class="sub">Instant download after purchase. Payment is taken by Gumroad.</p>
+        </div>
       </div>
     </section>
 

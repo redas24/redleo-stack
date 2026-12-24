@@ -3,6 +3,7 @@ It only drafts. The person films, edits and posts."""
 import datetime
 import os
 import pathlib
+import sys
 
 import anthropic
 
@@ -33,12 +34,19 @@ Write this week's plan in Markdown:
 Keep it practical for a beginner filming on a phone."""
 
 client = anthropic.Anthropic()
+# Thinking is on by default for this model and shares max_tokens with the plan, so the limit is high.
 msg = client.messages.create(
     model=MODEL,
-    max_tokens=4000,
+    max_tokens=8000,
     messages=[{"role": "user", "content": prompt}],
 )
-text = "".join(b.text for b in msg.content if b.type == "text")
+text = "".join(b.text for b in msg.content if b.type == "text").strip()
+# A cut-off or empty reply is a failure: say why and save nothing.
+if msg.stop_reason != "end_turn" or not text:
+    kinds = [b.type for b in msg.content]
+    print(f"Content plan NOT saved: stop_reason={msg.stop_reason}, reply blocks={kinds}, "
+          f"text length={len(text)}.", file=sys.stderr)
+    sys.exit(1)
 today = datetime.date.today().isoformat()
 out = OUT / f"{today}.md"
 out.write_text(f"# Content plan {today}\n\n{text}\n")

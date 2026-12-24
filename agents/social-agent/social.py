@@ -33,47 +33,51 @@ def site_text() -> str:
     return re.sub(r"\s+", " ", text)[:12000]
 
 
-# The posts come back as the input of a tool call, so the API checks the structure for us.
-# Asking for free-text JSON failed on 24 December (a stray quote broke the JSON twice).
-SUBMIT_TOOL = {
-    "name": "submit_posts",
-    "description": "Submit today's one set of posts for redas23.com. Fill every field.",
-    "input_schema": {
-        "type": "object",
-        "properties": {
-            "topic": {"type": "string"},
-            "x_post": {
-                "type": "object",
-                "properties": {"text": {"type": "string"}, "reply_with_link": {"type": "string"}},
-                "required": ["text", "reply_with_link"],
-            },
-            "instagram": {
-                "type": "object",
-                "properties": {"image_prompt": {"type": "string"}, "caption": {"type": "string"}},
-                "required": ["image_prompt", "caption"],
-            },
-            "tiktok": {
-                "type": "object",
-                "properties": {"video_script": {"type": "string"}, "caption": {"type": "string"}},
-                "required": ["video_script", "caption"],
-            },
-            "linkedin": {
-                "type": "object",
-                "properties": {"image_prompt": {"type": "string"}, "post": {"type": "string"}},
-                "required": ["image_prompt", "post"],
-            },
+# The shape of one set of posts. Structured outputs make the API return JSON that follows this
+# schema (output_config.format), so the agent does not parse free-text JSON. A forced tool call
+# (tool_choice) was tried first and this model rejects it with a 400.
+POST_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "topic": {"type": "string"},
+        "x_post": {
+            "type": "object",
+            "properties": {"text": {"type": "string"}, "reply_with_link": {"type": "string"}},
+            "required": ["text", "reply_with_link"],
+            "additionalProperties": False,
         },
-        "required": ["topic", "x_post", "instagram", "tiktok", "linkedin"],
+        "instagram": {
+            "type": "object",
+            "properties": {"image_prompt": {"type": "string"}, "caption": {"type": "string"}},
+            "required": ["image_prompt", "caption"],
+            "additionalProperties": False,
+        },
+        "tiktok": {
+            "type": "object",
+            "properties": {"video_script": {"type": "string"}, "caption": {"type": "string"}},
+            "required": ["video_script", "caption"],
+            "additionalProperties": False,
+        },
+        "linkedin": {
+            "type": "object",
+            "properties": {"image_prompt": {"type": "string"}, "post": {"type": "string"}},
+            "required": ["image_prompt", "post"],
+            "additionalProperties": False,
+        },
     },
+    "required": ["topic", "x_post", "instagram", "tiktok", "linkedin"],
+    "additionalProperties": False,
 }
 
 
 def draft_from(msg) -> dict:
-    """The posts from the submit_posts tool call in the reply."""
-    for block in msg.content:
-        if block.type == "tool_use" and block.name == SUBMIT_TOOL["name"]:
-            return dict(block.input)
-    raise ValueError("the reply did not call submit_posts")
+    """The posts from the reply's text. Refuses a reply that was cut short or has no text."""
+    if msg.stop_reason != "end_turn":
+        raise ValueError(f"the reply stopped early (stop_reason={msg.stop_reason})")
+    text = "".join(b.text for b in msg.content if b.type == "text").strip()
+    if not text:
+        raise ValueError("the reply had no text")
+    return json.loads(text)  # a JSON error is a ValueError, so it goes to the retry
 
 
 # The angle for each weekday (Monday = 0). The brief explains each one.
@@ -158,11 +162,17 @@ Write one set of posts now, following the shape in the brief, and submit it with
     client = anthropic.Anthropic()
     prompt = base_prompt
     for attempt in (1, 2):
-        msg = client.messages.create(
-            model=MODEL, max_tokens=3000, tools=[SUBMIT_TOOL],
-            tool_choice={"type": "tool", "name": SUBMIT_TOOL["name"]},
-            messages=[{"role": "user", "content": prompt}],
-        )
+        try:
+            msg = client.messages.create(
+                model=MODEL,
+                # Thinking is on by default for this model and uses this same limit as the posts.
+                max_tokens=8000,
+                extra_body={"output_config": {"format": {"type": "json_schema", "schema": POST_SCHEMA}}},
+                messages=[{"role": "user", "content": prompt}],
+            )
+        except anthropic.APIError as e:
+            print(f"The Claude API refused the request, nothing saved: {e}", file=sys.stderr)
+            return 1
         # The whole reply, kept in the rejected-reply file if the posts are refused.
         reply = json.dumps(
             [b.model_dump() if hasattr(b, "model_dump") else str(b) for b in msg.content],

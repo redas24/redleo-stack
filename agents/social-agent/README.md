@@ -1,6 +1,6 @@
 # Social agent: drafts posts for redas23.com (X, Instagram, TikTok)
 
-It writes one set of posts a run, as strict JSON, for the site redas23.com:
+It writes one set of posts a run, as a structured tool call (the API checks the fields, so the agent no longer parses free-text JSON), for the site redas23.com:
 one X post with a follow-up link, one Instagram caption with an image prompt, and one TikTok script with a caption.
 UK English. It reads `social-brief.md` (voice, rules, the JSON shape) and the live site, so the posts match what visitors see.
 

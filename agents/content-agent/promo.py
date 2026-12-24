@@ -5,6 +5,7 @@ import html
 import os
 import pathlib
 import re
+import sys
 import urllib.request
 
 import anthropic
@@ -65,7 +66,14 @@ If the website text could not be read, say so at the top."""
 
 client = anthropic.Anthropic()
 msg = client.messages.create(model=MODEL, max_tokens=3000, messages=[{"role": "user", "content": prompt}])
-text = "".join(b.text for b in msg.content if b.type == "text")
+text = "".join(b.text for b in msg.content if b.type == "text").strip()
+# An empty or cut-off reply is a failure, not a plan: say why and save nothing, so the
+# file never holds only a heading that looks like success (this happened on 20 December).
+if msg.stop_reason != "end_turn" or not text:
+    kinds = [b.type for b in msg.content]
+    print(f"Promo posts NOT saved: stop_reason={msg.stop_reason}, reply blocks={kinds}, "
+          f"text length={len(text)}. Re-run, or check the model and API key.", file=sys.stderr)
+    sys.exit(1)
 today = datetime.date.today().isoformat()
 out = OUT / f"{today}.md"
 out.write_text(f"# Promo posts, week of {today}\n\n{text}\n")

@@ -65,7 +65,9 @@ Then add:
 If the website text could not be read, say so at the top."""
 
 client = anthropic.Anthropic()
-msg = client.messages.create(model=MODEL, max_tokens=3000, messages=[{"role": "user", "content": prompt}])
+# Thinking is on by default for this model and shares max_tokens with the posts. At 3000 the
+# thinking used the whole limit on 24 December, so the posts were cut off.
+msg = client.messages.create(model=MODEL, max_tokens=8000, messages=[{"role": "user", "content": prompt}])
 text = "".join(b.text for b in msg.content if b.type == "text").strip()
 # An empty or cut-off reply is a failure, not a plan: say why and save nothing, so the
 # file never holds only a heading that looks like success (this happened on 20 December).

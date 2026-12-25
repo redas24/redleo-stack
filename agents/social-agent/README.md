@@ -18,8 +18,7 @@ Before a draft is saved, `social.py` checks the hard limits in the brief:
 If a draft breaks a rule, the agent sends the error back to the model once. If it still fails, the raw reply is saved as `*.rejected.txt` and nothing else is written.
 
 ## Send the drafts to Buffer (optional)
-When `BUFFER_API_KEY` is set in `.env`, the agent also creates a **draft** in Buffer for each of
-X, Instagram and LinkedIn (connected channels only). Nothing is scheduled or published by the agent:
+When `BUFFER_API_KEY` is set in `.env`, the agent also creates a **draft** in Buffer for each of Instagram and LinkedIn (connected channels only). X is off since 2026-12-25: the X campaign owns it. Nothing is scheduled or published by the agent:
 - every post is created with `schedulingType: "draft"`, and the code has no path for scheduled or immediate posts;
 - you open Buffer, check each draft, add an image on Instagram (the agent does not make one), and publish from there;
 - TikTok is never sent to Buffer. You film and post it by hand.
@@ -29,7 +28,7 @@ Without `BUFFER_API_KEY`, the agent only writes the JSON, as before.
 
 ## Files
 - `social.py`: the agent (reads the site, calls the Claude API, checks the JSON, saves it).
-- `buffer_drafts.py`: creates the Buffer drafts for X, Instagram and LinkedIn (only with `BUFFER_API_KEY`).
+- `buffer_drafts.py`: creates the Buffer drafts for Instagram and LinkedIn (only with `BUFFER_API_KEY`). X is off since 2026-12-25.
 - `social-brief.md`: the brief. Edit this to change voice or rules; no code change needed.
 - `Dockerfile`, `.env.example`, `.gitignore`: same pattern as `agents/content-agent`.
 

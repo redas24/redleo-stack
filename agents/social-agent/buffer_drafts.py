@@ -1,4 +1,4 @@
-"""Send the social agent's drafts to Buffer as DRAFTS for X, Instagram and LinkedIn.
+"""Send the social agent's drafts to Buffer as DRAFTS for Instagram and LinkedIn (X is off: the X campaign owns it).
 
 Nothing is scheduled or published from here. Every post is created with saveToDraft true,
 so the person opens Buffer, checks the post, adds an image where needed, and publishes it there.
@@ -20,7 +20,8 @@ API_URL = os.environ.get("BUFFER_API_URL", "https://api.buffer.com")
 ACCOUNT_QUERY = "query { account { organizations { id name } } }"
 
 # Buffer service name -> the part of today's JSON that becomes that post.
-SERVICES = ("twitter", "instagram", "linkedin")
+# X is not sent from here since 2026-12-25: the X campaign in Buffer owns the X account.
+SERVICES = ("instagram", "linkedin")
 
 
 class GqlEnum(str):

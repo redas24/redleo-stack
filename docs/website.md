@@ -1,14 +1,14 @@
 # Website: redas23.com (main domain)
 
-One site, one repo. The homepage is the daily news page (security, networking, Linux and
-backend headlines) with the **Redleo Lab shop** section and my portfolio. The guides and
+One site, one repo. The homepage leads with the **digital guide** (Weekend Homelab Playbook), then the daily news page
+(security, networking, Linux and backend headlines). Physical products are out; the portfolio stays. The guides and
 privacy page sit beside it.
 
 - **Main domain:** redas23.com. **redas24.com** redirects to it with a permanent 301 (Caddy).
 - Files: [../site/](../site/) (`compose.yaml`, `Caddyfile`, `html/`, `.env.example`).
 - News pipeline: [../news/](../news/) (build script, template, tests, daily timer). See [news/README.md](../news/README.md).
 
-Pages: `/` (news homepage with shop), `/guide/oracle-vps/` (the Oracle free VPS guide,
+Pages: `/` (guide + news homepage), `/guide/oracle-vps/` (the Oracle free VPS guide,
 from [oracle-free-vps-guide.md](oracle-free-vps-guide.md); update both together),
 `/guides/` (guides index), `/guides/slow-internet-ping-test/`, `/guides/tailscale-private-ssh/`, `/guides/caddy-cloudflare-tunnel/`, `/guides/secure-ssh-linux/`, `/privacy/`, `/ads.txt`, `/sitemap.xml`.
 
@@ -58,5 +58,5 @@ curl -sI https://redas23.com | head -1    # HTTP/2 200
 | Site not reachable right after the switch | Nameserver change still spreading | Wait (minutes to hours); Cloudflare shows the zone as **Active** when done |
 
 ## Next for the site
-- [ ] Add real product photos and TikTok Shop links when the shop is open
+- [ ] Add the next digital guide to `/shop/` and the homepage guide section
 - [ ] Keep the learning timeline updated (uni application, certificates)

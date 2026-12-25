@@ -9,7 +9,7 @@ The page is a single static file. A small Python script (standard library only, 
 | Path | What it is |
 |---|---|
 | `scripts/build_news.py` | Fetches the feeds, filters them and writes `site/html/index.html`. The feed list is at the top of the file. |
-| `template/index.html` | The page design (Gruvbox Dark, Redleo red and blue accents), with markers the script fills in. Includes the Redleo Lab shop section. |
+| `template/index.html` | The page design (Gruvbox Dark, Redleo red and blue accents), with markers the script fills in. Includes the digital guide section. |
 | `scripts/discord_threads.py` | Optional. Posts each headline to a Discord forum channel and saves the thread link. |
 | `tests/` | Offline tests for parsing, filtering, topic tagging, rendering and the Discord step. Made-up fixture feeds, no network. |
 | `deploy/rednews-build.service` and `.timer` | systemd user units for a daily 07:00 London rebuild on the VPS. |
@@ -46,7 +46,7 @@ The feed URLs are checked by the first live run, not by the tests. If a feed mov
 | Address | Source | Built by |
 |---|---|---|
 | `/` | `news/template/index.html` (news, topics) | `build_news.py`, daily at 07:00 |
-| `/shop/` | `site/html/shop/index.html` | by hand |
+| `/shop/` | `site/html/shop/index.html` (digital guides) | by hand |
 | `/about/` | `site/html/about/index.html` (road back into networking, portfolio) | by hand |
 | `/guide/oracle-vps/`, `/guides/`, `/privacy/` | `site/html/...` | by hand |
 

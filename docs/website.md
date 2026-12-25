@@ -1,7 +1,6 @@
 # Website: redas23.com (main domain)
 
-One site, one repo. The homepage leads with the **digital guide** (Weekend Homelab Playbook), then the daily news page
-(security, networking, Linux and backend headlines). Physical products are out; the portfolio stays. The guides and
+One site, one repo. The homepage (`index.html`, static) leads with the **digital guide** (Weekend Homelab Playbook), then free guides and the latest Daily entries. The daily news is at **/news/** (noindex while AdSense reviews the site). Physical products are out; the portfolio stays. The guides and
 privacy page sit beside it.
 
 - **Main domain:** redas23.com. **redas24.com** redirects to it with a permanent 301 (Caddy).

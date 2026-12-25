@@ -15,6 +15,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ENTRIES_DIR = HERE / "entries"
 OUT_FILE = HERE.parent / "site" / "html" / "daily" / "index.html"
+HOME_FILE = HERE.parent / "site" / "html" / "index.html"
+HOME_START = "<!-- daily:start -->"
+HOME_END = "<!-- daily:end -->"
 
 LINK = re.compile(r"\[([^\]]+)\]\((https://[^\s)]+)\)")
 FRONT = re.compile(r"\A---\n(.*?)\n---\n(.*)\Z", re.S)
@@ -166,6 +169,29 @@ def entry_html(meta, body):
     )
 
 
+def home_block(entries):
+    """The three newest entries, for the homepage between the daily markers."""
+    rows = []
+    for meta, _ in entries[:3]:
+        day = dt.date.fromisoformat(meta["date"])
+        rows.append(f'    <li><a href="/daily/#{day.isoformat()}">{inline(meta["title"])}</a> '
+                    f'<span class="meta">{day.day} {day:%B %Y}</span></li>')
+    return f'{HOME_START}\n  <ul class="plain">\n' + "\n".join(rows) + f'\n  </ul>\n  {HOME_END}'
+
+
+def update_home(entries):
+    if not HOME_FILE.exists():
+        print(f"Skipped {HOME_FILE}: not found")
+        return
+    page = HOME_FILE.read_text(encoding="utf-8")
+    pattern = re.compile(re.escape(HOME_START) + ".*?" + re.escape(HOME_END), re.S)
+    if len(pattern.findall(page)) != 1:
+        print(f"Skipped {HOME_FILE}: daily markers not found once")
+        return
+    HOME_FILE.write_text(pattern.sub(lambda _: home_block(entries), page), encoding="utf-8")
+    print(f"Updated the homepage daily block in {HOME_FILE}")
+
+
 def main():
     entries = [parse(path) for path in ENTRIES_DIR.glob("*.md")]
     entries.sort(key=lambda entry: entry[0]["date"], reverse=True)
@@ -176,6 +202,7 @@ def main():
     OUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUT_FILE.write_text(PAGE.replace("{{ENTRIES}}", content), encoding="utf-8")
     print(f"Wrote {OUT_FILE} with {len(entries)} entries")
+    update_home(entries)
 
 
 if __name__ == "__main__":

@@ -45,12 +45,13 @@ The feed URLs are checked by the first live run, not by the tests. If a feed mov
 
 | Address | Source | Built by |
 |---|---|---|
-| `/` | `news/template/index.html` (news, topics) | `build_news.py`, daily at 07:00 |
+| `/` | `site/html/index.html` (static: guide, free guides, latest Daily) | by hand; the Daily block by `daily/build_daily.py` |
+| `/news/` | `news/template/index.html` (news, topics), noindex | `build_news.py`, daily at 07:00 |
 | `/shop/` | `site/html/shop/index.html` (digital guides) | by hand |
 | `/about/` | `site/html/about/index.html` (road back into networking, portfolio) | by hand |
 | `/guide/oracle-vps/`, `/guides/`, `/privacy/` | `site/html/...` | by hand |
 
-The shop and about pages copy the template's CSS. If you change the look in the template, copy the change into those two pages too. Ads (`{{ADSENSE}}`) are only on the homepage for now; add the same snippet to the other pages before AdSense is turned on.
+The shop and about pages copy the template's CSS. If you change the look in the template, copy the change into those two pages too. Ads are only on the static homepage (`site/html/index.html`). `/news/` has no ads and is `noindex` while AdSense reviews the site. The AdSense tag in the homepage is written by hand: if `ADSENSE_CLIENT` changes, change it there too.
 
 ## Where it runs
 
@@ -69,7 +70,7 @@ The shop and about pages copy the template's CSS. If you change the look in the 
 
 The tunnel token stays in `~/site/.env` on the VPS. It is never committed.
 
-The build script finds its output relative to its own folder. On the VPS, copy this `news/` folder to `~/news/`, and the page is written to `~/site/html/`, the folder Caddy serves. The timer and `~/news/.env` and `~/news/state/` stay where they are.
+The build script finds its output relative to its own folder. On the VPS, copy this `news/` folder to `~/news/`, and the news page is written to `~/site/html/news/`, which Caddy serves. The timer and `~/news/.env` and `~/news/state/` stay where they are.
 
 From redlab, with Tailscale access to the VPS (`ssh vps`):
 
@@ -78,10 +79,10 @@ From redlab, with Tailscale access to the VPS (`ssh vps`):
 scp -r news vps:~/
 scp site/Caddyfile site/compose.yaml vps:~/site/
 
-# 2. Copy the static pages and assets, but NOT site/html/index.html.
-#    That file is a snapshot from redlab. The homepage is built on the VPS from the
-#    live feeds in step 5, so copying it would overwrite the live news with an old page.
-scp -r site/html/assets site/html/about site/html/daily site/html/shop site/html/contact site/html/guide site/html/guides site/html/privacy site/html/sitemap.xml site/html/ads.txt vps:~/site/html/
+# 2. Copy the static pages, assets and the static homepage. The news page is built on the
+#    VPS in step 5, so it is not copied from redlab.
+ssh vps 'mkdir -p ~/site/html/news'
+scp -r site/html/assets site/html/about site/html/daily site/html/shop site/html/contact site/html/guide site/html/guides site/html/privacy site/html/sitemap.xml site/html/ads.txt site/html/index.html vps:~/site/html/
 
 # 3. Restart the web and tunnel containers with the new Caddy config
 ssh vps 'cd ~/site && docker compose up -d'
@@ -89,13 +90,13 @@ ssh vps 'cd ~/site && docker compose up -d'
 # 4. In the Cloudflare Zero Trust dashboard, tunnel redleo-vps, add public hostnames
 #    redas24.com and www.redas24.com, service http://web:80 (the person does this)
 
-# 5. Rebuild the homepage from the VPS news template and the live feeds, then check it
-ssh vps 'python3 ~/news/scripts/build_news.py && grep -c data-clock ~/site/html/index.html'   # expect 1
+# 5. Rebuild the news page from the VPS news template and the live feeds, then check it
+ssh vps 'python3 ~/news/scripts/build_news.py && grep -c data-clock ~/site/html/news/index.html'   # expect 1
 curl -sI https://redas24.com | head -3     # expect 301 and location: https://redas23.com/
 curl -sI https://redas23.com | head -1     # expect HTTP/2 200
 ```
 
-If the daily timer is installed on the VPS, it rebuilds from `~/news/template` at 07:00 London time, so the clock stays after that run. Copy `news/` before the next 07:00 run, or that run puts back the old page.
+If the daily timer is installed on the VPS, it rebuilds `/news/` from `~/news/template` at 07:00 London time. It does not touch the static homepage. Copy `news/` before the next 07:00 run, or that run writes the old news page.
 
 Caddy reads `site/html/` from disk, so a rebuilt `index.html` is served at once. No restart is needed for that.
 

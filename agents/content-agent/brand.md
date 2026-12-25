@@ -3,7 +3,7 @@
 - Brand: **Redleo Lab**, UK based. Website: redas23.com (the main and only site).
 - TikTok account: **@reddas24** (https://www.tiktok.com/@reddas24). Use this handle in every TikTok post, caption and call to action.
 - Focus now: **digital products** (step-by-step homelab guides) and **learning homelab and networking in the open**.
-- Current digital product: **Weekend Homelab Playbook**, a PDF guide of about 65 pages. It is sold on Gumroad once the person publishes it. Until the person says it is live (see notes), point viewers to **redas23.com/guides/** instead. Never quote its price.
+- Current digital product: **Weekend Homelab Playbook: Zero-to-Secure Reverse Proxy & WireGuard Setup**, a 64-page PDF guide to a hardened home server (SSH, firewall, Docker, WireGuard VPN, DNS, HTTPS, single sign-on, intrusion detection, encrypted backups). It is on sale on Gumroad at **£15**: https://lchlebosz.gumroad.com/l/tswjk. Use this link in captions and calls to action. Also point to **redas23.com/guides/** for the free how-tos.
 - Other things to point to on the site: the daily news (redas23.com/daily/), free networking and security tools (tools.redas23.com), and the guides (redas23.com/guides/).
 - Audience: UK beginners in home networking and homelabs (home servers, Linux, Wi-Fi), home workers and students who want their own setup working.
 

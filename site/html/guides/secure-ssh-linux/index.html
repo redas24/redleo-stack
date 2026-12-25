@@ -48,7 +48,7 @@
 </header>
 <main id="content">
   <article class="wrap">
-    <p class="meta"><a href="/guides/">Guides</a> · Linux · Security · Last updated 17 December 2026</p>
+    <p class="meta"><a href="/guides/">Guides</a> · Linux · Security · Last updated 25 December 2026</p>
     <h1>Secure SSH on Linux</h1>
     <p>SSH is how you log in to a remote server. By default many servers accept a password, and any bot on the internet can try to guess it. This guide sets up key-based login, turns off password login and direct root login, and shows you how to check each change. It takes about 30 minutes.</p>
 
@@ -131,6 +131,9 @@ pubkeyauthentication yes</code></pre>
 
     <h2>Step 7: Open only the ports you need</h2>
     <p>A firewall on the server blocks every port except the ones you allow. Allow SSH before you turn the firewall on, or you will lock yourself out.</p>
+    <div class="note">
+      <strong>Ubuntu on Oracle Cloud: do not install or enable ufw.</strong> <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/known-issues.htm">Oracle warns</a> that the server may fail to restart afterwards. Leave the firewall rules on the server as they are, and control access with the security list in the Oracle console.
+    </div>
     <ul>
       <li><strong>Ubuntu (ufw):</strong> <code>sudo ufw allow OpenSSH</code>, then <code>sudo ufw enable</code>, then <code>sudo ufw status</code>.</li>
       <li><strong>Oracle Linux (firewalld):</strong> <code>sudo firewall-cmd --list-all</code> shows what is open. Add the services you run, for example <code>sudo firewall-cmd --permanent --add-service=https</code>, then <code>sudo firewall-cmd --reload</code>.</li>

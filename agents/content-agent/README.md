@@ -1,8 +1,8 @@
 # Content agent v1
 
-It writes a plan of 3 TikTok product video ideas with hook, shot list, voiceover script, caption, hashtags and a call to action (TikTok Shop or redas23.com). It only drafts. I film, edit and post (TikTok limits automated posting, so a human approves everything).
+It writes a plan of 3 TikTok video ideas about homelab and networking, with hook, shot list, voiceover script, caption, hashtags and a call to action (follow @reddas24 or visit redas23.com). The ideas point to the digital guides, the free tools and the daily news on the site. It only drafts. I film, edit and post (TikTok limits automated posting, so a human approves everything).
 
-**Updated 2026-12-12 for the TikTok Shop plan.** After merging, copy the new `brand.md` and `agent.py` to the VPS and rebuild (see "Update the agent" below).
+**Updated 2026-12-25 to focus on digital products and homelab learning (the TikTok Shop plan is dropped).** After merging, copy the new `brand.md` and `agent.py` to the VPS and rebuild (see "Update the agent" below).
 
 - Runs on the VPS (`redleo-vps`, user `opc`) in Docker, uses the Claude API.
 - `brand.md` tells the agent who Redleo Lab is. Edit it when the business changes.

@@ -5,7 +5,7 @@ film, and post myself. Nothing is posted automatically.
 
 | Agent | What it writes | When | Where the drafts go (on the VPS) |
 |---|---|---|---|
-| **Content agent** (`agent.py`) | 3 TikTok product video ideas: hook, shot list, voiceover, caption, hashtags | Monday 08:00 UTC | `~/content-agent/output/YYYY-MM-DD.md` |
+| **Content agent** (`agent.py`) | 3 TikTok video ideas on homelab and networking, pointing to the digital guides and redas23.com: hook, shot list, voiceover, caption, hashtags | Monday 08:00 UTC | `~/content-agent/output/YYYY-MM-DD.md` |
 | **Promo agent** (`promo.py`) | 3 posts (Mon/Wed/Fri) for TikTok + Instagram that send people to redas23.com before the shop opens | Sunday 18:00 UTC | `~/content-agent/output/promo/YYYY-MM-DD.md` |
 
 UTC is UK time in winter (one hour behind UK time in summer).

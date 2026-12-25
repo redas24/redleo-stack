@@ -1,5 +1,5 @@
 """Redleo social agent: drafts one set of posts for redas23.com on X, Instagram, LinkedIn and TikTok.
-Saves the JSON to output/social/YYYY-MM-DD.json. With BUFFER_API_KEY set, X, Instagram and LinkedIn
+Saves the JSON to output/social/YYYY-MM-DD.json. With BUFFER_API_KEY set, Instagram and LinkedIn
 drafts are also created in Buffer as drafts (never scheduled). TikTok stays manual.
 Rules and voice are in social-brief.md."""
 import datetime

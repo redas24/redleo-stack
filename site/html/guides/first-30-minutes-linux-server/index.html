@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secure a new Linux server: the first 30 minutes | redas23.com</title>
+<meta name="description" content="Nine checks for the first 30 minutes on a new Ubuntu 24.04 server: updates, open ports, firewall, accounts, failed logins, clock and a saved baseline.">
+<link rel="canonical" href="https://redas23.com/guides/first-30-minutes-linux-server/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="redas23.com">
+<meta property="og:url" content="https://redas23.com/guides/first-30-minutes-linux-server/">
+<meta property="og:title" content="Secure a new Linux server: the first 30 minutes">
+<meta property="og:description" content="Nine checks for the first 30 minutes on a new Ubuntu 24.04 server: updates, open ports, firewall, accounts, failed logins, clock and a saved baseline.">
+<style>
+  :root{--bg:#282828;--bg1:#32302f;--bg2:#3c3836;--line:#504945;--fg:#ebdbb2;--fg2:#d5c4a1;--muted:#bdae93;--yellow:#fabd2f;--aqua:#8ec07c}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--aqua);text-underline-offset:3px}
+  a:hover{color:var(--yellow)}
+  :focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:2px}
+  .skip{position:absolute;left:-9999px;top:8px;background:var(--yellow);color:#1d2021;padding:8px 14px;z-index:10;font-weight:700}
+  .skip:focus{left:12px}
+  header{background:var(--bg1);border-bottom:1px solid var(--line)}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  .bar{padding:14px 0}
+  .logo{font-size:22px;font-weight:700;color:var(--yellow);text-decoration:none}
+  .logo span{color:var(--muted);font-weight:400}
+  main{padding:32px 0 40px}
+  h1{font-size:34px;line-height:1.2;margin:0 0 8px}
+  h2{font-size:23px;line-height:1.3;margin:34px 0 8px;color:var(--fg)}
+  h3{font-size:18px;margin:24px 0 6px;color:var(--fg)}
+  p,li{color:var(--fg2)}
+  li{margin:4px 0}
+  .meta{color:var(--muted);font-size:15px;margin:0 0 20px}
+  .note{border-left:4px solid var(--yellow);background:var(--bg1);padding:12px 16px;border-radius:6px;margin:18px 0;color:var(--fg2)}
+  pre{background:var(--bg1);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;color:var(--fg);font:15px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;margin:12px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:0.95em}
+  p code,li code{background:var(--bg1);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--fg)}
+  .expect{color:var(--muted);font-size:15px}
+  footer{border-top:1px solid var(--line);padding:20px 0 36px;color:var(--muted);font-size:14px}
+  @media (max-width:640px){.wrap{padding:0 16px}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the guide</a>
+<header>
+  <div class="wrap bar"><a class="logo" href="/">redas23<span>.com</span></a></div>
+</header>
+<main id="content">
+  <article class="wrap">
+    <p class="meta"><a href="/guides/">Guides</a> · Linux · Security · Last updated 25 December 2026</p>
+    <h1>Secure a new Linux server: the first 30 minutes</h1>
+    <p>A new server is most exposed in its first hours on the internet. Automated scanners find new addresses quickly, and a server with default settings is easy to see. This guide gives you nine short checks for the first 30 minutes: what is running, what is updated, what can reach the server, who can log in, and a saved record you can compare with later.</p>
+    <p>It does not repeat the full setup. For key-based SSH login, read <a href="/guides/secure-ssh-linux/">Secure SSH on Linux</a> first, if you have not done it yet.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li>A server running Ubuntu Server 24.04 LTS, with a user account that has <code>sudo</code>.</li>
+      <li>A working SSH login to that server.</li>
+      <li>A way in that does not use SSH: the web console of your cloud provider, or the physical console.</li>
+    </ul>
+
+    <h3>Test the console before you start</h3>
+    <p>If the firewall locks you out of SSH, the console is how you get back in. Open it now and log in. Many cloud servers only use SSH keys, so your account may have no password, and the console will refuse you.</p>
+    <p>If you need a password, first check that SSH does not accept passwords:</p>
+    <pre><code>sudo sshd -T | grep -Ei '^(passwordauthentication|kbdinteractiveauthentication) '</code></pre>
+    <p class="expect">Expected: both lines end in <code>no</code>. If either says <code>yes</code>, finish <a href="/guides/secure-ssh-linux/">Secure SSH on Linux</a> first.</p>
+    <p>Then set a long, unique password for your account, and try the console again:</p>
+    <pre><code>sudo passwd "$USER"</code></pre>
+    <p>Do not go on to step 4 until the console login works.</p>
+
+    <div class="note">
+      <strong>Keep one SSH session open at all times.</strong> When you change the firewall or SSH, open a second terminal and log in again from there. Only close the first session after the second one works.
+    </div>
+
+    <h2>Step 1: Check what you are running</h2>
+    <pre><code>cat /etc/os-release
+uname -r
+whoami</code></pre>
+    <p>The first command shows the operating system and version. The second shows the Linux kernel version. The third shows the account you are logged in as.</p>
+    <p class="expect">Expected: <code>VERSION_ID="24.04"</code> in the first output, and the name Noble Numbat. Commands and default settings change between versions, so every later step assumes this version.</p>
+
+    <h2>Step 2: Install all updates</h2>
+    <pre><code>sudo apt update
+sudo apt upgrade -y</code></pre>
+    <p><code>apt update</code> downloads the current list of available packages. <code>apt upgrade</code> installs newer versions of the packages you already have. Some updates, especially the kernel, only take effect after a restart, so check next:</p>
+    <pre><code>if [ -f /var/run/reboot-required ]; then echo "Reboot needed"; else echo "No reboot needed"; fi</code></pre>
+    <p class="expect">If it says <code>Reboot needed</code>, run <code>sudo reboot</code>, wait a minute, and log in again.</p>
+
+    <h2>Step 3: See what is listening</h2>
+    <pre><code>sudo ss -tlnp
+sudo ss -ulnp</code></pre>
+    <p>The first command lists TCP ports that programs are waiting on. The second does the same for UDP. Read each line from left to right: the <em>Local Address:Port</em> column shows where the program listens, and the last column names the program.</p>
+    <ul>
+      <li><code>0.0.0.0:22</code> or <code>[::]:22</code> means SSH accepts connections on all network interfaces.</li>
+      <li><code>127.0.0.53</code> or <code>127.0.0.54</code> means a local DNS helper. It only accepts connections from the server itself.</li>
+      <li>On Ubuntu 24.04, the line for port 22 may name <code>systemd</code> instead of <code>sshd</code>. SSH can be started on demand by systemd, so this is normal.</li>
+    </ul>
+    <p>Listening does not mean the port is open to the internet. The firewall in step 4 decides that. But every port you do not recognise is a question to answer. Find the program with <code>ps -fp PID</code>, where <code>PID</code> is the number in the last column, before you decide what to do with it.</p>
+
+    <h2>Step 4: Check the firewall</h2>
+    <pre><code>sudo ufw status verbose</code></pre>
+    <p>UFW is the firewall tool on Ubuntu. Its default is to block all incoming connections except the ones you allow. If the output says <code>Status: inactive</code>, UFW is not blocking anything yet.</p>
+    <div class="note">
+      <strong>Oracle Cloud: stop here. Do not install or enable UFW.</strong> <a href="https://docs.oracle.com/en-us/iaas/Content/Compute/known-issues.htm">Oracle warns</a> that an Ubuntu server may fail to restart after you enable it. Leave the firewall rules on the server as they are, control access with the security list in the Oracle console, and go to step 5.
+    </div>
+    <p>If it says <code>Status: active</code>, check that your SSH port is in the list, then go to step 5.</p>
+    <p>If it is inactive, first find the port your SSH session uses:</p>
+    <pre><code>echo "$SSH_CONNECTION"</code></pre>
+    <p>This prints four values. The fourth is the SSH port on the server, normally <code>22</code>. If yours is different, use that number instead of <code>22</code> below. Run this in your SSH session, because it prints nothing in the web console.</p>
+    <p>Now add the rules. They do not take effect yet:</p>
+    <pre><code>sudo ufw allow 22/tcp
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw show added</code></pre>
+    <p class="expect">Expected: the last command lists <code>ufw allow 22/tcp</code>, or your own port. If your SSH port is missing, do not continue.</p>
+    <p>Then turn the firewall on:</p>
+    <pre><code>sudo ufw enable</code></pre>
+    <p>It warns that it may disrupt existing SSH connections. Answer <code>y</code>, then check the result:</p>
+    <pre><code>sudo ufw status verbose</code></pre>
+    <p class="expect">Expected: <code>Status: active</code>, and a line with <code>22/tcp</code> and <code>ALLOW IN</code>. A second line with <code>(v6)</code> is the same rule for IPv6. You may also see <code>(OpenSSH)</code> if you allowed SSH by name earlier.</p>
+    <p><strong>Log in from a second terminal now.</strong> If that fails, run <code>sudo ufw disable</code> in the first one, and check the port again.</p>
+    <div class="note">
+      <strong>Two things UFW does not cover.</strong> First, your cloud provider may have its own firewall, such as a security list or network security group. Check it too. Second, if you install Docker later, ports that Docker publishes can bypass UFW rules. Check what is reachable again after you install it.
+    </div>
+
+    <h2>Step 5: Check who can log in</h2>
+    <pre><code>getent passwd | awk -F: '$3 == 0 || ($3 &gt;= 1000 &amp;&amp; $3 &lt; 65534) {print $1, $7}'
+getent group sudo
+sudo grep -rE '^[^#]' /etc/sudoers.d/</code></pre>
+    <p>The first command lists <code>root</code> and the ordinary user accounts, with their login shells. The second lists the members of the <code>sudo</code> group, who have full control of the server. The third shows extra rules that also give <code>sudo</code> rights. It may print nothing, and that is fine.</p>
+    <ul>
+      <li>An account with a shell such as <code>/usr/sbin/nologin</code> cannot log in.</li>
+      <li>An account with <code>/bin/bash</code> can log in, if it has a password or an SSH key.</li>
+      <li>If you see a name you do not recognise, do not delete it yet. Find out who created it and why first.</li>
+    </ul>
+    <p class="expect">Expected: <code>root</code>, and the name <code>whoami</code> showed in step 1. On cloud servers there is often an account called <code>ubuntu</code>, in the <code>sudo</code> group and in the extra rules. That is normal, and it may be the account you are using.</p>
+    <p><strong>Never remove an admin account until another one can log in and use <code>sudo</code>.</strong> Otherwise you can lose control of the server.</p>
+
+    <h2>Step 6: Look at failed logins</h2>
+    <pre><code>sudo journalctl _COMM=sshd --no-pager | grep -c "Failed password"
+sudo journalctl _COMM=sshd --no-pager | grep "Invalid user" | tail -n 5</code></pre>
+    <p>The first command counts failed password attempts recorded by SSH. The second shows the last five attempts that used a user name that does not exist on the server. Attempts with names such as <code>admin</code>, <code>test</code> or <code>oracle</code> are typical of automated guessing.</p>
+    <p class="expect">Expected: a number, which may be 0 on a brand-new server, and a few lines of log. Many attempts are not an emergency. They show why password login should be off and why the firewall matters.</p>
+
+    <h2>Step 7: Check the clock</h2>
+    <pre><code>timedatectl</code></pre>
+    <p>The server clock matters more than it seems. Log timestamps, TLS certificates and two-factor login codes all depend on the correct time.</p>
+    <p class="expect">Expected: <code>System clock synchronized: yes</code> and <code>NTP service: active</code>. If either says <code>no</code> or <code>inactive</code>, wait a few minutes after boot, then check again.</p>
+
+    <h2>Step 8: Check automatic security updates</h2>
+    <p>Security updates should install without you having to remember them. First check that they are turned on and scheduled:</p>
+    <pre><code>cat /etc/apt/apt.conf.d/20auto-upgrades
+systemctl list-timers 'apt-daily*' --no-pager</code></pre>
+    <p class="expect">Expected: the file contains the two lines below, and the second command lists <code>apt-daily.timer</code> and <code>apt-daily-upgrade.timer</code>, each with a time in the <code>NEXT</code> column.</p>
+    <pre><code>APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";</code></pre>
+    <p>If the lines are missing, follow step 8 of <a href="/guides/secure-ssh-linux/">Secure SSH on Linux</a>.</p>
+    <p>Then do a practice run. It installs nothing:</p>
+    <pre><code>sudo unattended-upgrade --dry-run --debug</code></pre>
+    <p class="expect">Expected: a lot of text, with no errors. It may say that there is nothing to upgrade, because you installed all updates in step 2.</p>
+    <p>By default, Ubuntu installs security updates but does not restart the server afterwards. That is why step 2 checks for a reboot.</p>
+
+    <h2>Step 9: Save a baseline</h2>
+    <pre><code>mkdir -p ~/notes
+{ date; cat /etc/os-release; sudo ss -Htulnp | sed -E 's/,?pid=[0-9]+,fd=[0-9]+//g' | tr -s ' ' | sort -u; sudo ufw status verbose; } &gt; ~/notes/baseline-$(date +%F).txt
+cat ~/notes/baseline-$(date +%F).txt</code></pre>
+    <p>This file is a snapshot of the server as it is now. Keep it. The <code>sed</code> part removes process numbers, because they change after every restart and would look like differences.</p>
+    <p>In a month, run the same commands again. The new file gets that day's date in its name. Then compare the two, using your own dates:</p>
+    <pre><code>diff ~/notes/baseline-2026-12-25.txt ~/notes/baseline-2027-01-25.txt</code></pre>
+    <p>Lines that start with <code>&lt;</code> are only in the old file. Lines that start with <code>&gt;</code> are only in the new one. Look for <code>&gt;</code> lines with a port or program you do not recognise.</p>
+    <p>The date will always differ, and the system version may change after updates. Port 22 may also switch between <code>systemd</code> and <code>sshd</code>, which is normal.</p>
+
+    <h2>If you get locked out</h2>
+    <p>If SSH stops working after you turn on the firewall, log in through the web console or the physical console, and turn the firewall off:</p>
+    <pre><code>sudo ufw disable</code></pre>
+    <p>Try SSH again. If it works, go back to step 4 and check the port before you enable the firewall again. If it still fails, the cause is not UFW. Check your cloud provider's firewall, then the SSH settings.</p>
+
+    <h2>Checklist</h2>
+    <ul>
+      <li>Console login tested.</li>
+      <li>Ubuntu 24.04 confirmed, and all updates installed.</li>
+      <li>Restarted if the server asked for it.</li>
+      <li>Every listening port recognised, or on the list to investigate.</li>
+      <li>UFW active, with your SSH port allowed, and the cloud firewall checked. On Oracle Cloud: UFW left off, and the security list checked.</li>
+      <li>Every account that can log in or use <code>sudo</code> is one you can explain.</li>
+      <li>Failed logins counted, so you know what normal looks like.</li>
+      <li>Clock synchronised.</li>
+      <li>Automatic security updates turned on, and the practice run finished without errors.</li>
+      <li>Baseline saved in <code>~/notes</code>.</li>
+    </ul>
+
+    <h2>What this guide does not cover</h2>
+    <p>This is the start, not the whole job. It does not cover blocking repeated login attempts, encrypting the disk, backups, or running services such as websites, databases and containers safely. Those need their own steps, and each one changes what the server needs to stay secure.</p>
+    <p>If you want the full build, the <a href="https://lchlebosz.gumroad.com/l/tswjk">Weekend Homelab Playbook</a> is a PDF guide that takes a homelab server from this point to a working setup: hardening, Docker, a private VPN, DNS filtering, HTTPS, two-factor login, intrusion blocking, encrypted backups and monitoring. It is a paid guide, £15, and this page starts from the same ideas.</p>
+  </article>
+</main>
+<footer>
+  <div class="wrap"><a href="/guides/">All guides</a> · <a href="/">Back to the news</a> &middot; <a href="https://tools.redas23.com">Tools</a></div>
+</footer>
+</body>
+</html>

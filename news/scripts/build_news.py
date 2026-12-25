@@ -36,7 +36,8 @@ from zoneinfo import ZoneInfo
 NEWS_DIR = Path(__file__).resolve().parent.parent
 REPO_ROOT = NEWS_DIR.parent
 TEMPLATE = NEWS_DIR / "template" / "index.html"
-OUTPUT = REPO_ROOT / "site" / "html" / "index.html"
+SITE_HTML = REPO_ROOT / "site" / "html"
+OUTPUT = SITE_HTML / "news" / "index.html"  # noindex page; the homepage index.html is static
 LONDON = ZoneInfo("Europe/London")
 
 MAX_AGE_DAYS = 3          # ignore anything older than this
@@ -426,11 +427,12 @@ def main(argv: Optional[list[str]] = None) -> int:
         discord_threads.save_state(args.state, discussions)
         print(f"discord: {len(discussions)} thread(s) known")
 
-    page = render(items, args.template.read_text(encoding="utf-8"), discussions=discussions)
+    # No ads on /news/ (noindex while AdSense reviews the site). Ads live on the static homepage.
+    page = render(items, args.template.read_text(encoding="utf-8"), discussions=discussions, adsense_client="")
     write_atomic(args.out, page)
     print(f"wrote {len(items)} item(s) to {args.out}")
     if ADSENSE_CLIENT:
-        write_atomic(args.out.parent / "ads.txt", ads_txt(ADSENSE_CLIENT))
+        write_atomic(SITE_HTML / "ads.txt", ads_txt(ADSENSE_CLIENT))
         print("wrote ads.txt")
     return 0
 

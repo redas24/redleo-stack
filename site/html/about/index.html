@@ -133,7 +133,7 @@
     <section id="who" class="block" aria-labelledby="who-h">
       <h2 id="who-h">Who I am</h2>
       <p>I finished an HND in Computing Networking about nine years ago. The course covered Cisco networking and cybersecurity. After that I started studying at Abertay University in Dundee, but I had to stop my studies before I could finish.</p>
-      <p>I am coming back to the subject I have always loved. I want to build a home lab, apply to study again, and make this site a record of what I learn on the way.</p>
+      <p>I am coming back to the subject I have always loved. I keep learning in my home lab, I want to apply to study again, and this site is a record of what I learn on the way.</p>
     </section>
 
     <section id="built" class="block" aria-labelledby="built-h">
@@ -142,13 +142,25 @@
         <li class="story"><h3>A home lab</h3><p class="summary">Docker, Tailscale and a Linux desktop, used to try networking and server setups.</p></li>
         <li class="story"><h3>A free cloud server</h3><p class="summary">An Oracle Cloud server with no open ports, reached only over Tailscale. <a href="/guide/oracle-vps/">Read the guide</a>.</p></li>
         <li class="story"><h3>This site</h3><p class="summary">Served by Caddy behind a Cloudflare Tunnel, so the server still has no open ports. The code is public on <a href="https://github.com/redas24/redleo-stack">GitHub</a>.</p></li>
-        <li class="story"><h3>Guides and tools</h3><p class="summary">Guides on Linux servers, SSH and home networking, a contact form with bot protection, and small networking calculators.</p></li>
+      </ul>
+    </section>
+
+    <section id="timeline" class="block" aria-labelledby="timeline-h">
+      <h2 id="timeline-h">Timeline, December 2026</h2>
+      <ul class="story-list">
+        <li class="story"><h3>19 December</h3><p class="summary">Three how-to guides went up: a slow internet ping test, private SSH with Tailscale, and Caddy with a Cloudflare Tunnel. The contact form page followed.</p></li>
+        <li class="story"><h3>21 December</h3><p class="summary">This daily log started, so each day I work on the project gets a short entry.</p></li>
+        <li class="story"><h3>22 December</h3><p class="summary">NetSec Tools launched at <a href="https://tools.redas23.com">tools.redas23.com</a>: free calculators for subnets, Linux permissions, password strength and hashes.</p></li>
+        <li class="story"><h3>23 December</h3><p class="summary">Added umask and cron calculators to NetSec Tools.</p></li>
+        <li class="story"><h3>24 December</h3><p class="summary">Started my first paid guide, the Weekend Homelab Playbook. It was in testing at the time.</p></li>
+        <li class="story"><h3>25 December</h3><p class="summary">The homepage moved from automatic news headlines to the guides.</p></li>
+        <li class="story"><h3>28 December</h3><p class="summary">Rewrote the privacy policy and removed the news links from the menu, so the guides are what visitors see first.</p></li>
       </ul>
     </section>
 
     <section id="lesson" class="block" aria-labelledby="lesson-h">
       <h2 id="lesson-h">A lesson from deploying the site</h2>
-      <p>Copying a whole folder to the server once overwrote the live homepage with an old copy. Now the deploy copies only the pages that changed, and I check the live pages afterwards. Small mistakes like this are how I learn.</p>
+      <p>Only the pages that changed should go to the server. Copying an old snapshot of the homepage would replace the live one, so the deploy steps were changed to avoid that.</p>
     </section>
 
     <section id="next" class="block" aria-labelledby="next-h">

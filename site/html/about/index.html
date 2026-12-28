@@ -124,39 +124,56 @@
 
 <main id="main">
   <div class="wrap">
+
     <div class="hero">
       <h1>About redas23.com</h1>
-      <p>redas23.com covers security, networking, Linux and backend engineering news. Each headline links to the original article.</p>
-      <p>Redleo Lab is a one-person shop selling small networking and phone accessories on TikTok Shop UK. This site is its home, and it is also my learning in public.</p>
+      <p>Redleo Lab is a one-person homelab and learning project. This site is where I write it down: the guides, a short daily log, and the tools I use.</p>
     </div>
 
-    <section id="journey" class="block" aria-labelledby="journey-h">
-      <h2 id="journey-h">My road back into networking</h2>
-      <ol class="story-list">
-        <li class="story"><h3>HND in Computing Networking</h3><p class="summary">Where it started. The base for everything on this site.</p></li>
-        <li class="story"><h3>Home lab</h3><p class="summary">Built a home lab with Docker, Tailscale and a Linux desktop.</p></li>
-        <li class="story"><h3>Free cloud server</h3><p class="summary">Set up an Oracle Cloud free server with no open ports. <a href="/guide/oracle-vps/">Read the guide</a>.</p></li>
-        <li class="story"><h3>Redleo Lab and redas23.com</h3><p class="summary">Launched the news site and the shop, with AI agents that draft and I check.</p></li>
-        <li class="story"><h3>Next: apply to university</h3><p class="summary">The next big step.</p></li>
-      </ol>
+    <section id="who" class="block" aria-labelledby="who-h">
+      <h2 id="who-h">Who I am</h2>
+      <p>I finished an HND in Computing Networking about nine years ago. The course covered Cisco networking and cybersecurity. After that I started studying at Abertay University in Dundee, but I had to stop my studies before I could finish.</p>
+      <p>I am coming back to the subject I have always loved. I keep learning in my home lab, I want to apply to study again, and this site is a record of what I learn on the way.</p>
     </section>
 
-    <section class="block" aria-labelledby="portfolio-h">
-      <h2 id="portfolio-h">Portfolio</h2>
-      <div class="grid">
-        <div class="card">
-          <h3><a href="https://github.com/redas24/redleo-vps-server">redleo-vps-server</a></h3>
-          <p>The repo behind this site: Docker, Caddy, a Cloudflare Tunnel and the news pipeline, with no open ports.</p>
-        </div>
-      </div>
-      <p class="sub">More projects are on <a href="https://github.com/redas24">github.com/redas24</a>.</p>
+    <section id="built" class="block" aria-labelledby="built-h">
+      <h2 id="built-h">What I have built</h2>
+      <ul class="story-list">
+        <li class="story"><h3>A home lab</h3><p class="summary">Docker, Tailscale and a Linux desktop, used to try networking and server setups.</p></li>
+        <li class="story"><h3>A free cloud server</h3><p class="summary">An Oracle Cloud server with no open ports, reached only over Tailscale. <a href="/guide/oracle-vps/">Read the guide</a>.</p></li>
+        <li class="story"><h3>This site</h3><p class="summary">Served by Caddy behind a Cloudflare Tunnel, so the server still has no open ports. The code is public on <a href="https://github.com/redas24/redleo-stack">GitHub</a>.</p></li>
+      </ul>
+    </section>
+
+    <section id="timeline" class="block" aria-labelledby="timeline-h">
+      <h2 id="timeline-h">Timeline, December 2026</h2>
+      <ul class="story-list">
+        <li class="story"><h3>19 December</h3><p class="summary">Three how-to guides went up: a slow internet ping test, private SSH with Tailscale, and Caddy with a Cloudflare Tunnel. The contact form page followed.</p></li>
+        <li class="story"><h3>21 December</h3><p class="summary">This daily log started, so each day I work on the project gets a short entry.</p></li>
+        <li class="story"><h3>22 December</h3><p class="summary">NetSec Tools launched at <a href="https://tools.redas23.com">tools.redas23.com</a>: free calculators for subnets, Linux permissions, password strength and hashes.</p></li>
+        <li class="story"><h3>23 December</h3><p class="summary">Added umask and cron calculators to NetSec Tools.</p></li>
+        <li class="story"><h3>24 December</h3><p class="summary">Started my first paid guide, the Weekend Homelab Playbook. It was in testing at the time.</p></li>
+        <li class="story"><h3>25 December</h3><p class="summary">The homepage moved from automatic news headlines to the guides.</p></li>
+        <li class="story"><h3>28 December</h3><p class="summary">Rewrote the privacy policy and removed the news links from the menu, so the guides are what visitors see first.</p></li>
+      </ul>
+    </section>
+
+    <section id="lesson" class="block" aria-labelledby="lesson-h">
+      <h2 id="lesson-h">A lesson from deploying the site</h2>
+      <p>Only the pages that changed should go to the server. Copying an old snapshot of the homepage would replace the live one, so the deploy steps were changed to avoid that.</p>
+    </section>
+
+    <section id="next" class="block" aria-labelledby="next-h">
+      <h2 id="next-h">What comes next</h2>
+      <p>My next goal is a job in IT, even a small role, so I can learn from people who do it every day. I also want to apply to study again.</p>
+      <p>If you want to get in touch, use the <a href="/contact/">contact form</a>. For how the site handles your data, see the <a href="/privacy/">privacy page</a>.</p>
     </section>
 
   </div>
 </main>
 
 <footer>
-  <div class="wrap">redas23.com &middot; Headlines link to the original sources. &middot; <a href="/shop/">Shop</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></div>
+  <div class="wrap">redas23.com &middot; <a href="/shop/">Shop</a> &middot; <a href="/about/">About</a> &middot; <a href="/contact/">Contact</a> &middot; <a href="/privacy/">Privacy</a></div>
 </footer>
 </body>
 </html>

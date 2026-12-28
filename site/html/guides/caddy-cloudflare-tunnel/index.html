@@ -54,6 +54,7 @@
   <article class="wrap">
     <p class="meta"><a href="/guides/">Guides</a> · Web · Docker · Networking · About 45 minutes</p>
     <h1>Host a website with Caddy and a Cloudflare Tunnel</h1>
+<p class="byline">Written by redas23.com, who has an HND in Computing Networking. Updated 28 December 2026.</p>
 
     <p>Most home servers cannot host a website, because the router blocks incoming connections and your internet provider may change your address. A Cloudflare Tunnel avoids both problems. A small program on your server connects <em>out</em> to Cloudflare, and Cloudflare sends visitors' requests back through that connection. You open no ports. This guide sets up the same arrangement that serves redas23.com: Caddy as the web server and <code>cloudflared</code> as the tunnel, both in Docker. It takes about 45 minutes.</p>
 

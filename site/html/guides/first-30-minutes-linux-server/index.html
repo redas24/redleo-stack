@@ -52,6 +52,10 @@
     <h1>Secure a new Linux server: the first 30 minutes</h1>
     <p>A new server is most exposed in its first hours on the internet. Automated scanners find new addresses quickly, and a server with default settings is easy to see. This guide gives you nine short checks for the first 30 minutes: what is running, what is updated, what can reach the server, who can log in, and a saved record you can compare with later.</p>
     <p>It does not repeat the full setup. For key-based SSH login, read <a href="/guides/secure-ssh-linux/">Secure SSH on Linux</a> first, if you have not done it yet.</p>
+    <p><strong>Tested so far:</strong> steps 3 to 9, and the firewall commands in step 4, on Ubuntu Server 24.04.5 LTS in a VirtualBox virtual machine. Steps 1 and 2 were run, but the reboot check is not yet confirmed. <strong>Not tested yet:</strong> the console section, an SSH port other than 22, and the lockout recovery section.</p>
+
+    <h2>Before you paste commands</h2>
+    <p>Paste one block at a time, and check that the last line ran. Some terminals wait for Enter after the last line of a pasted block, so the final command may not run until you press Enter. These commands assume <code>bash</code>, the default shell on Ubuntu. If you use another shell, such as fish, start <code>bash</code> first.</p>
 
     <h2>What you need</h2>
     <ul>
@@ -94,7 +98,7 @@ sudo ss -ulnp</code></pre>
     <ul>
       <li><code>0.0.0.0:22</code> or <code>[::]:22</code> means SSH accepts connections on all network interfaces.</li>
       <li><code>127.0.0.53</code> or <code>127.0.0.54</code> means a local DNS helper. It only accepts connections from the server itself.</li>
-      <li>On Ubuntu 24.04, the line for port 22 may name <code>systemd</code> instead of <code>sshd</code>. SSH can be started on demand by systemd, so this is normal.</li>
+      <li>On Ubuntu 24.04, the line for port 22 may name <code>systemd</code> instead of <code>sshd</code>, or both, such as <code>("sshd"),("systemd")</code>. SSH can be started on demand by systemd, so this is normal.</li>
     </ul>
     <p>Listening does not mean the port is open to the internet. The firewall in step 4 decides that. But every port you do not recognise is a question to answer. Find the program with <code>ps -fp PID</code>, where <code>PID</code> is the number in the last column, before you decide what to do with it.</p>
 
@@ -157,8 +161,9 @@ systemctl list-timers 'apt-daily*' --no-pager</code></pre>
 APT::Periodic::Unattended-Upgrade "1";</code></pre>
     <p>If the lines are missing, follow step 8 of <a href="/guides/secure-ssh-linux/">Secure SSH on Linux</a>.</p>
     <p>Then do a practice run. It installs nothing:</p>
-    <pre><code>sudo unattended-upgrade --dry-run --debug</code></pre>
-    <p class="expect">Expected: a lot of text, with no errors. It may say that there is nothing to upgrade, because you installed all updates in step 2.</p>
+    <pre><code>sudo unattended-upgrade --dry-run --debug 2&gt;&amp;1 | tail -n 3</code></pre>
+    <p>The <code>--debug</code> flag prints pages of detail, such as lines that start with <code>Marking not allowed</code> and <code>Applying pin</code>. Those lines are normal. The command above shows only the end of the output.</p>
+    <p class="expect">Expected: among the last three lines, one reads <code>No packages found that can be upgraded unattended and no pending auto-removals</code>. The last line says <code>The list of kept packages can't be calculated in dry-run mode</code>, which is normal for a dry run. In our test, the output also contained <code>Running on the development release</code>, even on a standard install. That message is not an error.</p>
     <p>By default, Ubuntu installs security updates but does not restart the server afterwards. That is why step 2 checks for a reboot.</p>
 
     <h2>Step 9: Save a baseline</h2>
@@ -169,7 +174,7 @@ cat ~/notes/baseline-$(date +%F).txt</code></pre>
     <p>In a month, run the same commands again. The new file gets that day's date in its name. Then compare the two, using your own dates:</p>
     <pre><code>diff ~/notes/baseline-2026-12-25.txt ~/notes/baseline-2027-01-25.txt</code></pre>
     <p>Lines that start with <code>&lt;</code> are only in the old file. Lines that start with <code>&gt;</code> are only in the new one. Look for <code>&gt;</code> lines with a port or program you do not recognise.</p>
-    <p>The date will always differ, and the system version may change after updates. Port 22 may also switch between <code>systemd</code> and <code>sshd</code>, which is normal.</p>
+    <p>The date will always differ, and the system version may change after updates. Port 22 may also show <code>systemd</code>, <code>sshd</code>, or both, which is normal.</p>
 
     <h2>If you get locked out</h2>
     <p>If SSH stops working after you turn on the firewall, log in through the web console or the physical console, and turn the firewall off:</p>
